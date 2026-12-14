@@ -1,0 +1,1056 @@
+.header-spotlight-card {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+/* 3 columnas: Tu día | Comunicados | Frase (+ Atendidos abajo) */
+.header-spotlight-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+}
+
+.header-spotlight-split-col--plot,
+.header-spotlight-split-col--rrhh,
+.header-spotlight-split-col--frase {
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+}
+
+.header-spotlight-split-col--plot {
+  gap: 6px;
+  padding-left: 0;
+}
+
+.header-spotlight-split-col--rrhh,
+.header-spotlight-split-col--frase {
+  border-left: 1px solid rgba(129, 140, 248, 0.22);
+}
+
+.header-spotlight-split-col--frase {
+  padding-right: 0;
+  gap: 8px;
+}
+
+.header-spotlight-split-col--rrhh .header-spotlight-comunicados,
+.header-spotlight-split-col--frase .header-spotlight-frase {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header-spotlight-split-col--rrhh .header-spotlight-comunicados {
+  height: auto;
+  flex: 1 1 auto;
+}
+
+.header-spotlight-split-col--frase .header-spotlight-frase {
+  height: auto;
+  flex: 1 1 auto;
+}
+
+.header-spotlight-split-col--frase .header-spotlight-atendidos {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+@media (max-width: 720px) {
+  .header-spotlight-split {
+    grid-template-columns: 1fr;
+  }
+
+  .header-spotlight-split-col--plot,
+  .header-spotlight-split-col--rrhh,
+  .header-spotlight-split-col--frase {
+    padding: 0.75rem 0 0;
+    border-left: none;
+  }
+
+  .header-spotlight-split-col--plot {
+    padding-top: 0;
+  }
+
+  .header-spotlight-split-col--rrhh,
+  .header-spotlight-split-col--frase {
+    border-top: 1px solid rgba(129, 140, 248, 0.22);
+  }
+}
+
+.header-spotlight-card--muted {
+  opacity: 0.85;
+}
+
+.header-spotlight-kicker {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(165, 180, 252, 0.95);
+  margin-bottom: 2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-spotlight-line {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.header-spotlight-line--muted {
+  color: var(--text-muted);
+}
+
+.header-spotlight-day-slot {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.header-spotlight-equipo {
+  margin-bottom: 6px;
+}
+
+.header-spotlight-equipo-title {
+  margin: 0 0 4px 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(165, 180, 252, 0.9);
+}
+
+.header-spotlight-equipo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 112px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.header-spotlight-equipo-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.header-spotlight-equipo-list::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 6px;
+}
+
+.header-spotlight-equipo-line {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+
+.header-spotlight-equipo-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-spotlight-equipo-avatar {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(129, 140, 248, 0.2);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-spotlight-equipo-avatar--clickable {
+  cursor: zoom-in;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+}
+
+.header-spotlight-equipo-avatar--clickable:hover {
+  border-color: rgba(165, 180, 252, 0.75);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25);
+}
+
+.header-spotlight-equipo-avatar--clickable:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.header-spotlight-equipo-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-spotlight-equipo-avatar-letter {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #c7d2fe;
+  line-height: 1;
+}
+
+.header-spotlight-celebrate {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.header-spotlight-celebrate-avatar {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35);
+}
+
+.header-spotlight-celebrate-avatar--clickable {
+  cursor: zoom-in;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.header-spotlight-celebrate-avatar--clickable:hover {
+  border-color: rgba(253, 224, 71, 0.65);
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
+}
+
+.header-spotlight-celebrate-avatar--clickable:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.header-spotlight-celebrate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-spotlight-celebrate .header-spotlight-badges {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ——— Modal ampliar foto legajo ——— */
+.header-spotlight-foto-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+
+.header-spotlight-foto-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(2, 6, 23, 0.85);
+  cursor: pointer;
+}
+
+.header-spotlight-foto-modal-panel {
+  position: relative;
+  z-index: 1;
+  max-width: min(96vw, 560px);
+  width: 100%;
+  max-height: min(92vh, 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.header-spotlight-foto-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.65);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-spotlight-foto-modal-close:hover {
+  background: rgba(51, 65, 85, 0.9);
+  color: #fff;
+}
+
+.header-spotlight-foto-modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: min(72vh, 600px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.header-spotlight-foto-modal-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.35;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.header-spotlight-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-stat-card .header-spotlight-card .header-spotlight-meta-label {
+  display: inline;
+  font-size: 0.72rem;
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.header-spotlight-meta-years {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.header-spotlight-today {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.header-spotlight-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header-spotlight-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+  line-height: 1.25;
+}
+
+/* ——— Comunicados RRHH ——— */
+.header-spotlight-comunicados {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.header-spotlight-comunicados-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  min-height: 1.5rem;
+}
+
+/* Evitar reglas globales .header-stat-card span que rompen el encabezado */
+.header-stat-card.header-stat-card--spotlight .header-spotlight-comunicados-head span {
+  display: inline-block;
+  margin-bottom: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.header-spotlight-comunicados-head-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(129, 140, 248, 0.45));
+}
+
+.header-spotlight-comunicados-head-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #a5b4fc 0%, #e9d5ff 50%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-spotlight-comunicados-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 148px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.header-spotlight-comunicados-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.header-spotlight-comunicados-list::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 6px;
+}
+
+.header-spotlight-comunicados-list > li {
+  flex: 0 0 auto;
+}
+
+.header-spotlight-comunicados-list > li:first-child .header-spotlight-comunicado-item {
+  min-height: 148px;
+}
+
+/* ——— Personas atendidas hoy (barra horizontal compacta) ——— */
+.header-spotlight-atendidos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px 5px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background:
+    linear-gradient(105deg, rgba(16, 185, 129, 0.22) 0%, rgba(56, 189, 248, 0.1) 42%, rgba(15, 23, 42, 0.35) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 14px rgba(16, 185, 129, 0.12);
+}
+
+.header-spotlight-atendidos--btn {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.header-spotlight-atendidos--btn:hover {
+  border-color: rgba(110, 231, 183, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 18px rgba(16, 185, 129, 0.22);
+}
+
+.header-spotlight-atendidos--btn:focus-visible {
+  outline: 2px solid rgba(110, 231, 183, 0.7);
+  outline-offset: 2px;
+}
+
+.header-stat-card.header-stat-card--spotlight .header-spotlight-atendidos span {
+  display: inline-flex;
+  margin-bottom: 0;
+  color: inherit;
+}
+
+.header-spotlight-atendidos-label {
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a7f3d0;
+}
+
+/* Guarismo grande (gana a .header-stat-card strong) */
+.header-stat-card.header-stat-card--spotlight .header-spotlight-atendidos-guarismo,
+.header-spotlight-atendidos-guarismo {
+  flex: 0 0 auto;
+  font-size: 1.2rem !important;
+  font-weight: 800;
+  line-height: 1;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4em;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(110, 231, 183, 0.35);
+}
+
+.header-spotlight-atendidos-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.header-spotlight-atendidos-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #cbd5e1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* Desglose chico: no heredar el 1.8rem de .header-stat-card strong */
+.header-stat-card.header-stat-card--spotlight .header-spotlight-atendidos-chip,
+.header-stat-card.header-stat-card--spotlight .header-spotlight-atendidos-chip strong,
+.header-spotlight-atendidos-chip strong {
+  font-size: 0.62rem !important;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.header-spotlight-atendidos-chip--presencial {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+}
+
+.header-spotlight-atendidos-chip--virtual {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.28);
+  color: #ddd6fe;
+}
+
+.header-spotlight-card--compact .header-spotlight-atendidos {
+  min-height: 30px;
+  padding: 4px 8px;
+  gap: 8px;
+}
+
+.header-spotlight-card--compact .header-spotlight-atendidos-guarismo {
+  font-size: 1rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-atendidos-label {
+  font-size: 0.58rem;
+}
+
+@media (max-width: 720px) {
+  .header-spotlight-atendidos {
+    flex-wrap: wrap;
+    border-radius: 14px;
+    row-gap: 6px;
+  }
+
+  .header-spotlight-atendidos-chips {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.header-spotlight-comunicado-item {
+  --comunicado-accent: #a5b4fc;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 0.65rem 0.75rem 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.65) 0%,
+    rgba(15, 23, 42, 0.55) 100%
+  );
+  box-shadow: inset 3px 0 0 0 var(--comunicado-accent);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    'Segoe UI',
+    'Segoe UI Emoji',
+    'Apple Color Emoji',
+    'Noto Color Emoji',
+    sans-serif;
+  color: inherit;
+  cursor: default;
+}
+
+.header-spotlight-comunicado-item:hover {
+  border-color: rgba(165, 180, 252, 0.28);
+}
+
+.header-spotlight-comunicado-item--info {
+  --comunicado-accent: #818cf8;
+}
+
+.header-spotlight-comunicado-item--success {
+  --comunicado-accent: #34d399;
+}
+
+.header-spotlight-comunicado-item--warning {
+  --comunicado-accent: #fbbf24;
+}
+
+.header-spotlight-comunicado-item--error {
+  --comunicado-accent: #f87171;
+}
+
+.header-spotlight-comunicado-item--mention {
+  --comunicado-accent: #c084fc;
+}
+
+.header-spotlight-comunicado-item--nuevo {
+  background: linear-gradient(
+    135deg,
+    rgba(49, 46, 129, 0.45) 0%,
+    rgba(15, 23, 42, 0.55) 100%
+  );
+  border-color: rgba(129, 140, 248, 0.35);
+  box-shadow:
+    inset 3px 0 0 0 var(--comunicado-accent),
+    0 0 0 1px rgba(129, 140, 248, 0.15);
+}
+
+.header-spotlight-comunicado-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-spotlight-comunicado-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f1f5f9;
+  word-break: break-word;
+}
+
+.header-spotlight-comunicado-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(203, 213, 225, 0.95);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.header-spotlight-comunicado-desc.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.header-spotlight-comunicado-more {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.header-spotlight-comunicado-more:hover {
+  color: #c7d2fe;
+}
+
+/* ——— Frase del día ——— */
+.header-spotlight-frase {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.header-spotlight-frase-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  min-height: 1.5rem;
+}
+
+.header-spotlight-frase-head-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.35));
+}
+
+.header-spotlight-frase-head-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fde68a 0%, #fbcfe8 55%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-stat-card.header-stat-card--spotlight .header-spotlight-frase-head span {
+  display: inline-block;
+  margin-bottom: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.header-spotlight-frase-quote {
+  margin: 0;
+  flex: 1 1 auto;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 224, 71, 0.2);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.65) 0%,
+    rgba(15, 23, 42, 0.55) 100%
+  );
+  box-shadow: inset 3px 0 0 0 rgba(253, 224, 71, 0.75);
+  box-sizing: border-box;
+}
+
+.header-spotlight-frase-texto {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(248, 250, 252, 0.95);
+  font-style: italic;
+}
+
+.header-spotlight-frase-autor {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(253, 230, 138, 0.9);
+  font-style: normal;
+}
+
+/* Modo compacto (opcional) */
+.header-spotlight-card--compact {
+  min-height: 66px;
+  gap: 4px;
+}
+
+.header-spotlight-card--compact .header-spotlight-day-slot {
+  min-height: 24px;
+  gap: 3px;
+}
+
+.header-spotlight-card--compact .header-spotlight-kicker {
+  font-size: 0.65rem;
+  margin-bottom: 0;
+}
+
+.header-spotlight-card--compact .header-spotlight-line {
+  font-size: 0.7rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-split {
+  grid-template-columns: 1fr;
+}
+
+.header-spotlight-card--compact .header-spotlight-split-col--plot,
+.header-spotlight-card--compact .header-spotlight-split-col--rrhh,
+.header-spotlight-card--compact .header-spotlight-split-col--frase {
+  padding: 6px 0 0;
+  border-left: none;
+}
+
+.header-spotlight-card--compact .header-spotlight-split-col--plot {
+  padding-top: 0;
+}
+
+.header-spotlight-card--compact .header-spotlight-split-col--rrhh,
+.header-spotlight-card--compact .header-spotlight-split-col--frase {
+  border-top: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+.header-spotlight-card--compact .header-spotlight-frase-texto {
+  font-size: 0.78rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-frase-autor {
+  font-size: 0.68rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-comunicados {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.header-spotlight-card--compact .header-spotlight-comunicados-head-title {
+  font-size: 0.6rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-comunicados-head-icon {
+  font-size: 1rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-comunicado-title {
+  font-size: 0.75rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-comunicado-desc {
+  font-size: 0.68rem;
+  -webkit-line-clamp: 2;
+}
+
+.header-spotlight-card--compact .header-spotlight-badge {
+  font-size: 0.65rem;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.header-spotlight-card--compact .header-spotlight-badges {
+  gap: 4px;
+}
+
+.header-spotlight-card--compact .header-spotlight-meta {
+  gap: 2px;
+}
+
+.header-spotlight-card--compact .header-spotlight-equipo-title {
+  font-size: 0.58rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-equipo-line {
+  font-size: 0.68rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-equipo-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.header-spotlight-card--compact .header-spotlight-equipo-avatar-letter {
+  font-size: 0.72rem;
+}
+
+.header-spotlight-card--compact .header-spotlight-celebrate-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.header-spotlight-card--compact .header-spotlight-celebrate {
+  gap: 6px;
+}
+
+.header-spotlight-card--compact .header-spotlight-equipo-list {
+  max-height: 72px;
+}
+
+.header-stat-card .header-spotlight-card--compact .header-spotlight-meta-label {
+  font-size: 0.58rem;
+}
+
+/* Header unificado: mismo layout, más bajo */
+.header-stats--single .header-spotlight-card {
+  min-height: 0;
+  gap: 4px;
+}
+
+.header-stats--single .header-spotlight-split {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.header-stats--single .header-spotlight-split-col--plot,
+.header-stats--single .header-spotlight-split-col--rrhh,
+.header-stats--single .header-spotlight-split-col--frase {
+  padding: 0 0.75rem;
+}
+
+.header-stats--single .header-spotlight-split-col--plot {
+  padding-left: 0;
+}
+
+.header-stats--single .header-spotlight-split-col--frase {
+  padding-right: 0;
+}
+
+.header-stats--single .header-spotlight-kicker,
+.header-stats--single .header-spotlight-equipo-title,
+.header-stats--single .header-spotlight-comunicados-head-title,
+.header-stats--single .header-spotlight-frase-head-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+.header-stats--single .header-spotlight-comunicados-head,
+.header-stats--single .header-spotlight-frase-head {
+  margin-bottom: 4px;
+  min-height: 0;
+  gap: 6px;
+}
+
+.header-stats--single .header-spotlight-comunicados-head-icon,
+.header-stats--single .header-spotlight-frase-head-icon {
+  font-size: 0.95rem;
+}
+
+.header-stats--single .header-spotlight-day-slot {
+  min-height: 0;
+  gap: 3px;
+}
+
+.header-stats--single .header-spotlight-line {
+  font-size: 0.72rem;
+}
+
+.header-stats--single .header-spotlight-equipo-line {
+  font-size: 0.68rem;
+}
+
+.header-stats--single .header-spotlight-equipo-list {
+  max-height: 52px;
+}
+
+.header-stats--single .header-spotlight-equipo-avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.header-stats--single .header-spotlight-equipo-avatar-letter {
+  font-size: 0.65rem;
+}
+
+.header-stats--single .header-spotlight-comunicados-list {
+  min-height: 0;
+  max-height: 88px;
+  gap: 6px;
+}
+
+.header-stats--single .header-spotlight-comunicados-list > li:first-child .header-spotlight-comunicado-item {
+  min-height: 0;
+}
+
+.header-stats--single .header-spotlight-comunicado-item {
+  padding: 6px 8px;
+}
+
+.header-stats--single .header-spotlight-comunicado-title {
+  font-size: 0.72rem;
+}
+
+.header-stats--single .header-spotlight-comunicado-desc {
+  font-size: 0.64rem;
+  -webkit-line-clamp: 2;
+}
+
+.header-stats--single .header-spotlight-frase-quote {
+  min-height: 0;
+  padding: 0.4rem 0.55rem 0.4rem 0.65rem;
+  gap: 0.3rem;
+}
+
+.header-stats--single .header-spotlight-frase-texto {
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.header-stats--single .header-spotlight-frase-autor {
+  font-size: 0.64rem;
+}
+
+.header-stats--single .header-spotlight-badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+}
+
+.header-stats--single .header-spotlight-celebrate-avatar {
+  width: 36px;
+  height: 36px;
+}

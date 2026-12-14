@@ -1,0 +1,43 @@
+.cl-pre-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.75rem;
+  border: var(--cliente-stroke) solid var(--cliente-border-strong);
+  border-radius: var(--cliente-radius-lg);
+  background: var(--cliente-surface);
+  color: var(--cliente-text);
+  font-family: var(--cliente-font-sans);
+  box-shadow: var(--cliente-shadow-lg);
+}
+
+.cl-pre-dialog::backdrop {
+  background: rgba(20, 20, 20, 0.6);
+}
+
+.cl-pre-dialog h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--cliente-font-heading);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.cl-pre-dialog p {
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+}
+
+.cl-pre-dialog__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .cl-pre-dialog__acciones > button {
+    flex: 1 1 100%;
+  }
+}

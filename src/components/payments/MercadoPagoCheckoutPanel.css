@@ -1,0 +1,210 @@
+.mp-checkout-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 188, 212, 0.35);
+  background: linear-gradient(165deg, rgba(0, 188, 212, 0.1) 0%, rgba(15, 23, 42, 0.04) 100%);
+}
+
+.mp-checkout-pay--brand {
+  border: 2px solid #009ee3;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 230, 0, 0.35), transparent 42%),
+    linear-gradient(160deg, #e8f7fc 0%, #ffffff 55%, #fff8cc 100%);
+  box-shadow: 0 16px 40px rgba(0, 158, 227, 0.18);
+}
+
+.mp-checkout-pay-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mp-checkout-pay-badge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ffe600, #009ee3);
+  color: #04121a;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  box-shadow: 0 8px 20px rgba(0, 158, 227, 0.28);
+}
+
+.mp-checkout-pay-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.mp-checkout-pay-lead {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  line-height: 1.45;
+}
+
+.mp-checkout-pay-lead strong {
+  color: #111827;
+  font-weight: 800;
+}
+
+.mp-checkout-pay-muted {
+  margin: 0;
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 600;
+}
+
+.mp-checkout-pay-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.mp-checkout-pay-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.mp-checkout-pay-qr {
+  border-radius: 16px;
+  border: 6px solid #ffe600;
+  box-shadow: 0 0 0 4px #009ee3, 0 12px 28px rgba(0, 158, 227, 0.28);
+}
+
+.mp-checkout-pay-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-reset: mpstep;
+}
+
+.mp-checkout-pay-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 158, 227, 0.08);
+  font-weight: 700;
+  color: #0f172a;
+  counter-increment: mpstep;
+}
+
+.mp-checkout-pay-steps li::before {
+  content: counter(mpstep);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #009ee3;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.mp-checkout-pay-qrFallback {
+  width: 260px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 700;
+}
+
+.mp-checkout-pay-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+  flex: 1;
+}
+
+.mp-checkout-pay-step {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  line-height: 1.4;
+}
+
+.mp-checkout-pay-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffe600, #009ee3);
+  color: #04121a;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.mp-checkout-pay-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #047857;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mp-checkout-pay-ref {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary, #94a3b8);
+  word-break: break-all;
+}
+
+.mp-checkout-pay-ref strong {
+  color: #111827;
+  font-weight: 800;
+}
+
+.mp-checkout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.mp-checkout-modal {
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--bg-primary, #fff);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+}
+
+.mp-checkout-modal-close {
+  margin-top: 12px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}

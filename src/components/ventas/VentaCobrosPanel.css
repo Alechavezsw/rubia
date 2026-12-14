@@ -1,0 +1,154 @@
+.venta-cobros-panel {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+}
+
+.venta-cobros-panel--parcial {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.65));
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18);
+}
+
+.venta-cobros-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.venta-cobros-panel__head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #f8fafc;
+}
+
+.venta-cobros-panel__head p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.venta-cobros-panel__saldo {
+  color: #fca5a5;
+}
+
+.venta-cobros-panel__pdf {
+  border: 1px solid rgba(37, 99, 235, 0.45);
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.venta-cobros-panel__pdf:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.venta-cobros-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venta-cobros-panel__row {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.venta-cobros-panel__main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  font-size: 0.82rem;
+  color: #f1f5f9;
+  padding-right: 4.5rem;
+}
+
+.venta-cobros-panel__caja {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #a5b4fc;
+}
+
+.venta-cobros-panel__meta {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.venta-cobros-panel__edit-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: #7dd3fc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.venta-cobros-panel__edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.venta-cobros-panel__edit input {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  font-size: 0.8rem;
+}
+
+.venta-cobros-panel__edit input[type='number'] {
+  width: 6.5rem;
+}
+
+.venta-cobros-panel__edit input[type='text'] {
+  min-width: 10rem;
+  flex: 1;
+}
+
+.venta-cobros-panel__edit button {
+  border-radius: 6px;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  background: rgba(37, 99, 235, 0.25);
+  color: #bfdbfe;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.venta-cobros-panel__muted {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.venta-cobros-panel__err {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}

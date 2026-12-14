@@ -1,0 +1,331 @@
+.atencion-sat-entrega-lead {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted, #94a3b8);
+  line-height: 1.45;
+}
+
+.atencion-sat-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.atencion-sat-kpi {
+  padding: 14px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 88px;
+}
+
+.atencion-sat-kpi--highlight {
+  border-color: rgba(74, 98, 184, 0.45);
+  background: rgba(74, 98, 184, 0.08);
+}
+
+.atencion-sat-kpi--highlight .atencion-sat-kpi-value {
+  color: #8fa1e2;
+}
+
+.atencion-sat-kpi--ok .atencion-sat-kpi-value {
+  color: #6ee7b7;
+}
+
+.atencion-sat-kpi--warn {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.atencion-sat-kpi--warn .atencion-sat-kpi-value {
+  color: #fca5a5;
+}
+
+.atencion-sat-kpi-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #94a3b8);
+}
+
+.atencion-sat-kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary, #f1f5f9);
+}
+
+.atencion-sat-kpi-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted, #64748b);
+  line-height: 1.3;
+}
+
+.atencion-sat-alertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.atencion-sat-alerta {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.1));
+}
+
+.atencion-sat-alerta--critica {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.atencion-sat-alerta--seguimiento {
+  border-color: rgba(234, 179, 8, 0.35);
+  background: rgba(234, 179, 8, 0.06);
+}
+
+.atencion-sat-alerta h3 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+.atencion-sat-alerta-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atencion-sat-alerta-list--compact > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.atencion-sat-alerta--critica .atencion-sat-alerta-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.atencion-sat-alerta--critica .atencion-sat-alerta-list > li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.atencion-sat-alerta-nota {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.atencion-sat-alerta-op {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.atencion-sat-alerta-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #93c5fd;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.atencion-sat-alerta-link:hover {
+  text-decoration: underline;
+}
+
+.atencion-sat-alerta-coment {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.atencion-sat-alerta-coment--muted {
+  opacity: 0.75;
+}
+
+.atencion-sat-entrega-charts {
+  grid-template-columns: 1fr 1fr minmax(160px, 200px);
+}
+
+.atencion-sat-entrega-leyenda ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.atencion-sat-entrega-leyenda li {
+  font-size: 0.88rem;
+  color: var(--text-primary, #e2e8f0);
+}
+
+.atencion-sat-entrega-leyenda li span {
+  font-size: 1.2rem;
+  margin-right: 6px;
+}
+
+.atencion-sat-op-link {
+  color: #93c5fd;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.atencion-sat-op-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .atencion-sat-entrega-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .atencion-sat-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .atencion-sat-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.atencion-sat-ia {
+  margin-bottom: 22px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.12) 0%, rgba(15, 23, 42, 0.6) 55%);
+}
+
+.atencion-sat-ia-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.atencion-sat-ia-head h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #e9d5ff;
+}
+
+.atencion-sat-ia-desc {
+  margin: 0;
+  max-width: 520px;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.atencion-sat-ia-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.atencion-sat-ia-periodo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.atencion-sat-ia-periodo select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f1f5f9;
+  font-size: 0.88rem;
+  min-width: 160px;
+}
+
+.atencion-sat-ia-btn {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.atencion-sat-ia-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.atencion-sat-ia-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.atencion-sat-ia-error {
+  margin-bottom: 12px;
+}
+
+.atencion-sat-ia-report {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.atencion-sat-ia-report h2,
+.atencion-sat-ia-report h3 {
+  color: #f8fafc;
+  margin: 1.1em 0 0.5em;
+}
+
+.atencion-sat-ia-report h2:first-child {
+  margin-top: 0;
+}
+
+.atencion-sat-ia-report ul,
+.atencion-sat-ia-report ol {
+  padding-left: 1.25rem;
+  margin: 0.5em 0;
+}
+
+.atencion-sat-ia-report strong {
+  color: #c4b5fd;
+}
+
+.atencion-sat-ia-report code {
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}

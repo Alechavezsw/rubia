@@ -1,0 +1,11 @@
+{
+  "proveedor_codigo": "",
+  "proveedor_nombre": "",
+  "fecha_corte": "",
+  "resumen": {
+    "total_comprobantes": 0,
+    "total_cheques": 0,
+    "total_cta_cte": 0
+  },
+  "rows": []
+}

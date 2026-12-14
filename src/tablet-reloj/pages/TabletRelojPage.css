@@ -1,0 +1,1099 @@
+.tablet-reloj-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 98, 184, 0.14), transparent 55%),
+    linear-gradient(165deg, #07080f 0%, #12182a 42%, #0a0e18 100%);
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.tablet-reloj-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tablet-reloj-header-brand {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.tablet-reloj-header h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tablet-reloj-sub {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  line-height: 1.35;
+  text-transform: capitalize;
+}
+
+.tablet-reloj-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tablet-reloj-search-wrap {
+  padding: 12px 24px;
+}
+
+.tablet-reloj-search {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f8fafc;
+  font-size: 1.1rem;
+}
+
+.tablet-reloj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  padding: 8px 24px 32px;
+  flex: 1;
+  overflow: auto;
+}
+
+.tablet-reloj-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.tablet-reloj-card:active {
+  transform: scale(0.98);
+}
+
+.tablet-reloj-card:hover {
+  border-color: rgba(74, 98, 184, 0.55);
+  background: rgba(74, 98, 184, 0.08);
+}
+
+.tablet-reloj-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #334155, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.tablet-reloj-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tablet-reloj-card-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tablet-reloj-card-text strong {
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.tablet-reloj-card-text span {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.tablet-reloj-loading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin: 0 16px 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.tablet-reloj-loading-badge .tablet-reloj-spinner {
+  width: 22px;
+  height: 22px;
+  border-width: 3px;
+}
+
+.tablet-reloj-loading,
+.tablet-reloj-procesando {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #94a3b8;
+}
+
+.tablet-reloj-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #4a62b8;
+  border-radius: 50%;
+  animation: tablet-reloj-spin 0.9s linear infinite;
+}
+
+@keyframes tablet-reloj-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tablet-reloj-error-banner {
+  margin: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  text-align: center;
+}
+
+.tablet-reloj-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.tablet-reloj-overlay--pin {
+  z-index: 200;
+}
+
+.tablet-reloj-pin-error {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #f87171;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.tablet-reloj-error-banner--inline {
+  margin: 0 16px 12px;
+}
+
+.tablet-reloj-error-banner--overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 30;
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(127, 29, 29, 0.92);
+  pointer-events: auto;
+}
+
+.tablet-reloj-kiosco {
+  position: relative;
+}
+
+.tablet-reloj-kiosco-video-wrap--nocam {
+  background: #111827;
+}
+
+.tablet-reloj-error-hint {
+  font-size: 0.88rem;
+  opacity: 0.9;
+  margin: 8px 0 12px;
+}
+
+.tablet-reloj-modal {
+  width: min(520px, 100%);
+  background: #121826;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.tablet-reloj-modal h2 {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.tablet-reloj-modal-hint {
+  text-align: center;
+  color: #94a3b8;
+  margin: 0 0 16px;
+}
+
+.tablet-reloj-video-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 4 / 3;
+}
+
+.tablet-reloj-video {
+  object-fit: cover;
+}
+
+.tablet-reloj-video-anchor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.tablet-reloj-video-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0f172a;
+}
+
+/* Solo espejar cámara frontal (selfie); trasera QR sin espejo */
+.tablet-reloj-video-fill--mirror {
+  transform: scaleX(-1);
+}
+
+.tablet-reloj-camera-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Suave: no tapar el preview (antes un mask negro dejaba todo en negro) */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.tablet-reloj-camera-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tablet-reloj-face-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: translateY(-4%);
+}
+
+.tablet-reloj-face-guide--modal {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  transform: none;
+}
+
+.tablet-reloj-face-oval {
+  width: min(52vw, 280px);
+  height: min(64vw, 340px);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 24px rgba(74, 98, 184, 0.1);
+  background: transparent;
+  animation: tablet-reloj-oval-breathe 3s ease-in-out infinite;
+}
+
+.tablet-reloj-qr-frame {
+  width: min(56vw, 300px);
+  height: min(56vw, 300px);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 24px rgba(74, 98, 184, 0.08);
+  background: transparent;
+  animation: tablet-reloj-oval-breathe 3s ease-in-out infinite;
+}
+
+.tablet-reloj-kiosco-video-wrap--live .tablet-reloj-qr-frame {
+  border-color: rgba(74, 222, 128, 0.85);
+  box-shadow: 0 0 28px rgba(74, 222, 128, 0.25);
+}
+
+.tablet-reloj-kiosco-video-wrap--live .tablet-reloj-face-oval {
+  border-color: rgba(74, 222, 128, 0.85);
+  box-shadow: 0 0 28px rgba(74, 222, 128, 0.25);
+}
+
+.tablet-reloj-kiosco-video-wrap--busy .tablet-reloj-face-oval {
+  border-color: rgba(251, 191, 36, 0.8);
+  animation: tablet-reloj-oval-busy 1.2s ease-in-out infinite;
+}
+
+.tablet-reloj-face-guide-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.tablet-reloj-corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(74, 98, 184, 0.75);
+  opacity: 0.9;
+}
+
+.tablet-reloj-corner--tl {
+  top: 18px;
+  left: 18px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 8px 0 0 0;
+}
+
+.tablet-reloj-corner--tr {
+  top: 18px;
+  right: 18px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 8px 0 0;
+}
+
+.tablet-reloj-corner--bl {
+  bottom: 18px;
+  left: 18px;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 8px;
+}
+
+.tablet-reloj-corner--br {
+  bottom: 18px;
+  right: 18px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 8px 0;
+}
+
+.tablet-reloj-scan-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.9), transparent);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.6);
+  animation: tablet-reloj-scan 2.2s ease-in-out infinite;
+}
+
+@keyframes tablet-reloj-oval-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes tablet-reloj-oval-busy {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tablet-reloj-scan {
+  0% {
+    top: 22%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 72%;
+    opacity: 0;
+  }
+}
+
+.tablet-reloj-video-standby {
+  position: fixed;
+  width: 320px;
+  height: 240px;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tablet-reloj-modal-video-hole {
+  position: relative;
+  height: min(360px, 48vh);
+  min-height: 240px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.tablet-reloj-modal-video-hole--fancy {
+  border-radius: 20px;
+  border: 1px solid rgba(74, 98, 184, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-corner {
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-corner--tl {
+  top: 12px;
+  left: 12px;
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-corner--tr {
+  top: 12px;
+  right: 12px;
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-corner--bl {
+  bottom: 12px;
+  left: 12px;
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-corner--br {
+  bottom: 12px;
+  right: 12px;
+}
+
+.tablet-reloj-modal-video-hole--fancy .tablet-reloj-face-oval {
+  width: min(42vw, 220px);
+  height: min(52vw, 270px);
+}
+
+.tablet-reloj-modal-video-anchor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.tablet-reloj-modal--camara {
+  max-width: 520px;
+}
+
+.tablet-reloj-kiosco-hole {
+  display: none;
+}
+
+.tablet-reloj-canvas {
+  display: none;
+}
+
+.tablet-reloj-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tablet-reloj-modal-actions button {
+  flex: 1;
+}
+
+.tablet-reloj-btn-primary,
+.tablet-reloj-btn-ghost {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.tablet-reloj-btn-icon {
+  min-width: 44px;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.tablet-reloj-btn-primary {
+  background: linear-gradient(135deg, #4a62b8, #4a62b8);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(74, 98, 184, 0.3);
+}
+
+.tablet-reloj-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tablet-reloj-exito {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.tablet-reloj-exito-banner {
+  margin: 0 0 16px;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #22c55e;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 40px rgba(34, 197, 94, 0.45);
+}
+
+.tablet-reloj-exito-saludo {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: -0.01em;
+}
+
+.tablet-reloj-exito-nombre {
+  margin: 0 0 8px;
+  font-size: clamp(1.05rem, 2.6vw, 1.28rem);
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.tablet-reloj-exito-hora {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #86efac;
+  font-weight: 600;
+}
+
+.tablet-reloj-exito-detalle {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+.tablet-reloj-exito-foto {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(34, 197, 94, 0.55);
+  box-shadow: 0 0 32px rgba(34, 197, 94, 0.25);
+}
+
+.tablet-reloj-exito-tarde {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.tablet-reloj-exito-puntual {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.tablet-reloj-exito-confianza {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.tablet-reloj-exito-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(34, 197, 94, 0.45);
+}
+
+.tablet-reloj-exito-tipo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.tablet-reloj-exito-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 12, 20, 0.88);
+  border-radius: 20px;
+  animation: tablet-reloj-exito-in 0.35s ease-out;
+}
+
+@keyframes tablet-reloj-exito-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tablet-reloj-error-modal {
+  text-align: center;
+}
+
+.tablet-reloj-config {
+  margin: 0 24px 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tablet-reloj-config input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e8edf5;
+}
+
+.tablet-reloj-config-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.tablet-reloj-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #94a3b8;
+  padding: 24px 12px;
+}
+
+.tablet-reloj-estado {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tablet-reloj-estado--none {
+  color: #94a3b8;
+}
+
+.tablet-reloj-estado--entrada {
+  color: #38bdf8;
+}
+
+.tablet-reloj-estado--completo {
+  color: #4ade80;
+}
+
+.tablet-reloj-estado--warn {
+  color: #fbbf24;
+}
+
+.tablet-reloj-card--done {
+  opacity: 0.55;
+}
+
+.tablet-reloj-card--nofoto {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+.tablet-reloj-modal--pin {
+  max-width: 360px;
+}
+
+.tablet-reloj-pin-input {
+  width: 100%;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e8edf5;
+}
+
+.tablet-reloj-config label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.tablet-reloj-config input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Modo kiosco con sensor de presencia */
+.tablet-reloj-page--kiosco {
+  min-height: 100vh;
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-header {
+  padding: 4px 10px;
+  min-height: 0;
+  gap: 6px 10px;
+  background: rgba(7, 8, 15, 0.55);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-header h1 {
+  font-size: 0.95rem;
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-sub {
+  margin: 1px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-header-actions {
+  gap: 4px;
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-btn-ghost {
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  border-radius: 8px;
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-btn-icon {
+  padding: 5px 8px;
+  min-width: 30px;
+}
+
+.tablet-reloj-kiosco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 20px;
+  gap: 12px;
+}
+
+/* Modo facial: terminal futurista a pantalla completa (el body no scrollea, todo tiene que entrar). */
+.tablet-reloj-page--facial {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(74, 98, 184, 0.14), transparent 60%),
+    linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+    #040711;
+}
+
+.tablet-reloj-page--facial .tablet-reloj-header {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.07), transparent), rgba(4, 7, 17, 0.7);
+  border-bottom-color: rgba(34, 211, 238, 0.18);
+  box-shadow: 0 1px 0 rgba(34, 211, 238, 0.06), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tablet-reloj-page--facial .tablet-reloj-header h1 {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: clamp(0.78rem, 1.5vw, 0.98rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #e6fbff, #22d3ee 60%, #4a62b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.35));
+}
+
+.tablet-reloj-page--facial .tablet-reloj-sub {
+  margin-top: 4px;
+  font-family: 'Share Tech Mono', ui-monospace, monospace;
+  font-size: clamp(0.66rem, 1.4vw, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(34, 211, 238, 0.65);
+}
+
+.tablet-reloj-page--facial .tablet-reloj-btn-ghost {
+  background: rgba(34, 211, 238, 0.07);
+  border-color: rgba(34, 211, 238, 0.28);
+  color: #bff6ff;
+}
+
+.tablet-reloj-page.tablet-reloj-page--facial .tablet-reloj-kiosco {
+  min-height: 0;
+  padding: 6px 8px 8px;
+}
+
+.tablet-reloj-kiosco-video-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 58vh;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(74, 98, 184, 0.12),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(74, 98, 184, 0.08);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.tablet-reloj-kiosco-video-wrap--live {
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.25),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 72px rgba(74, 222, 128, 0.18);
+}
+
+.tablet-reloj-kiosco-video-wrap--busy {
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, 0.2),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 64px rgba(251, 191, 36, 0.12);
+}
+
+.tablet-reloj-kiosco-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* legacy class — video usa tablet-reloj-video--kiosco */
+
+.tablet-reloj-kiosco-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 20px 22px 26px;
+  pointer-events: none;
+}
+
+.tablet-reloj-kiosco-top,
+.tablet-reloj-kiosco-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.tablet-reloj-kiosco-bottom {
+  width: 100%;
+  padding-top: 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
+
+.tablet-reloj-kiosco-overlay .tablet-reloj-btn-marcar {
+  pointer-events: auto;
+  margin-top: 4px;
+  padding: 16px 36px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 45%, #4a62b8 100%);
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(74, 98, 184, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tablet-reloj-kiosco-overlay .tablet-reloj-btn-marcar:active {
+  transform: scale(0.97);
+}
+
+.tablet-reloj-page--kiosco .tablet-reloj-kiosco {
+  padding: 0 12px 14px;
+}
+
+.tablet-reloj-kiosco-hint {
+  margin: 0;
+  font-size: clamp(1rem, 2.6vw, 1.28rem);
+  text-align: center;
+  color: #f8fafc;
+  max-width: 520px;
+  line-height: 1.45;
+  font-weight: 500;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+.tablet-reloj-sensor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: border-color 0.25s, color 0.25s, box-shadow 0.25s, background 0.25s;
+  pointer-events: auto;
+}
+
+.tablet-reloj-sensor--activo {
+  color: #bbf7d0;
+  background: rgba(20, 83, 45, 0.55);
+  border-color: rgba(74, 222, 128, 0.55);
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.28);
+}
+
+.tablet-reloj-sensor--face {
+  color: #bfdbfe;
+  background: rgba(30, 64, 175, 0.5);
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
+}
+
+.tablet-reloj-sensor--face .tablet-reloj-sensor-dot {
+  background: #60a5fa;
+  animation: tablet-reloj-pulse 1s ease-in-out infinite;
+}
+
+.tablet-reloj-kiosco-video-wrap--face .tablet-reloj-face-oval {
+  border-color: rgba(96, 165, 250, 0.85);
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.35);
+}
+
+.tablet-reloj-sensor--busy {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.tablet-reloj-sensor-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.tablet-reloj-sensor--activo .tablet-reloj-sensor-dot {
+  background: #22c55e;
+  animation: tablet-reloj-pulse 1.2s ease-in-out infinite;
+}
+
+.tablet-reloj-sensor--busy .tablet-reloj-sensor-dot {
+  background: #fbbf24;
+  animation: tablet-reloj-pulse 0.7s ease-in-out infinite;
+}
+
+@keyframes tablet-reloj-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.35);
+  }
+}
+
+.tablet-reloj-spinner--lg {
+  width: 56px;
+  height: 56px;
+  margin-top: 16px;
+}
+
+.tablet-reloj-error-kiosco {
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+}

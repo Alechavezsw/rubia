@@ -1,0 +1,438 @@
+.flota-admin-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  color: #000;
+}
+
+.flota-admin-loading-msg {
+  text-align: center;
+  padding: 40px;
+  color: #000;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  max-width: 420px;
+  margin: 48px auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.flota-admin-estadisticas-cargando {
+  margin: 0;
+  color: #000;
+}
+
+.flota-admin-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.flota-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.flota-admin-header h1 {
+  margin: 0;
+  color: #000;
+  font-size: 2rem;
+}
+
+.flota-admin-header p {
+  margin: 5px 0 0 0;
+  color: #000;
+  font-size: 0.95rem;
+}
+
+.flota-admin-solicitudes-badge {
+  margin: 10px 0 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fef9c3;
+  color: #000;
+  font-size: 0.9rem;
+  border: 1px solid #000;
+}
+
+.flota-admin-solicitudes-badge strong {
+  font-size: 1.05rem;
+}
+
+.flota-admin-badge-salida {
+  background: #dbeafe;
+}
+
+.flota-admin-poll-hint {
+  margin: 6px 0 0 0;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.filtros-section,
+.estadisticas-section,
+.retrasados-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.filtros-section h2,
+.estadisticas-section h2,
+.retrasados-section h2 {
+  margin: 0 0 20px 0;
+  color: #000;
+  font-size: 1.5rem;
+}
+
+.filtros-row {
+  display: flex;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.filtros-row .form-group {
+  flex: 1;
+}
+
+.filtros-row .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #000;
+  font-size: 0.9rem;
+}
+
+.filtros-row .form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #000;
+}
+
+.estadisticas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.flota-admin-page .stat-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+}
+
+.flota-admin-page .stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.flota-admin-page .stat-card.retrasados {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.flota-admin-page .stat-icon {
+  font-size: 2.5rem;
+}
+
+.flota-admin-page .stat-content {
+  flex: 1;
+}
+
+.flota-admin-page .stat-label {
+  font-size: 0.85rem;
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.flota-admin-page .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.retrasados-list {
+  display: grid;
+  gap: 15px;
+}
+
+.retrasado-card {
+  background: #fee2e2;
+  border: 2px solid #ef4444;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.retrasado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.retrasado-header h3 {
+  margin: 0;
+  color: #000;
+  font-size: 1.25rem;
+}
+
+.retraso-badge {
+  padding: 6px 12px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.retrasado-info {
+  display: grid;
+  gap: 8px;
+}
+
+.retrasado-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.retrasado-info .info-label {
+  font-weight: 600;
+  color: #000;
+}
+
+.retrasado-info .info-value {
+  color: #000;
+}
+
+.retrasado-text {
+  color: #000;
+  font-weight: 700;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-primary:hover {
+  background: #e5e5e5;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-secondary:hover {
+  background: #e5e5e5;
+}
+
+.parque-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.parque-section h2 {
+  margin: 0 0 10px 0;
+  color: #000;
+  font-size: 1.5rem;
+}
+
+.parque-section-desc {
+  margin: 0 0 18px 0;
+  color: #000;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.flota-reservas-admin-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.flota-reservas-admin-title-row h2 {
+  margin: 0;
+}
+
+.flota-reservas-admin-section .btn-sm {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.parque-error {
+  background: #fef2f2;
+  border: 1px solid #000;
+  color: #000;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.parque-error-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #000;
+}
+
+.parque-error-hint code {
+  font-size: 0.78rem;
+  word-break: break-all;
+  color: #000;
+}
+
+.parque-table-wrap {
+  overflow-x: auto;
+}
+
+.parque-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.parque-table th,
+.parque-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.parque-table th {
+  font-weight: 700;
+  color: #000;
+  background: #f8fafc;
+}
+
+.parque-table td {
+  color: #000;
+}
+
+.parque-select {
+  width: 100%;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #000;
+  background: #fff;
+}
+
+.parque-input-detalle {
+  width: 100%;
+  min-width: 180px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #000;
+}
+
+.parque-input-detalle:disabled {
+  background: #f1f5f9;
+  color: #000;
+}
+
+.btn-parque-save {
+  white-space: nowrap;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.parque-actions-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-parque-delete {
+  white-space: nowrap;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  border: 2px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #fff;
+  color: #000;
+}
+
+.btn-parque-delete:hover:not(:disabled) {
+  background: #e5e5e5;
+}
+
+.btn-parque-delete:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.parque-current-label {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #000;
+  font-weight: 500;
+}
+
+.flota-reservas-admin-vacio {
+  color: #000;
+}
+
+@media (max-width: 600px) {
+  .filtros-row {
+    flex-wrap: wrap;
+  }
+
+  .filtros-row .form-group {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .filtros-row .form-group input,
+  .filtros-row .form-group select {
+    width: 100%;
+    min-width: 0;
+  }
+}

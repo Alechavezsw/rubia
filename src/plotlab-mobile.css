@@ -1,0 +1,520 @@
+/**
+ * Rubia Motors — refuerzos móvil (viewport ≤768px).
+ * Las reglas por defecto de escritorio viven en app.css / Board.css / Header.css;
+ * aquí solo se anula o complementa bajo este breakpoint.
+ */
+
+@media (max-width: 768px) {
+  .trello-plot-app {
+    padding: 0 max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    box-sizing: border-box;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trello-plot-app:has(.tp-header) {
+    padding-top: 0;
+  }
+
+  .trello-plot-app--phone .tp-header {
+    flex-shrink: 0;
+  }
+
+  .trello-plot-app--phone .filters-bar--phone {
+    flex-shrink: 0;
+  }
+
+  .tp-header h1 {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+  }
+
+  .board-panel {
+    padding: 8px;
+    border-radius: 12px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .filters-bar {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 14px;
+  }
+
+  .library-button-container .brand-button,
+  .library-button-container .library-button,
+  .library-button-container .brief-link-button {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Un solo scroll horizontal: el carril es `.columns-grid`. */
+  .board-wrapper {
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+
+  .trello-plot-app--phone .app-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 6px !important;
+  }
+
+  .trello-plot-app--phone .board-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .trello-plot-app--phone .board-rail-arrow {
+    display: none;
+  }
+
+  .columns-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 6px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    padding: 0 2px 6px;
+    grid-template-columns: unset;
+    min-height: 0;
+    flex: 1 1 auto;
+    height: 100%;
+  }
+
+  .board-column {
+    /* Peek de la siguiente columna para sugerir scroll horizontal */
+    flex: 0 0 min(78vw, 300px);
+    width: min(78vw, 300px);
+    min-width: min(78vw, 300px);
+    max-width: min(78vw, 300px);
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+    padding: 10px;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trello-plot-app--phone .board-column > header {
+    flex-shrink: 0;
+  }
+
+  .trello-plot-app--phone .board-column .column-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 8px;
+    gap: 8px;
+    padding-right: 4px;
+  }
+
+  .trello-plot-app--phone .board-column > header h3 {
+    font-size: 0.92rem;
+  }
+
+  .trello-plot-app--phone .board-column > header .column-eyebrow {
+    font-size: 0.68rem;
+  }
+
+  /* Cards: priorizar OP + cliente; menos ruido táctil */
+  .trello-plot-app--phone .task-card {
+    padding: 10px 11px;
+    border-radius: 10px;
+    margin-bottom: 0;
+    min-height: 72px;
+  }
+
+  .trello-plot-app--phone .task-card .task-title,
+  .trello-plot-app--phone .task-card .task-min-op {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .trello-plot-app--phone .task-card .task-min-client,
+  .trello-plot-app--phone .task-card .task-client {
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .trello-plot-app--phone .task-card .task-description,
+  .trello-plot-app--phone .task-card .task-people,
+  .trello-plot-app--phone .task-card .task-contact-info-compact,
+  .trello-plot-app--phone .task-card .task-dni-cuit,
+  .trello-plot-app--phone .task-card .task-location-pill,
+  .trello-plot-app--phone .task-card .task-photo {
+    display: none !important;
+  }
+
+  .trello-plot-app--phone .task-card .task-toolbar,
+  .trello-plot-app--phone .task-card .task-actions-extra {
+    display: flex !important;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .trello-plot-app--phone .task-card .task-action-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .trello-plot-app--phone .task-card.is-minimized {
+    min-height: 64px;
+    padding: 10px 12px;
+  }
+
+  .trello-plot-app--phone .task-min-thumb {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    max-width: 48px;
+    max-height: 48px;
+  }
+
+  .trello-plot-app--phone .column-empty {
+    font-size: 0.85rem;
+    padding: 16px 8px;
+  }
+
+  .trello-plot-app--phone .column-show-more-btn {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .app-layout {
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .trello-plot-app--phone .insights-panel {
+    display: none;
+  }
+
+  .trello-plot-app--phone .app-layout {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 6px;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+
+  .trello-plot-app--phone .board-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-strip {
+    flex-shrink: 0;
+  }
+
+  /* Strip de filtros: compacto (flex-shrink ya arriba) */
+  .trello-plot-app--phone .board-phone-filter-strip {
+    margin: 0 0 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-strip-count {
+    font-size: 0.8rem;
+    color: var(--text-primary, #e2e8f0);
+    line-height: 1.25;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-strip-count strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-chips {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-chip {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: rgba(226, 232, 240, 0.95);
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-chip:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 4px;
+  }
+
+  .trello-plot-app--phone .board-phone-filter-strip-hint {
+    margin: 4px 0 0;
+    font-size: 0.7rem;
+    color: rgba(148, 163, 184, 0.95);
+  }
+
+  .trello-plot-app--phone .filters-bar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .trello-plot-app--phone .plotai-overlay {
+    display: flex !important;
+  }
+
+  .board-wrapper--no-drag .task-card,
+  .board-wrapper--no-drag .task-card.is-drag-surface {
+    transition: none !important;
+    animation: none !important;
+    touch-action: manipulation;
+  }
+
+  .board-wrapper--no-drag .board-column {
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  /* Utilidad compartida para tablas en móvil */
+  .plotlab-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* ==========================================================================
+ * Toda la app en teléfono (≤600px)
+ * Reglas transversales: las pantallas cargan su CSS después que este archivo,
+ * por eso lo que define el "molde" mobile va con !important.
+ * ========================================================================== */
+
+/* iPhone hace zoom al enfocar un campo con letra menor a 16px */
+@media (max-width: 768px) and (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='button']):not([type='submit']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  /* Tocar sin el retardo de doble toque y sin el resaltado gris de Android */
+  button,
+  a,
+  [role='button'],
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-width: 600px) {
+  /* --- Modales: hoja que sube desde abajo, a todo el ancho --- */
+  .modal-overlay {
+    padding: 0 !important;
+    align-items: end !important;
+    justify-items: stretch !important;
+    justify-content: stretch !important;
+    /* Si el overlay es grid, su columna no puede crecer más que la pantalla */
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .modal-overlay > .modal-content,
+  .modal-overlay > .modal,
+  .modal-overlay > [role='dialog'] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    max-height: 94dvh !important;
+    margin: 0 !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  .modal-content .modal-header,
+  .modal .modal-header {
+    padding: 14px 16px !important;
+    gap: 10px;
+  }
+
+  .modal-content .modal-header h2,
+  .modal .modal-header h2 {
+    font-size: 1.15rem !important;
+    line-height: 1.25;
+  }
+
+  .modal-content .modal-body,
+  .modal .modal-body {
+    padding: 14px 16px !important;
+  }
+
+  .modal-content .modal-footer,
+  .modal .modal-footer,
+  .modal-content .modal-actions {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) !important;
+    gap: 8px !important;
+  }
+
+  .modal-close,
+  .modal-content .close-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Botones y campos con tamaño cómodo para el dedo */
+@media (max-width: 768px) and (pointer: coarse) {
+  /* :where() = especificidad cero: cualquier min-height propio de una pantalla gana */
+  :where(
+      button:not([class*='chip']):not([class*='dot']):not([class*='swatch']):not([class*='day']),
+      [role='button'],
+      select,
+      input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file'])
+    ) {
+    min-height: 36px;
+  }
+}
+
+/* Con un modal abierto, los botones flotantes no tapan su pie */
+@media (max-width: 768px) {
+  body:has(.modal-overlay) .staff-floating-dock,
+  body:has(.modal-overlay) .tema-toggle-flotante {
+    display: none !important;
+  }
+}
+
+/* Barras de pestañas: si no entran, se deslizan en vez de cortarse */
+@media (max-width: 768px) {
+  :where([class$='-tabs'], [class*='-tabs '], [role='tablist']) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :where([class$='-tabs'], [class*='-tabs '], [role='tablist'])::-webkit-scrollbar {
+    display: none;
+  }
+
+  :where([class$='-tabs'], [class*='-tabs '], [role='tablist']) > :where(button, a, [role='tab']) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  /* --- Tarjetas de KPI / resumen: de a dos por fila en vez de una --- */
+  :where(
+      [class$='kpis'], [class*='kpis '],
+      [class$='kpi-grid'], [class*='kpi-grid '],
+      [class$='stats-grid'], [class*='stats-grid '],
+      [class$='metrics-grid'], [class*='metrics-grid '],
+      [class$='resumen-grid'], [class*='resumen-grid ']
+    ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  :where(
+      [class$='kpis'], [class*='kpis '],
+      [class$='kpi-grid'], [class*='kpi-grid '],
+      [class$='stats-grid'], [class*='stats-grid '],
+      [class$='metrics-grid'], [class*='metrics-grid '],
+      [class$='resumen-grid'], [class*='resumen-grid ']
+    ) > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* --- Encabezados de pantalla: título + acciones que bajan prolijas --- */
+  :where([class$='-header'], [class*='-header ']):not([class*='modal']):not(.tp-header) {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  :where([class$='-header'], [class*='-header ']):not([class*='modal']) :where(h1) {
+    font-size: clamp(1.3rem, 6vw, 1.65rem) !important;
+    line-height: 1.2;
+  }
+
+  :where([class$='-header'], [class*='-header ']):not([class*='modal']) :where(button, a) {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  /* --- Barras de filtros: los campos llenan la fila en vez de quedar sueltos --- */
+  :where([class$='-filters'], [class*='-filters '], [class$='-toolbar'], [class*='-toolbar '])
+    > :where(input, select) {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  :where([class$='-filters'], [class*='-filters '], [class$='-toolbar'], [class*='-toolbar '])
+    > :where(input[type='text'], input[type='search'], input:not([type])) {
+    flex-basis: 100%;
+  }
+}

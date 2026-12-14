@@ -1,0 +1,3600 @@
+.rrhh-horarios-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 20px;
+}
+
+.rrhh-horarios-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.rrhh-horarios-loading .spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.rrhh-horarios-header {
+  margin-bottom: 30px;
+}
+
+.rrhh-horarios-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Tabs */
+.rrhh-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.rrhh-tab {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rrhh-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rrhh-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+/* Filtros */
+.rrhh-filters-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.rrhh-filter-mes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.rrhh-filter-select,
+.rrhh-date-input {
+  padding: 10px 12px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+/* Opciones del desplegable legibles (evita fondo blanco con texto blanco) */
+.rrhh-filter-select option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.rrhh-filter-select:focus,
+.rrhh-date-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #243044;
+}
+
+/* Tab Content */
+.rrhh-tab-content {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 24px;
+  color: #e2e8f0;
+  color-scheme: dark;
+}
+
+.rrhh-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rrhh-section-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* Cards */
+.rrhh-horarios-list,
+.rrhh-turnos-list,
+.rrhh-ausencias-list,
+.rrhh-asistencia-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.rrhh-horarios-list > p,
+.rrhh-turnos-list > p,
+.rrhh-ausencias-list > p,
+.rrhh-asistencia-list > p {
+  color: #4b5563;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+}
+
+.rrhh-horario-card,
+.rrhh-turno-card,
+.rrhh-ausencia-card,
+.rrhh-asistencia-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: auto;
+}
+
+.rrhh-horario-info,
+.rrhh-turno-info,
+.rrhh-ausencia-info,
+.rrhh-asistencia-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.rrhh-horario-info h3,
+.rrhh-turno-info h3,
+.rrhh-ausencia-info h3,
+.rrhh-asistencia-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.rrhh-horario-info p,
+.rrhh-turno-info p,
+.rrhh-ausencia-info p,
+.rrhh-asistencia-info p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.rrhh-horario-info p:empty,
+.rrhh-turno-info p:empty,
+.rrhh-ausencia-info p:empty,
+.rrhh-asistencia-info p:empty {
+  display: none;
+}
+
+.rrhh-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.rrhh-badge.active {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.rrhh-badge.inactive {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.rrhh-badge.pendiente {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.rrhh-badge.aprobado {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.rrhh-badge.rechazado {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.rrhh-badge.normal {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.rrhh-badge.tarde {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.rrhh-badge.ausente {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.rrhh-badge.justificado {
+  background: rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
+}
+
+.rrhh-ausencia-actions,
+.rrhh-turno-actions,
+.rrhh-horario-actions,
+.rrhh-asistencia-actions {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.rrhh-turno-card > .btn-danger,
+.rrhh-horario-card > .btn-danger,
+.rrhh-ausencia-card > .btn-danger,
+.rrhh-asistencia-card > .btn-danger {
+  align-self: flex-start;
+  margin-top: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-success,
+.btn-warning {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.btn-success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+.btn-warning {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+
+.btn-back {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Modal */
+.rrhh-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.rrhh-modal {
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.rrhh-modal h2 {
+  margin: 0 0 24px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.rrhh-asistencia-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Reportes */
+.rrhh-reportes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.rrhh-reporte-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.rrhh-reporte-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rrhh-reporte-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #3b82f6;
+  margin: 0 0 8px 0;
+}
+
+.rrhh-reporte-periodo {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.rrhh-info-box {
+  background: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.rrhh-info-box p {
+  margin: 0 0 12px 0;
+  color: #4b5563;
+}
+
+.rrhh-info-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rrhh-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rrhh-tab {
+    white-space: nowrap;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .rrhh-horarios-list,
+  .rrhh-turnos-list,
+  .rrhh-ausencias-list,
+  .rrhh-asistencia-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rrhh-filters-section {
+    flex-direction: column;
+  }
+
+  .rrhh-filters-section > * {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   Importar Reloj Biom?trico
+   ============================================ */
+.rrhh-reloj-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reloj-intro h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.reloj-intro p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 760px;
+  line-height: 1.5;
+}
+
+.reloj-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.reloj-config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reloj-config-field label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.reloj-config-field input[type='number'],
+.reloj-config-field select {
+  padding: 8px 10px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: var(--text-primary);
+  width: 130px;
+}
+
+.reloj-config-check {
+  justify-content: flex-end;
+}
+
+.reloj-config-check label {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.reloj-config-check label input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* Valor fijo (no editable) mostrado como un input */
+.reloj-config-fija {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-secondary, #cbd5e1);
+  width: 130px;
+  font-size: 0.85rem;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.reloj-upload {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.reloj-filename {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.reloj-procesando {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.reloj-error {
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+  color: #fca5a5;
+}
+
+.reloj-totales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.reloj-total-card {
+  flex: 1;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.reloj-total-num {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.reloj-total-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.reloj-total-extra .reloj-total-num {
+  color: #f59e0b;
+}
+
+.reloj-total-warn {
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.reloj-total-warn .reloj-total-num {
+  color: #ef4444;
+}
+
+.reloj-total-periodo .reloj-total-label {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.reloj-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reloj-informe-ia {
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.reloj-informe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(59, 130, 246, 0.12);
+  font-weight: 600;
+}
+
+.reloj-informe-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.reloj-informe-body {
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.reloj-informe-body h1,
+.reloj-informe-body h2,
+.reloj-informe-body h3 {
+  margin: 12px 0 8px;
+}
+
+.reloj-informe-body ul {
+  padding-left: 20px;
+}
+
+.reloj-tabla-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.reloj-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.reloj-tabla th,
+.reloj-tabla td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reloj-tabla th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.reloj-td-nombre {
+  font-weight: 600;
+}
+
+.reloj-td-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.reloj-td-extra {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.reloj-row-warn td {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.reloj-match-ok {
+  color: #22c55e;
+  font-size: 0.82rem;
+}
+
+.reloj-match-no {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.reloj-vinculo-select {
+  max-width: 230px;
+  padding: 5px 8px;
+  background-color: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f1f5f9;
+  font-size: 0.82rem;
+  color-scheme: dark;
+}
+
+.reloj-vinculo-select option {
+  background-color: #000;
+  color: #f1f5f9;
+}
+
+.reloj-vinculo-auto {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.reloj-vinculo-manual {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.reloj-vinculo-none {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--text-muted);
+}
+
+.reloj-detalle-btn {
+  padding: 5px 12px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  color: #93c5fd;
+  cursor: pointer;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.reloj-detalle-btn:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+.reloj-detalle-row > td {
+  padding: 0 12px 12px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.reloj-detalle-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.reloj-detalle-tabla th,
+.reloj-detalle-tabla td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.reloj-detalle-tabla th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.reloj-sesion-warn td {
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.reloj-cruza {
+  color: #f59e0b;
+  font-size: 0.75rem;
+}
+
+.reloj-obs {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.reloj-ok {
+  padding: 12px 16px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 10px;
+  color: #86efac;
+}
+
+.reloj-total-tarde .reloj-total-num {
+  color: #f59e0b;
+}
+
+.reloj-btn-guardar {
+  background: #16a34a !important;
+}
+
+.reloj-check-tardanzas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Toggle de vista */
+.reloj-vista-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.reloj-vista-btn {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.reloj-vista-btn.active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+}
+
+/* Planilla editable */
+.reloj-planilla {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reloj-planilla-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.reloj-planilla-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.reloj-planilla-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reloj-planilla-legend .lg {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.lg-ok { background: rgba(34, 197, 94, 0.5); }
+.lg-tarde { background: rgba(245, 158, 11, 0.6); }
+.lg-aus { background: rgba(239, 68, 68, 0.55); }
+.lg-warn { background: rgba(234, 179, 8, 0.4); }
+
+.reloj-planilla-scroll {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.reloj-planilla-tabla {
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.reloj-planilla-tabla th,
+.reloj-planilla-tabla td {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.reloj-planilla-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #1e293b;
+  text-align: left !important;
+  padding: 6px 10px;
+  min-width: 205px;
+  max-width: 205px;
+}
+
+.reloj-planilla-emp {
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.reloj-planilla-emp-nombre {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+/* Editor de horario fijo (entrada/salida est?ndar) */
+.reloj-fijo-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.reloj-fijo-editor.compacto {
+  transform: scale(0.92);
+  transform-origin: left center;
+}
+
+.reloj-fijo-input {
+  width: 74px;
+  padding: 2px 4px;
+  font-size: 0.72rem;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  color: var(--text-primary);
+}
+
+.reloj-fijo-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+.reloj-fijo-sep {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.reloj-fijo-save {
+  border: none;
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.reloj-fijo-save:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.32);
+}
+
+.reloj-fijo-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.reloj-fijo-novinc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Importador de horarios reales (PERSONAL ACTUAL) */
+.reloj-fijos-import {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.reloj-fijos-import-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.reloj-fijos-import-head p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+.reloj-fijos-preview {
+  margin-top: 14px;
+}
+
+.reloj-fijos-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary, #cbd5e1);
+  flex-wrap: wrap;
+}
+
+.reloj-fijos-preview-bar > div {
+  display: flex;
+  gap: 8px;
+}
+
+.reloj-fijos-tabla-wrap {
+  max-height: 460px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.reloj-fijos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.reloj-fijos-tabla th {
+  position: sticky;
+  top: 0;
+  background: #1e293b;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.reloj-fijos-tabla td {
+  padding: 6px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reloj-fijos-row-warn {
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.reloj-fijos-puesto {
+  font-size: 0.78rem;
+}
+
+.reloj-fijos-puesto span {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Planilla de horarios fijos en la pesta?a Horarios (tema claro) */
+.rrhh-fijos-planilla {
+  margin-bottom: 22px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.rrhh-fijos-planilla .rrhh-section-header h2 {
+  font-size: 1.2rem;
+}
+
+.rrhh-fijos-resumen {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.rrhh-fijos-help {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: #6b7280;
+  max-width: 760px;
+}
+
+.rrhh-fijos-tabla-wrap {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.rrhh-fijos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  color: #1f2937;
+}
+
+.rrhh-fijos-tabla th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  color: #111827;
+  text-align: left;
+  padding: 9px 12px;
+  font-weight: 600;
+  z-index: 1;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.rrhh-fijos-tabla td {
+  padding: 7px 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1f2937;
+}
+
+.rrhh-fijos-row-sin {
+  background: #fafafa;
+}
+
+.rrhh-fijos-nombre-cell {
+  min-width: 200px;
+}
+
+.rrhh-fijos-nombre-editor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.rrhh-fijos-nombre-input {
+  flex: 1 1 72px;
+  min-width: 72px;
+  max-width: 110px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+  color: #111827;
+  background: #fff;
+}
+
+.rrhh-fijos-nombre-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.rrhh-fijos-nombre-input:disabled {
+  opacity: 0.6;
+}
+
+.rrhh-fijos-nombre-save {
+  border: none;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.rrhh-fijos-nombre-save:hover:not(:disabled) {
+  background: #bfdbfe;
+}
+
+.rrhh-fijos-nombre-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rrhh-fijos-login {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.rrhh-fijos-area {
+  color: #374151;
+  white-space: nowrap;
+}
+
+.rrhh-fijos-jornada-input {
+  width: 78px;
+  padding: 5px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+  background: #fff;
+  color: #111827;
+  font-size: 0.82rem;
+}
+
+.rrhh-fijos-jornada-input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.rrhh-fijos-legajo-btn {
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rrhh-fijos-legajo-btn:hover {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+/* Cabecera derecha + selector de mes de horarios fijos */
+.rrhh-fijos-header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rrhh-btn-oscuro {
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rrhh-btn-oscuro:hover {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #f8fafc;
+}
+
+.rrhh-fijos-mes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.rrhh-fijos-mes input {
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  color: #111827;
+  background: #fff;
+}
+
+/* Bot?n eliminar horario fijo */
+.rrhh-fijos-del-btn {
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.rrhh-fijos-del-btn:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.rrhh-fijos-del-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rrhh-fijos-vigente {
+  font-size: 0.68rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.rrhh-fijos-sab {
+  text-align: left;
+  vertical-align: middle;
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.rrhh-fijos-sab-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.rrhh-fijos-sab-row.is-off {
+  opacity: 0.72;
+}
+
+.rrhh-fijos-sab-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rrhh-fijos-sab input[type='checkbox'],
+.reloj-fijos-sab input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rrhh-fijos-sab-times {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.rrhh-fijos-tabla .rrhh-fijos-sab-time.reloj-fijo-input {
+  width: 74px;
+  min-height: 28px;
+  padding: 2px 4px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+.rrhh-fijos-sab-libre {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+.reloj-fijos-sab {
+  text-align: center;
+}
+
+/* Editor de horario fijo dentro de la planilla clara (inputs legibles) */
+.rrhh-fijos-tabla .reloj-fijo-input {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #111827;
+}
+
+.rrhh-fijos-tabla .reloj-fijo-input::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+.rrhh-fijos-tabla .reloj-fijo-sep {
+  color: #6b7280;
+}
+
+/* Planilla de asistencia guardada (tema claro) */
+.rrhh-asis-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rrhh-asis-vbtn {
+  padding: 7px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #374151;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rrhh-asis-vbtn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.rrhh-asis-help {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.rrhh-asis-scroll {
+  overflow: auto;
+  max-height: 600px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.rrhh-asis-tabla {
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  color: #1f2937;
+}
+
+.rrhh-asis-tabla th,
+.rrhh-asis-tabla td {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.rrhh-asis-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #f1f5f9;
+  text-align: left !important;
+  padding: 6px 10px;
+  min-width: 200px;
+  max-width: 200px;
+}
+
+thead .rrhh-asis-sticky {
+  z-index: 3;
+}
+
+.rrhh-asis-emp {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rrhh-asis-tabla thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  color: #111827;
+  padding: 5px 4px;
+  z-index: 1;
+}
+
+.rrhh-asis-dia {
+  min-width: 46px;
+}
+
+.rrhh-asis-dia .dia-dow {
+  display: block;
+  font-size: 0.6rem;
+  color: #94a3b8;
+}
+
+.rrhh-asis-dia .dia-num {
+  display: block;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #1f2937;
+}
+
+.rrhh-asis-dia.finde {
+  background: #e9eef5;
+}
+
+.rrhh-asis-celda {
+  padding: 3px 4px;
+  min-width: 46px;
+  line-height: 1.15;
+  background: #fff;
+}
+
+.rrhh-asis-celda.finde {
+  background: #fff;
+}
+
+.rrhh-asis-celda .celda-h {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.rrhh-asis-celda .celda-h-entrada {
+  color: #2563eb;
+}
+
+.rrhh-asis-celda .celda-h-salida {
+  color: #7c3aed;
+}
+
+.rrhh-asis-celda.celda-tarde .celda-h-entrada {
+  color: #b45309;
+}
+
+.rrhh-asis-celda.celda-aus {
+  background: #fff;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.rrhh-asis-celda.celda-aus .celda-nov-label {
+  color: #991b1b;
+}
+
+.rrhh-asis-celda .celda-vacia {
+  color: #cbd5e1;
+}
+
+.rrhh-asis-celda.celda-ok {
+  background: #fff;
+}
+
+.rrhh-asis-celda.celda-tarde {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+.rrhh-asis-celda.celda-nov {
+  background: #fff;
+  color: #6d28d9;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rrhh-asis-celda.celda-nov--falta {
+  background: #fff;
+  color: #dc2626;
+}
+
+.rrhh-asis-celda.celda-nov--licencia {
+  background: #fff;
+  color: #2563eb;
+}
+
+.rrhh-asis-celda.celda-nov-vinc {
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.45);
+}
+
+.rrhh-asis-celda.celda-sin-marca {
+  background: #fff;
+  color: #64748b;
+}
+
+.rrhh-asis-celda.celda-sin-salida {
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
+}
+
+.celda-nov-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.celda-nov-mini {
+  font-size: 0.55rem;
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.celda-extra-hs {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1.1;
+}
+
+.celda-extra-acum {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #047857;
+  opacity: 0.9;
+  line-height: 1.05;
+}
+
+.rrhh-asis-costo-mini {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #065f46;
+  margin-top: 2px;
+}
+
+.rrhh-extra-liquidacion {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: #1e293b;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 10px;
+  color: #e2e8f0;
+}
+
+.rrhh-extra-liquidacion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.rrhh-extra-liquidacion-head h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: #6ee7b7;
+}
+
+.rrhh-extra-liquidacion-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.rrhh-extra-valor-hora {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.rrhh-extra-valor-hora input {
+  width: 120px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #0f172a;
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+.rrhh-extra-liquidacion-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.rrhh-extra-liquidacion-tabla th,
+.rrhh-extra-liquidacion-tabla td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.rrhh-extra-liquidacion-tabla th {
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.rrhh-extra-liquidacion-tabla tfoot td {
+  border-top: 2px solid rgba(52, 211, 153, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+  color: #f1f5f9;
+}
+
+.rrhh-extra-emp {
+  font-weight: 600;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f8fafc;
+}
+
+.rrhh-extra-he50 {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.rrhh-extra-he100 {
+  color: #fb7185;
+  font-weight: 700;
+}
+
+.rrhh-extra-vacio {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.rrhh-extra-costo {
+  font-weight: 700;
+  color: #6ee7b7;
+  text-align: right;
+}
+
+.rrhh-extra-costo.rrhh-extra-vacio {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.rrhh-extra-liquidacion-tabla th:last-child,
+.rrhh-extra-liquidacion-tabla td.rrhh-extra-costo {
+  text-align: right;
+}
+
+.rrhh-asis-celda.celda-con-extra {
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+.rrhh-asis-celda.celda-nov--horas_extra {
+  background: #fff;
+  color: #047857;
+}
+
+.rrhh-asis-tot-extra {
+  color: #059669;
+  font-weight: 700;
+}
+
+.leyenda-extra {
+  color: #059669;
+  font-weight: 700;
+}
+
+.rrhh-asis-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.rrhh-asis-leyenda .leyenda-ok { color: #4ade80; font-weight: 600; }
+.rrhh-asis-leyenda .leyenda-entrada { color: #93c5fd; font-weight: 700; }
+.rrhh-asis-leyenda .leyenda-salida { color: #c4b5fd; font-weight: 700; }
+.rrhh-asis-leyenda .leyenda-tarde { color: #fbbf24; font-weight: 700; }
+.rrhh-asis-leyenda .leyenda-aus { color: #fca5a5; font-weight: 600; }
+.rrhh-asis-leyenda .leyenda-nov { color: #ddd6fe; font-weight: 600; }
+.rrhh-asis-leyenda .leyenda-sm { color: #94a3b8; font-weight: 600; }
+.rrhh-asis-leyenda .leyenda-extra { color: #34d399; font-weight: 700; }
+
+.rrhh-stats-kpi--extra .rrhh-stats-kpi-val { color: #34d399; }
+
+.celda-sm {
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.rrhh-asis-detalle-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.rrhh-asis-detalle-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 280px;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  color: #111827;
+}
+
+.rrhh-asis-detalle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.rrhh-asis-detalle-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rrhh-asis-detalle-close {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.rrhh-asis-detalle-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.rrhh-asis-detalle-dl dt {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.rrhh-asis-detalle-dl dd {
+  margin: 0;
+}
+
+.rrhh-asis-aclaracion {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rrhh-asis-aclaracion label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.rrhh-asis-aclaracion textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #111827;
+  background: #f8fafc;
+}
+
+.rrhh-asis-aclaracion textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+}
+
+.rrhh-asis-aclaracion-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rrhh-asis-aclaracion .btn-primary {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.rrhh-asis-aclaracion-ok {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.rrhh-asis-aclaracion-error {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #b91c1c;
+}
+
+.rrhh-asis-edicion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.rrhh-asis-edicion-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.rrhh-asis-edicion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rrhh-asis-edicion-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.rrhh-asis-edicion-grid input,
+.rrhh-asis-edicion-grid select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #0f172a;
+}
+
+.rrhh-asis-edicion-horas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.rrhh-asis-edicion-horas strong {
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.rrhh-asis-edicion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rrhh-asis-btn-eliminar {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rrhh-asis-btn-eliminar:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.rrhh-asis-btn-eliminar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.celda-nota {
+  display: inline-block;
+  margin-top: 1px;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: #b45309;
+}
+
+/* Estad?sticas de asistencia */
+.rrhh-stats-tab {
+  color: #1f2937;
+}
+
+.rrhh-stats-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rrhh-stats-modo {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.rrhh-stats-modo-btn {
+  border: none;
+  background: #f8fafc;
+  color: #475569;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.rrhh-stats-modo-btn.active {
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
+
+.rrhh-stats-periodo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.rrhh-stats-periodo input {
+  padding: 5px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+}
+
+.rrhh-stats-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.rrhh-stats-loading,
+.rrhh-stats-empty {
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.rrhh-stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.rrhh-stats-kpi {
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.rrhh-stats-kpi-val {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.rrhh-stats-kpi-lbl {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.rrhh-stats-kpi--ok .rrhh-stats-kpi-val { color: #16a34a; }
+.rrhh-stats-kpi--warn .rrhh-stats-kpi-val { color: #d97706; }
+.rrhh-stats-kpi--bad .rrhh-stats-kpi-val { color: #dc2626; }
+
+.rrhh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rrhh-stats-ranking {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.rrhh-stats-ranking h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.rrhh-stats-ranking .reloj-rank-nombre {
+  color: #111827;
+}
+
+.rrhh-stats-ranking .reloj-rank-bar-wrap {
+  background: #e2e8f0;
+}
+
+.rrhh-stats-ranking .reloj-rank-pct {
+  color: #111827;
+}
+
+.rrhh-stats-ranking .reloj-rank-detalle {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.rrhh-stats-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rrhh-stats-chart-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.rrhh-stats-chart-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: #111827;
+}
+
+.rrhh-stats-tabla-wrap {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.rrhh-stats-tabla-wrap h3 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+}
+
+.rrhh-stats-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.rrhh-stats-tabla th,
+.rrhh-stats-tabla td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.rrhh-stats-tabla th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #374151;
+}
+
+.rrhh-stats-emp {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.rrhh-stats-pct {
+  font-weight: 700;
+}
+
+.rrhh-permisos-cal {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f1f5f9;
+}
+
+.rrhh-permisos-cal .reloj-historial-head h3 {
+  color: #ffffff;
+}
+
+.rrhh-permisos-cal-help {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.rrhh-permisos-cal .reloj-historial-weekdays {
+  color: #ffffff;
+}
+
+.rrhh-permisos-cal .reloj-historial-empty {
+  color: #f8fafc;
+}
+
+.rrhh-permisos-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.rrhh-permisos-cal-day {
+  min-height: 88px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rrhh-permisos-cal-day--empty {
+  border: none;
+  background: transparent;
+  min-height: 0;
+}
+
+.rrhh-permisos-cal-daynum {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #f8fafc;
+}
+
+.rrhh-permisos-cal-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rrhh-permisos-cal-chip {
+  font-size: 0.62rem;
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+.rrhh-permisos-cal-chip--vacaciones {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+.rrhh-permisos-cal-chip--permiso {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+}
+
+.rrhh-permisos-cal-chip--ausencia {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+}
+
+.rrhh-permisos-cal-more {
+  font-size: 0.6rem;
+  color: #cbd5e1;
+}
+
+.rrhh-permisos-cal-lista {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rrhh-permisos-detalle {
+  max-width: 480px;
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.rrhh-permisos-detalle h2 {
+  color: #ffffff;
+}
+
+.rrhh-permisos-detalle p {
+  margin: 0 0 12px;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.rrhh-permisos-detalle strong {
+  color: #f8fafc;
+}
+
+.rrhh-permisos-detalle .btn-secondary {
+  background: rgba(30, 41, 59, 0.95);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rrhh-permisos-detalle .btn-secondary:hover {
+  background: rgba(51, 65, 85, 0.98);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.rrhh-asis-celda.celda-click {
+  cursor: pointer;
+}
+
+.rrhh-asis-celda.celda-click:hover {
+  outline: 2px solid rgba(59, 130, 246, 0.45);
+  outline-offset: -2px;
+}
+
+.rrhh-asis-celda.celda-editable-vacia:hover .celda-sm {
+  color: #93c5fd;
+  font-weight: 800;
+}
+
+/* Bot?n eliminar en la lista de asistencia */
+.rrhh-asis-del-btn {
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.rrhh-asis-del-btn:hover {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.rrhh-asis-tot {
+  background: #f1f5f9;
+  font-weight: 600;
+  padding: 4px 8px;
+  min-width: 48px;
+  color: #111827;
+}
+
+.reloj-planilla-dia {
+  padding: 4px 2px;
+  min-width: 42px;
+  color: var(--text-muted);
+}
+
+.reloj-planilla-dia .dia-dow {
+  display: block;
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+
+.reloj-planilla-dia .dia-num {
+  display: block;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.reloj-planilla-dia.finde,
+.reloj-celda.finde {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.reloj-planilla-tot {
+  padding: 4px 8px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  position: sticky;
+  right: 0;
+}
+
+.reloj-celda {
+  cursor: pointer;
+  padding: 3px 4px;
+  min-width: 42px;
+  line-height: 1.15;
+}
+
+.reloj-celda:hover {
+  outline: 2px solid rgba(59, 130, 246, 0.6);
+  outline-offset: -2px;
+}
+
+.reloj-celda .celda-h {
+  display: block;
+  font-size: 0.7rem;
+}
+
+.reloj-celda .celda-vacia {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.celda-ok { background: rgba(34, 197, 94, 0.16); }
+.celda-warn { background: rgba(234, 179, 8, 0.18); }
+.celda-aus { background: rgba(239, 68, 68, 0.22); color: #fca5a5; font-weight: 700; }
+
+/* Editor de celda */
+.reloj-celda-editor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.reloj-celda-editor {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 18px;
+  width: 320px;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reloj-celda-editor header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reloj-celda-editor header strong {
+  font-size: 0.95rem;
+}
+
+.reloj-celda-editor header span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.reloj-celda-editor-close {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.reloj-celda-aus-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.reloj-celda-horas {
+  display: flex;
+  gap: 12px;
+}
+
+.reloj-celda-horas > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reloj-celda-horas label,
+.reloj-celda-obs label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.reloj-celda-horas input,
+.reloj-celda-obs input {
+  padding: 7px 9px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.reloj-celda-obs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reloj-celda-editor-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Gr?ficos */
+.reloj-charts {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+}
+
+.reloj-chart-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.reloj-chart-card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+/* Ranking */
+.reloj-ranking {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.reloj-ranking h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+}
+
+.reloj-ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reloj-ranking-item {
+  display: grid;
+  grid-template-columns: 32px minmax(140px, 1.4fr) 2fr 48px minmax(150px, auto);
+  align-items: center;
+  gap: 12px;
+}
+
+.reloj-rank-pos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.reloj-rank-1 { background: #facc15; color: #1f2937; }
+.reloj-rank-2 { background: #d1d5db; color: #1f2937; }
+.reloj-rank-3 { background: #d97706; color: #fff; }
+
+.reloj-rank-nombre {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reloj-rank-bar-wrap {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.reloj-rank-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+.reloj-rank-pct {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.reloj-rank-detalle {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.reloj-punt-badge {
+  font-weight: 600;
+}
+
+.reloj-td-tarde {
+  color: #f59e0b;
+}
+
+.reloj-tarde-badge {
+  font-size: 0.7rem;
+  color: #f59e0b;
+  font-style: italic;
+}
+
+.reloj-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reloj-subnav-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.reloj-subnav-btn.active {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.reloj-historial {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.reloj-historial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.reloj-historial-head h3 {
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.reloj-historial-nav {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  cursor: pointer;
+}
+
+.reloj-historial-weekdays,
+.reloj-historial-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.reloj-historial-weekdays {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.reloj-historial-day {
+  min-height: 92px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+  color: inherit;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.reloj-historial-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.reloj-historial-day-num {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.reloj-historial-day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.reloj-historial-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.reloj-historial-stat {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.reloj-historial-stat--ok {
+  color: #4ade80;
+}
+
+.reloj-historial-stat--aus {
+  color: #f87171;
+}
+
+.reloj-historial-stat--tarde {
+  color: #fbbf24;
+}
+
+.reloj-historial-periodo {
+  margin-top: auto;
+  font-size: 0.62rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reloj-historial-day-sin-detalle,
+.reloj-historial-day-vacio {
+  font-size: 0.68rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.reloj-historial-badge {
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.reloj-historial-badge--ia {
+  background: rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.reloj-historial-day--empty {
+  border: none;
+  background: transparent;
+  min-height: 0;
+}
+
+.reloj-historial-day--finde:not(.reloj-historial-day--reporte) {
+  opacity: 0.55;
+}
+
+.reloj-historial-day--reporte {
+  cursor: pointer;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.reloj-historial-day--reporte:hover {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.reloj-historial-day--active {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.reloj-historial-day--alert:not(.reloj-historial-day--active) {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.reloj-historial-day--tarde:not(.reloj-historial-day--active) {
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.2);
+}
+
+.reloj-historial-day:disabled {
+  opacity: 0.45;
+}
+
+.reloj-historial-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.reloj-historial-leyenda-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.reloj-historial-leyenda-dot--ok {
+  background: #4ade80;
+}
+
+.reloj-historial-leyenda-dot--aus {
+  background: #f87171;
+}
+
+.reloj-historial-leyenda-dot--tarde {
+  background: #fbbf24;
+}
+
+.reloj-historial-lista {
+  margin-top: 18px;
+}
+
+.reloj-historial-lista h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.reloj-historial-lista ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reloj-historial-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reloj-historial-item.active {
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.reloj-historial-item-fechas {
+  font-weight: 700;
+}
+
+.reloj-historial-item-stats {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.reloj-historial-item-meta {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.reloj-historial-empty {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.reloj-historial-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.reloj-reporte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .reloj-charts {
+    grid-template-columns: 1fr;
+  }
+  .reloj-ranking-item {
+    grid-template-columns: 28px 1fr 40px;
+    grid-template-areas:
+      'pos nombre pct'
+      'pos bar bar'
+      'pos detalle detalle';
+  }
+  .reloj-rank-pos { grid-area: pos; }
+  .reloj-rank-nombre { grid-area: nombre; }
+  .reloj-rank-bar-wrap { grid-area: bar; }
+  .reloj-rank-pct { grid-area: pct; }
+  .reloj-rank-detalle { grid-area: detalle; }
+  .reloj-historial-day {
+    min-height: 72px;
+    padding: 6px 4px;
+  }
+  .reloj-historial-stat {
+    font-size: 0.62rem;
+  }
+  .reloj-historial-periodo {
+    display: none;
+  }
+}
+
+/* Turnos del dia */
+.rrhh-section-sub {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 0.92rem;
+  font-weight: 400;
+  max-width: 52rem;
+}
+
+.rrhh-turnos-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #e2e8f0;
+}
+
+.rrhh-turnos-dia-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 14px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.rrhh-turnos-dia-nav .btn-secondary {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+
+.rrhh-turnos-dia-nav .btn-secondary:hover {
+  background: #334155;
+}
+
+.rrhh-turnos-dia-fecha {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.rrhh-turnos-dia-fecha input[type="date"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0f172a;
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+.rrhh-turnos-dia-fecha strong {
+  text-transform: capitalize;
+  font-size: 1.05rem;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.rrhh-turnos-dia-nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.rrhh-turnos-dia .btn-link {
+  background: none;
+  border: none;
+  color: #93c5fd;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  padding: 8px;
+}
+
+.rrhh-turnos-swap {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.rrhh-turnos-swap h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.rrhh-turnos-swap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rrhh-turnos-swap-row select {
+  min-width: 200px;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0f172a;
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+.rrhh-turnos-swap-row select option {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.rrhh-turnos-swap-row .btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.rrhh-turnos-swap-arrow {
+  font-size: 1.25rem;
+  color: #94a3b8;
+}
+
+.rrhh-turnos-help {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.rrhh-turnos-msg {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #e2e8f0;
+}
+
+.rrhh-turnos-kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+.rrhh-turnos-kpi strong {
+  color: #f8fafc;
+}
+
+.rrhh-turnos-kpi-sab {
+  color: #fbbf24;
+}
+
+.rrhh-turnos-dia-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rrhh-turnos-dia-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.2fr) minmax(160px, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.rrhh-turnos-dia-row.is-permiso {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(120, 53, 15, 0.45);
+}
+
+.rrhh-turnos-dia-row.is-off {
+  opacity: 0.65;
+}
+
+.rrhh-turnos-dia-persona {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rrhh-turnos-dia-persona strong {
+  font-size: 1rem;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rrhh-turnos-dia-persona small {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.rrhh-turnos-hora {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+}
+
+.rrhh-turnos-dia-horario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rrhh-turnos-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+}
+
+.rrhh-turnos-chip--permiso {
+  background: rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+}
+
+.rrhh-turnos-off {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.rrhh-turnos-sab-medio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.rrhh-turnos-sab-medio select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.8rem;
+  color-scheme: dark;
+}
+
+.rrhh-turnos-sab-medio select option {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.rrhh-turnos-dia-empty {
+  padding: 24px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.rrhh-turnos-permisos-block {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rrhh-turnos-permisos-block .btn-secondary {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  align-self: flex-start;
+}
+
+.rrhh-turnos-permisos-hoy {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rrhh-turnos-permisos-hoy li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(120, 53, 15, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: 0.92rem;
+  color: #fde68a;
+}
+
+.rrhh-turnos-cal-wrap {
+  margin-top: 8px;
+}
+
+.rrhh-fijos-hoy {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rrhh-fijos-hoy-off {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.rrhh-fijos-hoy-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.rrhh-fijos-hoy-val small {
+  font-weight: 600;
+  opacity: 0.75;
+  margin-left: 2px;
+}
+
+.rrhh-fijos-hoy-val--rotativo {
+  color: #c7d2fe;
+}
+
+.rrhh-fijos-hoy-val--override {
+  color: #fcd34d;
+}
+
+.rrhh-turnos-cal {
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.rrhh-turnos-cal-help {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.75);
+}
+
+.rrhh-turnos-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rrhh-turnos-cal-day {
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rrhh-turnos-cal-day--empty {
+  visibility: hidden;
+  pointer-events: none;
+  border: none;
+  background: transparent;
+}
+
+.rrhh-turnos-cal-day.is-today {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.rrhh-turnos-cal-day.is-selected {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.rrhh-turnos-cal-day.is-sunday {
+  opacity: 0.72;
+}
+
+.rrhh-turnos-cal-daynum {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rrhh-turnos-cal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.rrhh-turnos-cal-stat {
+  min-width: 1.25rem;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.rrhh-turnos-cal-stat--ok {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.rrhh-turnos-cal-stat--rot {
+  background: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+}
+
+.rrhh-turnos-cal-stat--perm {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+.rrhh-turnos-chip--rot {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.rrhh-rotativos-bar {
+  margin-bottom: 12px;
+}
+
+.rrhh-rotativos-panel {
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(49, 46, 129, 0.22);
+}
+
+.rrhh-rotativos-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rrhh-rotativos-panel-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #e0e7ff;
+}
+
+.rrhh-rotativos-create,
+.rrhh-rotativos-asignar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  margin: 10px 0;
+}
+
+.rrhh-rotativos-create input[type='text'],
+.rrhh-rotativos-create input[type='number'],
+.rrhh-rotativos-create input[type='date'],
+.rrhh-rotativos-asignar-row select,
+.rrhh-rotativos-asignar-row input {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f1f5f9;
+}
+
+.rrhh-rotativos-create label,
+.rrhh-rotativos-asignar-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.rrhh-rotativos-list,
+.rrhh-rotativos-asignados {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rrhh-rotativos-list li,
+.rrhh-rotativos-asignados li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.rrhh-rotativos-list li.is-off {
+  opacity: 0.55;
+}
+
+.rrhh-rotativos-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.rrhh-rotativos-list li div,
+.rrhh-rotativos-asignados li span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.rrhh-rotativos-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.rrhh-rotativos-slots {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.rrhh-rotativos-slots h4,
+.rrhh-rotativos-asignar h4 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: #c7d2fe;
+}
+
+.rrhh-rotativos-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rrhh-rotativos-slot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+
+.rrhh-rotativos-slot input[type='text'],
+.rrhh-rotativos-slot input[type='time'] {
+  grid-column: 1 / -1;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.65);
+  color: #f8fafc;
+}
+
+.rrhh-rotativos-franco {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  .rrhh-turnos-dia-nav {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .rrhh-turnos-dia-nav-right {
+    justify-content: stretch;
+  }
+  .rrhh-turnos-dia-nav-right .btn-secondary,
+  .rrhh-turnos-dia-nav > .btn-secondary {
+    width: 100%;
+  }
+  .rrhh-turnos-dia-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .rrhh-turnos-swap-row select {
+    min-width: 100%;
+  }
+  .rrhh-turnos-cal-day {
+    min-height: 52px;
+    padding: 4px;
+  }
+}

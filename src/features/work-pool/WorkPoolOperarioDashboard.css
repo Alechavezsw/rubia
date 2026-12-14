@@ -1,0 +1,1426 @@
+/* Panel operario externo — estilo phi (Paperfolio neo-brutalista) */
+
+.phi-root.wp-operario-dash {
+  --wp-dash-accent: var(--phi-purple, #a855f7);
+  --wp-dash-accent-soft: #f3e8ff;
+  --wp-dash-success: #16a34a;
+  --wp-dash-warning: #ca8a04;
+  --wp-dash-error-bg: #fef2f2;
+  --wp-dash-error-border: #fecaca;
+  --wp-dash-gap: clamp(16px, 2.5vw, 20px);
+  --wp-dash-sides: 16px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.phi-root.wp-operario-dash--bolsa-plot {
+  --wp-dash-accent: var(--phi-pink, #ff6b7a);
+  --wp-dash-accent-soft: #fff1f2;
+}
+
+.phi-root.wp-operario-dash .phi-nav-wrap.wp-operario-dash__top-nav {
+  padding: 24px 16px 8px;
+}
+
+.phi-root.wp-operario-dash .phi-nav {
+  max-width: min(1200px, 100% - 32px);
+}
+
+.phi-root.wp-operario-dash .phi-nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.wp-operario-dash__nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--wp-dash-accent-soft);
+}
+
+.wp-operario-dash__nav-logout {
+  flex-shrink: 0;
+}
+
+.wp-operario-dash__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--wp-dash-gap);
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+  padding: 8px var(--wp-dash-sides) clamp(24px, 4vw, 40px);
+}
+
+@media (min-width: 1024px) {
+  .wp-operario-dash__grid {
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+    padding-inline: 16px;
+  }
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__sidebar {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .wp-operario-dash__sidebar {
+    display: flex;
+  }
+}
+
+.wp-operario-dash__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+}
+
+.wp-operario-dash__brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  background: #fff;
+  padding: 4px;
+  box-shadow: 3px 3px 0 0 var(--phi-black, #0b0b0b);
+  flex-shrink: 0;
+}
+
+.wp-operario-dash__brand-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wp-dash-accent);
+}
+
+.wp-operario-dash__brand-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.wp-operario-dash__brand-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__nav-group {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+  overflow: hidden;
+}
+
+.wp-operario-dash__nav-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--phi-muted, #393939);
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: #fafafa;
+}
+
+.wp-operario-dash__bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--wp-dash-accent);
+  flex-shrink: 0;
+}
+
+.wp-operario-dash__nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.08);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.wp-operario-dash__nav-btn:last-child {
+  border-bottom: none;
+}
+
+.wp-operario-dash__nav-btn:hover {
+  background: #f8fafc;
+}
+
+.wp-operario-dash__nav-btn.is-active {
+  background: var(--wp-dash-accent-soft);
+  font-weight: 800;
+}
+
+.wp-operario-dash__nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--phi-black, #0b0b0b);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-operario-dash__nav-badge--hot {
+  background: #16a34a;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  animation: wp-dash-pulse 1.6s ease-out infinite;
+}
+
+.wp-operario-dash__user {
+  margin-top: auto;
+  padding: 14px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-operario-dash__side-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.wp-operario-dash__side-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 var(--phi-black, #0b0b0b);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.wp-operario-dash__side-stat:last-child {
+  grid-column: 1 / -1;
+}
+
+.wp-operario-dash__side-stat.is-hot {
+  background: #ecfdf5;
+}
+
+.wp-operario-dash__side-stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__side-stat-value--sm {
+  font-size: 1.05rem;
+}
+
+.wp-operario-dash__side-stat-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #334155;
+}
+
+.wp-operario-dash__side-card {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: linear-gradient(160deg, #faf5ff 0%, #fff 55%);
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+  overflow: hidden;
+}
+
+.phi-root.wp-operario-dash--bolsa-plot .wp-operario-dash__side-card {
+  background: linear-gradient(160deg, #fff1f2 0%, #fff 55%);
+}
+
+.wp-operario-dash__side-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: rgba(255, 255, 255, 0.7);
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__side-steps {
+  margin: 0;
+  padding: 12px 14px 8px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__side-steps strong {
+  font-weight: 800;
+}
+
+.wp-operario-dash__side-card-note {
+  margin: 0;
+  padding: 8px 14px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.wp-operario-dash__side-card-note.is-hot {
+  color: #065f46;
+}
+
+.wp-operario-dash__user-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wp-operario-dash__user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: var(--wp-dash-accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0b0b0b;
+  flex-shrink: 0;
+}
+
+.wp-operario-dash__user-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0b0b0b;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.wp-operario-dash__user-rol {
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #334155;
+}
+
+.wp-operario-dash__user-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wp-operario-dash__user-alerts button,
+.wp-operario-dash__user-alerts span {
+  border: 2px solid var(--phi-black, #0b0b0b);
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #fef9c3;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__user-alerts button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.wp-operario-dash__side-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  border-radius: 10px;
+  background: #fafafa;
+  color: #0b0b0b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wp-operario-dash__side-link:hover {
+  background: var(--wp-dash-accent-soft);
+}
+
+.wp-operario-dash__logout {
+  padding: 12px 16px !important;
+  font-size: 0.85rem !important;
+}
+
+/* ─── Mobile nav ──────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__mobile-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px var(--wp-dash-sides) 12px;
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .wp-operario-dash__mobile-nav {
+    display: none;
+  }
+}
+
+.wp-operario-dash__mobile-nav button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 0 var(--phi-black, #0b0b0b);
+  transition: transform 0.12s ease;
+}
+
+.wp-operario-dash__mobile-nav button.is-active {
+  background: var(--phi-black, #0b0b0b);
+  color: #fff;
+}
+
+/* ─── Main ────────────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp-dash-gap);
+}
+
+.wp-operario-dash__page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+}
+
+.wp-operario-dash__page-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  background: var(--wp-dash-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wp-operario-dash__page-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.wp-operario-dash__page-meta {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--phi-muted, #393939);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wp-operario-dash__content {
+  padding: clamp(16px, 2.5vw, 22px);
+  background: #fff;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+  flex: 1;
+}
+
+/* ─── Stat cards ──────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__stats,
+.wp-operario-dash__cuenta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--wp-dash-gap);
+  margin-bottom: var(--wp-dash-gap);
+}
+
+.wp-operario-dash__stat {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+  overflow: hidden;
+}
+
+.wp-operario-dash__stat--hot {
+  background: #ecfdf5;
+  box-shadow: 6px 6px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__stat--hot .wp-operario-dash__stat-head {
+  background: #bbf7d0;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--phi-muted, #393939);
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: #fafafa;
+}
+
+.wp-operario-dash__stat-head span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-operario-dash__stat-body {
+  padding: 14px 14px 16px;
+}
+
+.wp-operario-dash__stat-value {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.wp-operario-dash__stat-value--positive {
+  color: var(--wp-dash-success);
+}
+
+.wp-operario-dash__stat-value--accent {
+  color: var(--wp-dash-accent);
+}
+
+.wp-operario-dash__stat-desc {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__stat-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: var(--wp-dash-accent);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+/* ─── Job cards ───────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wp-operario-dash__jobs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wp-operario-dash__jobs-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-operario-dash__jobs-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 var(--phi-black, #0b0b0b);
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__jobs-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__jobs-search input::placeholder {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.wp-operario-dash__jobs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wp-operario-dash__jobs-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b0b;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.wp-operario-dash__jobs-filter span {
+  min-width: 1.1rem;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--phi-black, #0b0b0b);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.wp-operario-dash__jobs-filter.is-active {
+  background: var(--phi-black, #0b0b0b);
+  color: #fff;
+}
+
+.wp-operario-dash__jobs-filter.is-active span {
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__jobs-section--hot {
+  gap: 14px;
+  padding: 14px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background:
+    linear-gradient(135deg, #ecfdf5 0%, #d1fae5 48%, #a7f3d0 100%);
+  box-shadow: 8px 8px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__jobs-section-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wp-operario-dash__jobs-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__jobs-section--hot .wp-operario-dash__jobs-section-title {
+  font-size: 0.92rem;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__jobs-section-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.wp-operario-dash__jobs-section-count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: #d1fae5;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__jobs-section-count.is-pulse {
+  background: #16a34a;
+  color: #fff;
+  min-width: 1.6rem;
+  justify-content: center;
+  display: inline-flex;
+  animation: wp-dash-pulse 1.6s ease-out infinite;
+}
+
+.wp-operario-dash__job {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+  overflow: hidden;
+}
+
+.wp-operario-dash__job-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.wp-operario-dash__job-open:hover .wp-operario-dash__job-open-hint,
+.wp-operario-dash__job-open:focus-visible .wp-operario-dash__job-open-hint {
+  color: #065f46;
+}
+
+.wp-operario-dash__job-open-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.wp-operario-dash__job-actions--footer {
+  padding: 0 14px 14px;
+}
+
+.wp-operario-dash__job--entrante {
+  border-width: 4px;
+  box-shadow: 6px 6px 0 0 var(--phi-black, #0b0b0b);
+  transform: translateZ(0);
+}
+
+.wp-operario-dash__job--entrante .wp-operario-dash__job-head {
+  background: linear-gradient(90deg, #bbf7d0 0%, #f0fdf4 55%, #fff 100%);
+}
+
+.wp-operario-dash__job-head-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-operario-dash__job-pill-nuevo {
+  font-size: 0.62rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: #16a34a;
+  color: #fff;
+  animation: wp-dash-pulse 1.6s ease-out infinite;
+}
+
+.wp-operario-dash__job-badge--disponible {
+  background: #d1fae5;
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: #fafafa;
+}
+
+.wp-operario-dash__job-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-operario-dash__job--entrante .wp-operario-dash__job-title {
+  font-size: 1.05rem;
+}
+
+.wp-operario-dash__job-badge {
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: #fff;
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__job-badge--asignado,
+.wp-operario-dash__job-badge--en_curso {
+  background: var(--wp-dash-accent-soft);
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__job-badge--entregado,
+.wp-operario-dash__job-badge--aprobado {
+  background: #dcfce7;
+  color: var(--wp-dash-success);
+}
+
+.wp-operario-dash__job-badge--cambios {
+  background: #fef9c3;
+  color: var(--wp-dash-warning);
+}
+
+.wp-operario-dash__job-body {
+  padding: 14px;
+}
+
+.wp-operario-dash__job-desc {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--phi-muted, #393939);
+  line-height: 1.55;
+}
+
+.wp-operario-dash__job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--phi-muted, #393939);
+  margin-bottom: 12px;
+}
+
+.wp-operario-dash__job-monto {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #065f46;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wp-operario-dash__job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wp-operario-dash__btn {
+  padding: 12px 18px !important;
+  font-size: 0.85rem !important;
+}
+
+.wp-operario-dash__btn--tomar {
+  width: 100%;
+  justify-content: center;
+  padding: 16px 22px !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  background: #16a34a !important;
+  border-color: var(--phi-black, #0b0b0b) !important;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__btn--tomar:hover {
+  background: #15803d !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__btn--tomar:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--phi-black, #0b0b0b);
+}
+
+@keyframes wp-dash-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+.wp-operario-dash__empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--phi-muted, #393939);
+  font-size: 0.9rem;
+}
+
+.wp-operario-dash__alert {
+  padding: 12px 14px;
+  border-radius: var(--phi-radius-sm, 12px);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.wp-operario-dash__alert--error {
+  background: var(--wp-dash-error-bg);
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.wp-operario-dash__alert--info {
+  background: var(--wp-dash-accent-soft);
+  color: var(--phi-black, #0b0b0b);
+}
+
+.wp-operario-dash__alert--hot {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-size: 0.92rem;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+}
+
+/* ─── Right rail ──────────────────────────────────────────────────────────── */
+
+.wp-operario-dash__rail {
+  display: none;
+  flex-direction: column;
+  gap: var(--wp-dash-gap);
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .wp-operario-dash__rail {
+    display: flex;
+  }
+}
+
+.wp-operario-dash__widget {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: var(--phi-shadow-sm, 6px 6px 0 0 #0b0b0b);
+  position: relative;
+  overflow: hidden;
+}
+
+.wp-operario-dash__widget-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background: linear-gradient(135deg, var(--wp-dash-accent-soft) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.wp-operario-dash__widget-inner {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wp-operario-dash__widget-time {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  padding: 8px 0;
+}
+
+.wp-operario-dash__widget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-operario-dash__widget-muted {
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__widget-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: var(--wp-dash-accent-soft);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.wp-operario-dash__panel {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+  overflow: hidden;
+}
+
+.wp-operario-dash__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: #fafafa;
+}
+
+.wp-operario-dash__panel-body {
+  padding: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.wp-operario-dash__notif {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: #f8fafc;
+  border: 2px solid transparent;
+  font-size: 0.78rem;
+  color: #0b0b0b;
+}
+
+.wp-operario-dash__notif.is-unread {
+  border-color: var(--wp-dash-accent);
+  background: var(--wp-dash-accent-soft);
+}
+
+.wp-operario-dash__notif-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: #0b0b0b;
+  line-height: 1.35;
+}
+
+.wp-operario-dash__notif-desc {
+  color: #1e293b;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 600;
+}
+
+.wp-operario-dash__hint-card {
+  padding: 14px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--phi-muted, #393939);
+}
+
+.wp-operario-dash__hint-card strong {
+  color: var(--phi-black, #0b0b0b);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Mensajes (phi overrides) ────────────────────────────────────────────── */
+
+.phi-root.wp-operario-dash .work-pool-mensajes__shell {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 360px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__sidebar,
+.phi-root.wp-operario-dash .work-pool-mensajes__chat {
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: #fff;
+  box-shadow: 4px 4px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__sidebar {
+  padding: 12px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__sidebar-title {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__pedidos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__pedido-btn {
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  background: #fff;
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  position: relative;
+  font: inherit;
+  transition: background 0.12s ease;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__pedido-btn.is-active {
+  background: var(--wp-dash-accent-soft);
+  box-shadow: 3px 3px 0 0 var(--phi-black, #0b0b0b);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__pedido-num {
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__pedido-titulo {
+  font-size: 0.75rem;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--phi-black, #0b0b0b);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__chat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--phi-black, #0b0b0b);
+  background: #fafafa;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__chat-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--phi-muted, #393939);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__chat-head h3 {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__chat-sub {
+  font-size: 0.78rem;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__day span {
+  font-size: 0.7rem;
+  color: var(--phi-muted, #393939);
+  background: #f1f5f9;
+  border: 2px solid var(--phi-black, #0b0b0b);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__bubble {
+  max-width: 85%;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 2px solid var(--phi-black, #0b0b0b);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__bubble.is-mine {
+  align-self: flex-end;
+  background: var(--wp-dash-accent-soft);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__bubble.is-theirs {
+  align-self: flex-start;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__bubble-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.88rem;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__composer {
+  padding: 12px 16px 16px;
+  border-top: 2px solid var(--phi-black, #0b0b0b);
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__composer-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__composer-row textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  background: #fff;
+  color: inherit;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.phi-root.wp-operario-dash .work-pool-mensajes__error {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.phi-root.wp-operario-dash .work-pool-module__btn--primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  background: var(--phi-black, #0b0b0b);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.phi-root.wp-operario-dash .work-pool-module__btn--primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.phi-root.wp-operario-dash .work-pool-module__empty {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--phi-muted, #393939);
+}
+
+.phi-root.wp-operario-dash .work-pool-module__alert--info {
+  background: var(--wp-dash-accent-soft);
+  border: 3px solid var(--phi-black, #0b0b0b);
+  border-radius: var(--phi-radius-sm, 12px);
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  color: var(--phi-black, #0b0b0b);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .phi-root.wp-operario-dash .work-pool-mensajes__shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phi-root.wp-operario-dash--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phi-root.wp-operario-dash--loading .wp-operario-dash__empty {
+  padding: 4rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-operario-dash__nav-badge--hot,
+  .wp-operario-dash__jobs-section-count.is-pulse,
+  .wp-operario-dash__job-pill-nuevo {
+    animation: none;
+  }
+}

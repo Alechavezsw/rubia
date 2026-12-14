@@ -1,0 +1,131 @@
+.cliente-checkout-resumen {
+  margin-bottom: 1.25rem;
+}
+
+.cliente-checkout-resumen h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cliente-checkout-resumen ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cliente-checkout-resumen li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--cliente-border);
+  font-size: 0.9rem;
+}
+
+.cliente-checkout-resumen li:last-child {
+  border-bottom: none;
+}
+
+.cliente-checkout-total {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--cliente-brand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cliente-brand);
+}
+
+.cliente-checkout-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.cliente-checkout-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cliente-checkout-form input,
+.cliente-checkout-form select,
+.cliente-checkout-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--cliente-border);
+  border-radius: var(--cliente-radius);
+  font-family: inherit;
+  background: var(--cliente-bg);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.checkbox-row input {
+  accent-color: var(--cliente-brand);
+}
+
+.cliente-checkout-note {
+  font-size: 0.88rem;
+  color: var(--cliente-muted);
+  margin: 1rem 0;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--cliente-brand);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-family: inherit;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.intencion-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.intencion-toggle button {
+  flex: 1;
+  padding: 0.65rem;
+  border-radius: var(--cliente-radius);
+  border: 1px solid var(--cliente-border);
+  background: var(--cliente-bg);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.intencion-toggle button.active {
+  background: var(--cliente-brand);
+  border-color: var(--cliente-brand);
+  color: #fff;
+}
+
+.intent-card-hint {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cliente-muted);
+  margin-top: 0.2rem;
+}
+
+.cliente-checkout-mp-id {
+  font-size: 0.9rem;
+  color: var(--cliente-muted);
+  margin: 0.75rem 0 1rem;
+}

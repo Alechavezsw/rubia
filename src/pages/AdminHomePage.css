@@ -1,0 +1,10 @@
+.admin-home-page {
+  min-height: 100vh;
+}
+
+.admin-home-plotai {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #070a12;
+}

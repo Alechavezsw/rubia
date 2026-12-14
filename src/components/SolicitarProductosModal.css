@@ -1,0 +1,461 @@
+/* IMPORTANT: todo este CSS está acotado a este modal para no afectar otras pantallas */
+.solicitar-productos-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.solicitar-productos-modal {
+  --sp-ink: #000000;
+  --sp-muted: #111827;
+  --sp-border: #cbd5e1;
+  --sp-surface: #ffffff;
+  --sp-surface-2: #f8fafc;
+  --sp-accent: #2563eb;
+
+  background: var(--sp-surface);
+  border-radius: 16px;
+  max-width: 820px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+  color: var(--sp-ink);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.solicitar-productos-modal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, #f1f5ff 0%, #ffffff 60%);
+  border-bottom: 1px solid var(--sp-border);
+}
+
+.solicitar-productos-modal .modal-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--sp-ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.solicitar-productos-modal .close-button {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  font-size: 1.6rem;
+  color: var(--sp-ink);
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.solicitar-productos-modal .close-button:hover {
+  background: #e0e7ff;
+  transform: translateY(-1px);
+}
+
+.solicitar-productos-modal .modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--sp-surface);
+}
+
+.solicitar-productos-modal .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 22px;
+  border-top: 1px solid var(--sp-border);
+  background: var(--sp-surface-2);
+}
+
+/* Búsqueda */
+.solicitar-productos-modal .busqueda-section {
+  margin-bottom: 24px;
+}
+
+.solicitar-productos-modal .busqueda-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.solicitar-productos-modal .busqueda-input-group {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.solicitar-productos-modal .busqueda-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  font-size: 1rem;
+}
+
+.solicitar-productos-modal .busqueda-input:focus {
+  outline: none;
+  border-color: var(--sp-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.solicitar-productos-modal .spinner-small {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.solicitar-productos-modal .btn-secondary {
+  padding: 12px 20px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  color: var(--sp-ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.solicitar-productos-modal .btn-secondary:hover:not(:disabled) {
+  background: #e0e7ff;
+}
+
+.solicitar-productos-modal .btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Lista de Artículos */
+.solicitar-productos-modal .articulos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding: 8px;
+  background: var(--sp-surface-2);
+  border-radius: 8px;
+  border: 1px solid var(--sp-border);
+}
+
+.solicitar-productos-modal .articulo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--sp-surface);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--sp-border);
+}
+
+.solicitar-productos-modal .articulo-item:hover {
+  border-color: var(--sp-accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.solicitar-productos-modal .articulo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.solicitar-productos-modal .articulo-info strong {
+  color: var(--sp-ink);
+  font-size: 0.875rem;
+}
+
+.solicitar-productos-modal .articulo-codigo {
+  color: var(--sp-muted);
+  font-size: 0.75rem;
+}
+
+.articulo-stock {
+  margin-left: 12px;
+}
+
+.stock-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stock-badge.agotado {
+  background: #ef4444;
+  color: white;
+}
+
+.stock-badge.bajo {
+  background: #f59e0b;
+  color: white;
+}
+
+.stock-badge.ok {
+  background: #10b981;
+  color: white;
+}
+
+.stock-badge.sin-stock {
+  background: #6b7280;
+  color: white;
+}
+
+.solicitar-productos-modal .btn-link {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 8px 0;
+}
+
+.solicitar-productos-modal .btn-link:hover {
+  color: #2563eb;
+}
+
+/* Items Agregados */
+.solicitar-productos-modal .items-section {
+  margin-bottom: 24px;
+}
+
+.solicitar-productos-modal .items-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.25rem;
+  color: var(--sp-ink);
+}
+
+.solicitar-productos-modal .items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.solicitar-productos-modal .item-card {
+  background: #f9fafb !important;
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 4px solid #3b82f6;
+}
+
+.solicitar-productos-modal .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.solicitar-productos-modal .item-header strong {
+  color: #111827 !important;
+}
+
+.solicitar-productos-modal .btn-remove {
+  background: #ef4444;
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.solicitar-productos-modal .btn-remove:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.item-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 0.875rem;
+  color: #374151 !important;
+  font-weight: 600;
+}
+
+.field-input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 0.875rem;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.item-observaciones {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.item-observaciones small {
+  color: #6b7280 !important;
+  font-style: italic;
+}
+
+/* Formulario */
+.info-section {
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.solicitar-productos-modal .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.solicitar-productos-modal .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.solicitar-productos-modal .form-select,
+.solicitar-productos-modal .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* Select claro (evita desplegable oscuro en temas del SO) */
+.solicitar-productos-modal .form-select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #111827 50%),
+    linear-gradient(135deg, #111827 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 18px) calc(1em + 2px),
+    calc(100% - 13px) calc(1em + 2px),
+    100% 0;
+  background-size: 6px 6px, 6px 6px, 2.5em 2.5em;
+  background-repeat: no-repeat;
+  padding-right: 44px;
+}
+
+.solicitar-productos-modal .form-select option {
+  background: #ffffff;
+  color: #000000;
+}
+
+.solicitar-productos-modal .form-select:focus,
+.solicitar-productos-modal .form-textarea:focus {
+  outline: none;
+  border-color: var(--sp-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.solicitar-productos-modal .form-textarea {
+  resize: vertical;
+}
+
+.solicitar-productos-modal .btn-primary {
+  padding: 12px 24px;
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid #111827;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.solicitar-productos-modal .btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #0b1220;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+.solicitar-productos-modal .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .solicitar-productos-modal {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .solicitar-productos-modal .busqueda-controls {
+    flex-direction: column;
+  }
+
+  .solicitar-productos-modal .item-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .solicitar-productos-modal .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .solicitar-productos-modal .modal-footer button {
+    width: 100%;
+  }
+}
+

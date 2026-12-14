@@ -1,0 +1,32 @@
+.cl-prod-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cl-prod-img--vacia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--cl-tinta);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.22) 1.6px, transparent 1.7px);
+  background-size: 9px 9px;
+}
+
+.cl-prod-img--cyan { --cl-tinta: var(--cliente-cyan); }
+.cl-prod-img--magenta { --cl-tinta: var(--cliente-magenta); }
+.cl-prod-img--yellow { --cl-tinta: var(--cliente-yellow); }
+.cl-prod-img--brand { --cl-tinta: var(--cliente-brand); }
+
+.cl-prod-img__letra {
+  font-family: var(--cliente-font-heading);
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  line-height: 1;
+  color: #fffdf8;
+  -webkit-text-stroke: 2px #141414;
+  text-shadow: 4px 4px 0 #141414;
+  transform: rotate(-6deg);
+}

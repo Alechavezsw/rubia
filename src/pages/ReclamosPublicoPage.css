@@ -1,0 +1,425 @@
+.reclamos-publico-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #050608 0%, #0b0d17 50%, #0d1018 100%);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--text-primary, #ffffff);
+}
+
+.reclamos-publico-container {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(8, 10, 18, 0.98);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.reclamos-publico-header {
+  background: linear-gradient(135deg, rgba(74, 98, 184, 0.2) 0%, rgba(74, 98, 184, 0.1) 100%);
+  padding: 32px 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reclamos-publico-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.reclamos-publico-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  flex-shrink: 0;
+}
+
+.reclamos-publico-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.reclamos-publico-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.reclamos-publico-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+.reclamos-publico-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reclamos-publico-tab {
+  padding: 14px 24px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.reclamos-publico-tab:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reclamos-publico-tab.active {
+  color: #4a62b8;
+  border-bottom-color: #4a62b8;
+}
+
+.reclamos-publico-form {
+  padding: 32px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reclamos-publico-error {
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 10px;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.reclamos-publico-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reclamos-publico-field label {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+.reclamos-publico-field input,
+.reclamos-publico-field select,
+.reclamos-publico-field textarea {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.reclamos-publico-field input::placeholder,
+.reclamos-publico-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.reclamos-publico-field input:focus,
+.reclamos-publico-field select:focus,
+.reclamos-publico-field textarea:focus {
+  outline: none;
+  border-color: rgba(74, 98, 184, 0.6);
+}
+
+.reclamos-publico-field select {
+  cursor: pointer;
+  appearance: none;
+  background-color: rgba(0, 0, 0, 0.35);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.reclamos-publico-field select option {
+  background: #0d1018;
+  color: #fff;
+}
+
+.reclamos-publico-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.reclamos-publico-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 520px) {
+  .reclamos-publico-row {
+    grid-template-columns: 1fr;
+  }
+
+  .reclamos-publico-header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .reclamos-publico-header {
+    padding: 24px 20px;
+  }
+
+  .reclamos-publico-form,
+  .reclamos-publico-tabs {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+.reclamos-publico-btn {
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.reclamos-publico-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reclamos-publico-btn-primary {
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 100%);
+  color: #fff;
+  margin-top: 8px;
+}
+
+.reclamos-publico-btn-primary:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.reclamos-publico-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 16px;
+}
+
+.reclamos-publico-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.reclamos-publico-success {
+  padding: 48px 40px;
+  text-align: center;
+}
+
+.reclamos-publico-success .reclamos-publico-logo {
+  display: block;
+  margin: 0 auto 20px;
+  height: 52px;
+}
+
+.reclamos-publico-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(34, 197, 94, 0.2);
+  border-radius: 50%;
+  color: #22c55e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.reclamos-publico-success h1 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.reclamos-publico-success-id {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.reclamos-publico-success-id strong {
+  color: #4a62b8;
+  font-size: 1.25rem;
+}
+
+.reclamos-publico-success p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.reclamos-publico-buscar {
+  padding: 0 40px 40px;
+}
+
+.reclamos-publico-resultados {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reclamos-publico-resultados h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.reclamos-publico-reclamo-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.reclamos-publico-reclamo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reclamos-publico-reclamo-id {
+  font-weight: 700;
+  color: #4a62b8;
+  font-size: 1rem;
+}
+
+.reclamos-publico-reclamo-estado {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.reclamos-publico-reclamo-estado.estado-nuevo,
+.reclamos-publico-reclamo-estado.estado-abierto {
+  background: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+.reclamos-publico-reclamo-estado.estado-en_curso,
+.reclamos-publico-reclamo-estado.estado-en_revision {
+  background: rgba(234, 179, 8, 0.3);
+  color: #fde047;
+}
+
+.reclamos-publico-reclamo-estado.estado-resuelto,
+.reclamos-publico-reclamo-estado.estado-cerrado {
+  background: rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.reclamos-publico-reclamo-desc {
+  margin: 0 0 8px 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.reclamos-publico-reclamo-fecha {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.reclamos-publico-reclamo-op {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.reclamos-publico-reclamo-foto-link {
+  display: block;
+  margin: 8px 0;
+}
+
+.reclamos-publico-reclamo-foto {
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.reclamos-publico-foto-upload {
+  margin-top: 4px;
+}
+
+.reclamos-publico-foto-input {
+  display: none;
+}
+
+.reclamos-publico-foto-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.reclamos-publico-foto-btn:hover {
+  border-color: rgba(74, 98, 184, 0.6);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.reclamos-publico-foto-preview {
+  position: relative;
+  display: inline-block;
+}
+
+.reclamos-publico-foto-preview img {
+  max-width: 200px;
+  max-height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.reclamos-publico-foto-remove {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: rgba(239, 68, 68, 0.3);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.reclamos-publico-foto-remove:hover {
+  background: rgba(239, 68, 68, 0.4);
+}
+
+.reclamos-publico-foto-uploading {
+  margin: 8px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}

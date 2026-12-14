@@ -1,0 +1,134 @@
+.pcl-marco {
+  min-height: 100vh;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.pcl-barra {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
+  color: #111827;
+}
+
+.pcl-barra__fila {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 8px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pcl-volver,
+.pcl-ver-portal {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.pcl-volver:hover,
+.pcl-ver-portal:hover {
+  border-color: #4a62b8;
+  color: #30489e;
+  background: #f1f3fb;
+}
+
+.pcl-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pcl-titulo__icono {
+  font-size: 1.6rem;
+}
+
+.pcl-titulo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pcl-titulo p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.pcl-pestanas {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.pcl-pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 3px solid transparent;
+  color: #4b5563;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.pcl-pestana:hover {
+  color: #111827;
+}
+
+.pcl-pestana--activa {
+  color: #30489e;
+  border-bottom-color: #4a62b8;
+}
+
+.pcl-contador {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .pcl-barra__fila {
+    flex-wrap: wrap;
+    padding: 12px 14px 6px;
+  }
+  .pcl-titulo p {
+    display: none;
+  }
+  .pcl-ver-portal {
+    display: none;
+  }
+}
+
+.pcl-cargando {
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+}

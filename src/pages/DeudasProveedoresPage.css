@@ -1,0 +1,1286 @@
+.deudas-prov-page {
+  --dp-ink: #e8edf5;
+  --dp-muted: #94a3b8;
+  --dp-accent: #4a62b8;
+  --dp-line: rgba(148, 163, 184, 0.2);
+  --dp-surface: rgba(15, 23, 42, 0.92);
+
+  min-height: 100vh;
+  padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--dp-ink);
+  background: #020617;
+  background-image: radial-gradient(ellipse 80% 50% at 0% 0%, rgba(74, 98, 184, 0.15), transparent 50%);
+}
+
+.deudas-prov-page--panel {
+  min-height: auto;
+  padding: 0 24px 24px;
+  max-width: none;
+  background: transparent;
+  background-image: none;
+}
+
+.deudas-prov-page--embedded {
+  min-height: 100%;
+  max-width: none;
+}
+
+.prov-trazado-embedded-head {
+  padding: 24px 24px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.deudas-prov-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 12px;
+  color: var(--dp-muted);
+}
+
+.deudas-prov-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.deudas-prov-header__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.deudas-prov-report {
+  border: 1px solid var(--dp-line);
+  border-radius: 12px;
+  background: #fff;
+  color: #111827;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.deudas-prov-report__title {
+  padding: 16px 20px 8px;
+  text-align: center;
+}
+
+.deudas-prov-report__title h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.deudas-prov-report__title h2 {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.deudas-prov-report__meta {
+  padding: 8px 20px 12px;
+  font-size: 0.82rem;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.deudas-prov-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+
+.deudas-prov-search {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--dp-line);
+  background: var(--dp-surface);
+}
+
+.deudas-prov-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--dp-ink);
+  outline: none;
+}
+
+.deudas-prov-filter {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--dp-line);
+  background: var(--dp-surface);
+  color: var(--dp-ink);
+  font-size: 0.88rem;
+}
+
+.deudas-prov-row--inicial td {
+  background: #f9fafb;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.deudas-prov-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--dp-muted);
+}
+
+.deudas-prov-table-wrap {
+  overflow-x: auto;
+}
+
+.deudas-prov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.deudas-prov-table thead th {
+  background: #f3f4f6;
+  border-bottom: 2px solid #d1d5db;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.deudas-prov-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.deudas-prov-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.deudas-prov-table .col-codigo {
+  width: 90px;
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.deudas-prov-table .col-razon {
+  min-width: 280px;
+}
+
+.deudas-prov-table .col-tel {
+  width: 160px;
+  color: #374151;
+}
+
+.deudas-prov-table .col-saldo {
+  width: 140px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.deudas-prov-table .col-cxp {
+  width: 140px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #1d4ed8;
+}
+
+.deudas-prov-table .col-link {
+  width: 100px;
+  text-align: center;
+}
+
+.deudas-prov-saldo--neg {
+  color: #dc2626;
+}
+
+.deudas-prov-saldo--pos {
+  color: #111827;
+}
+
+.deudas-prov-table tfoot td {
+  padding: 12px;
+  font-weight: 800;
+  border-top: 2px solid #9ca3af;
+  background: #f3f4f6;
+}
+
+.deudas-prov-table tfoot .col-saldo {
+  text-align: right;
+  font-size: 1rem;
+}
+
+.deudas-prov-link {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.deudas-prov-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+  text-decoration: none;
+}
+
+.deudas-prov-footnote {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--dp-muted);
+}
+
+.deudas-prov-kpis {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.deudas-prov-kpi {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--dp-line);
+  background: var(--dp-surface);
+  font-size: 0.85rem;
+}
+
+.deudas-prov-kpi strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.cp-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  min-height: 42px;
+}
+
+.cp-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--dp-line);
+  color: var(--dp-muted);
+}
+
+.cp-btn--secondary {
+  background: rgba(74, 98, 184, 0.12);
+  border: 1px solid rgba(74, 98, 184, 0.35);
+  color: var(--dp-ink);
+}
+
+.prov-trazado-completo {
+  min-height: 100%;
+}
+
+.prov-trazado-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #020617 85%, transparent);
+}
+
+.prov-trazado-tabs__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: none;
+  background: rgba(15, 23, 42, 0.7);
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.prov-trazado-tabs__btn em {
+  font-style: normal;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+
+.prov-trazado-tabs__btn--active {
+  background: rgba(74, 98, 184, 0.15);
+  border-color: rgba(74, 98, 184, 0.4);
+  color: #8fa1e2;
+}
+
+.prov-trazado-tabs__btn--active em {
+  background: rgba(74, 98, 184, 0.25);
+  color: #bbc6ed;
+}
+
+.prov-cuenta {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.prov-cuenta__saldo {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(74, 98, 184, 0.28);
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 0%, rgba(74, 98, 184, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(59, 130, 246, 0.12), transparent 50%),
+    linear-gradient(165deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.92) 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.prov-cuenta__saldo::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #7f94de, #4a62b8 40%, #4a62b8);
+}
+
+.prov-cuenta__saldo--favor::before {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+}
+
+.prov-cuenta__saldo--ok::before {
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+}
+
+.prov-cuenta__saldo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.prov-cuenta__hero {
+  min-width: min(100%, 280px);
+  flex: 1;
+}
+
+.prov-cuenta__eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8fa1e2;
+  margin-bottom: 8px;
+}
+
+.prov-cuenta__pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prov-cuenta__pill--deuda {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.prov-cuenta__pill--favor {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.prov-cuenta__pill--ok {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.prov-cuenta__hero-amount-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.prov-cuenta__hero-amount {
+  display: block;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #f1f3fb;
+  font-variant-numeric: tabular-nums;
+}
+
+.prov-cuenta__edit-saldo {
+  border: 1px solid rgba(143, 161, 226, 0.45);
+  background: rgba(74, 98, 184, 0.16);
+  color: #dde3f7;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.prov-cuenta__edit-saldo:hover {
+  background: rgba(74, 98, 184, 0.28);
+}
+
+.prov-cuenta__saldo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.prov-cuenta__saldo-edit {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+
+.prov-cuenta__saldo-edit label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8fa1e2;
+}
+
+.prov-cuenta__saldo-edit label span {
+  font-weight: 500;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.prov-cuenta__saldo-edit input {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(143, 161, 226, 0.45);
+  background: #0f172a;
+  color: #f1f3fb;
+  padding: 8px 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: inherit;
+}
+
+.prov-cuenta__saldo-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prov-cuenta__saldo-edit-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.prov-cuenta__saldo--deuda .prov-cuenta__hero-amount {
+  color: #fde68a;
+}
+
+.prov-cuenta__saldo--favor .prov-cuenta__hero-amount {
+  color: #bbf7d0;
+}
+
+.prov-cuenta__hero-frase {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.prov-cuenta__origen {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.prov-cuenta__reset-meta {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.prov-cuenta__reset-meta strong {
+  color: #dde3f7;
+  font-weight: 700;
+}
+
+.prov-cuenta__reset-meta span {
+  color: #94a3b8;
+}
+
+.prov-cuenta__reset-btn {
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fecaca !important;
+}
+
+.prov-cuenta__reset-btn:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.14) !important;
+}
+
+.prov-cuenta__leyenda-chips {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prov-cuenta__leyenda-chips li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.prov-cuenta__leyenda-chips strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #f1f5f9;
+}
+
+.prov-cuenta__leyenda-chips em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.prov-cuenta__chip-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.prov-cuenta__chip-dot--debe {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+}
+
+.prov-cuenta__chip-dot--haber {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+.prov-cuenta__chip-dot--saldo {
+  background: #7f94de;
+  box-shadow: 0 0 0 3px rgba(74, 98, 184, 0.22);
+}
+
+.prov-cuenta__kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.prov-cuenta__kpi {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.prov-cuenta__kpi:hover {
+  transform: translateY(-1px);
+}
+
+.prov-cuenta__kpi--debe {
+  border-color: rgba(251, 191, 36, 0.28);
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.1), rgba(2, 6, 23, 0.4));
+}
+
+.prov-cuenta__kpi--haber {
+  border-color: rgba(74, 222, 128, 0.28);
+  background: linear-gradient(160deg, rgba(74, 222, 128, 0.1), rgba(2, 6, 23, 0.4));
+}
+
+.prov-cuenta__kpi--saldo {
+  border-color: rgba(74, 98, 184, 0.35);
+  background: linear-gradient(160deg, rgba(74, 98, 184, 0.14), rgba(2, 6, 23, 0.4));
+}
+
+.prov-cuenta__kpi--trace {
+  border-color: rgba(96, 165, 250, 0.28);
+  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12), rgba(2, 6, 23, 0.4));
+}
+
+.prov-cuenta__kpi em {
+  font-style: normal;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.prov-cuenta__kpi b {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.prov-cuenta__kpi--debe b {
+  color: #fde68a;
+}
+
+.prov-cuenta__kpi--haber b {
+  color: #86efac;
+}
+
+.prov-cuenta__kpi--saldo b {
+  color: #8fa1e2;
+}
+
+.prov-cuenta__kpi small {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.prov-cuenta__card-head,
+.prov-cuenta__libro-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.prov-cuenta__step {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #7f94de, #4a62b8);
+  color: #f1f3fb;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(74, 98, 184, 0.35);
+}
+
+.prov-cuenta__card-head h3,
+.prov-cuenta__libro-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #f1f3fb;
+  letter-spacing: -0.01em;
+}
+
+.prov-cuenta__card-head p,
+.prov-cuenta__libro-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.prov-cuenta__libro {
+  margin-top: 2px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.prov-cuenta__tabla-wrap {
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  max-height: min(52vh, 520px);
+  background: rgba(2, 6, 23, 0.45);
+}
+
+.prov-cuenta__tabla-libro {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.prov-cuenta__tabla-libro th,
+.prov-cuenta__tabla-libro td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prov-cuenta__tabla-libro th {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  color: #8fa1e2;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.prov-cuenta__tabla-libro .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.prov-cuenta__tabla-libro tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.25);
+}
+
+.prov-cuenta__tabla-libro tbody tr:hover {
+  background: rgba(74, 98, 184, 0.1);
+}
+
+.prov-cuenta__tr--factura td.num:nth-child(5) {
+  color: #fbbf24;
+}
+
+.prov-cuenta__tr--pago td.num:nth-child(6) {
+  color: #4ade80;
+}
+
+.prov-cuenta__id {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #93c5fd;
+}
+
+.prov-cuenta__id small,
+.prov-cuenta__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.prov-mov__kind {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prov-mov__kind.is-factura {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.prov-mov__kind.is-pago {
+  background: rgba(74, 222, 128, 0.14);
+  color: #4ade80;
+}
+
+@media (max-width: 720px) {
+  .prov-cuenta__leyenda-chips {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prov-cuenta__form {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.prov-cuenta__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.prov-cuenta__form label em {
+  font-weight: 500;
+  font-style: normal;
+  color: #64748b;
+}
+
+.prov-cuenta__form input {
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.prov-cuenta__tipos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.prov-cuenta__tipos button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.prov-cuenta__tipos button:hover {
+  color: #e2e8f0;
+}
+
+.prov-cuenta__tipos button.is-on {
+  border-color: rgba(74, 98, 184, 0.45);
+  background: linear-gradient(145deg, rgba(74, 98, 184, 0.28), rgba(74, 98, 184, 0.18));
+  color: #dde3f7;
+  box-shadow: 0 4px 14px rgba(74, 98, 184, 0.25);
+}
+
+.prov-cuenta__error {
+  margin: 0;
+  color: #f87171;
+}
+
+.prov-cuenta__vacio {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: #94a3b8;
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+}
+
+.prov-cuenta__tabla {
+  background: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+}
+
+.prov-cuenta__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background:
+    linear-gradient(165deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.78));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.prov-cuenta__card--factura {
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+.prov-cuenta__card--pago {
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+.prov-cuenta__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.prov-cuenta__grid--factura {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.prov-cuenta__alerta-vto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(127, 148, 222, 0.35);
+  background: linear-gradient(135deg, rgba(45, 63, 127, 0.35), rgba(69, 26, 3, 0.45));
+  color: #dde3f7;
+}
+
+.prov-cuenta__alerta-vto strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.prov-cuenta__alerta-vto span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: #bbc6ed;
+}
+
+.prov-cuenta__vto-badge {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.prov-cuenta__vto-badge--vencida {
+  color: #f87171;
+}
+
+.prov-cuenta__vto-badge--proxima {
+  color: #7f94de;
+}
+
+.prov-cuenta__grid label,
+.prov-cuenta__card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.prov-cuenta__grid input {
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.7);
+  color: #f8fafc;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.prov-cuenta__drop {
+  position: relative;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(147, 197, 253, 0.4);
+  background: rgba(37, 99, 235, 0.08);
+  cursor: pointer;
+}
+
+.prov-cuenta__drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.prov-cuenta__drop strong {
+  display: block;
+  color: #bfdbfe;
+  font-size: 0.95rem;
+}
+
+.prov-cuenta__drop span,
+.prov-cuenta__drop em {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #93c5fd;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.prov-cuenta__preview {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.prov-cuenta__preview img,
+.prov-cuenta__preview-pdf {
+  width: 120px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.prov-cuenta__ia {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.prov-cuenta__ia strong {
+  color: #8fa1e2;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prov-cuenta__ia span {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.prov-cuenta__ia em {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.prov-cuenta__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.prov-cuenta__buscar {
+  flex: 1 1 240px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.prov-cuenta__chips {
+  display: flex;
+  gap: 6px;
+}
+
+.prov-cuenta__chips button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prov-cuenta__chips button.is-on {
+  border-color: rgba(96, 165, 250, 0.5);
+  background: rgba(59, 130, 246, 0.18);
+  color: #bfdbfe;
+}
+
+.prov-cuenta__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prov-mov {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.prov-mov__kind {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.prov-mov--factura .prov-mov__kind {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.prov-mov--pago .prov-mov__kind {
+  background: rgba(74, 222, 128, 0.14);
+  color: #4ade80;
+}
+
+.prov-mov__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prov-mov__body strong {
+  color: #f8fafc;
+}
+
+.prov-mov__body span {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.prov-mov__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.prov-mov__files a,
+.prov-mov__attach {
+  color: #93c5fd;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.prov-cuenta__acciones-cell {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.prov-mov__imputar {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #34d399;
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.prov-mov__imputar:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: #6ee7b7;
+}
+
+.prov-mov__imputar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.prov-mov__montos {
+  text-align: right;
+}
+
+.prov-mov--factura .prov-mov__montos b {
+  color: #fbbf24;
+}
+
+.prov-mov--pago .prov-mov__montos b {
+  color: #4ade80;
+}
+
+.prov-mov__montos small {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 900px) {
+  .prov-cuenta__form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prov-cuenta__tipos {
+    grid-column: 1 / -1;
+  }
+
+  .prov-cuenta__grid,
+  .prov-cuenta__grid--factura {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .prov-cuenta__grid--factura {
+    grid-template-columns: 1fr 1fr;
+  }
+}

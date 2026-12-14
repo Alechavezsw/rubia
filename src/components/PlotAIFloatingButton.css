@@ -1,0 +1,167 @@
+.plotai-floating-button {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 100200;
+  min-width: 92px;
+  height: 40px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #4a62b8 0%, #30489e 42%, #273567 100%);
+  box-shadow:
+    0 10px 28px rgba(48, 72, 158, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: visible;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plotai-floating-button:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 14px 34px rgba(48, 72, 158, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+
+.plotai-floating-button:active {
+  transform: scale(0.97);
+}
+
+.plotai-floating-button.open {
+  min-width: 40px;
+  width: 40px;
+  padding: 0;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow: 0 10px 28px rgba(185, 28, 28, 0.45);
+}
+
+.plotai-fab-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 30% 30%, rgba(127, 148, 222, 0.55), transparent 65%);
+  opacity: 0.75;
+  z-index: -1;
+  pointer-events: none;
+  animation: plotai-glow 2.8s ease-in-out infinite;
+}
+
+.plotai-floating-button.open .plotai-fab-glow {
+  display: none;
+}
+
+@keyframes plotai-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.plotai-floating-button.pulse:not(.open) {
+  animation: plotai-fab-pulse 0.7s ease-in-out;
+}
+
+@keyframes plotai-fab-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.plotai-floating-button.has-critical:not(.open) {
+  box-shadow:
+    0 10px 28px rgba(48, 72, 158, 0.5),
+    0 0 0 3px rgba(251, 191, 36, 0.35);
+}
+
+.plotai-fab-core {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plotai-fab-bot {
+  font-size: 1.05rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.plotai-fab-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+  text-align: left;
+}
+
+.plotai-fab-copy strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.plotai-fab-copy small {
+  font-size: 0.58rem;
+  font-weight: 600;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.plotai-fab-close {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.plotai-fab-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #273567;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 2px solid #f1f3fb;
+}
+
+@media (max-width: 720px) {
+  .plotai-floating-button {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-width: 84px;
+    height: 36px;
+  }
+
+  .plotai-floating-button.open {
+    min-width: 36px;
+    width: 36px;
+  }
+}

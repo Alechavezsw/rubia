@@ -1,0 +1,214 @@
+/* Contador de cafés (/cafes): página propia, sin nada de la estética de Rubia Motors. */
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@500;700;800&display=swap');
+
+.cafes {
+  --fondo: #ffc531;
+  --hoy: #ffd768;
+  --tinta: #111524;
+  --cafe: #232d50;
+  --crema: #ffe3b0;
+  --loza: #ffffff;
+  --linea: rgb(43 18 10 / 16%);
+  --gorda: 'Bagel Fat One', 'Onest', system-ui, sans-serif;
+
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: clamp(16px, 3vw, 40px) clamp(16px, 4vw, 56px) 64px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: 'Onest', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.cafes *,
+.cafes *::before { box-sizing: border-box; }
+.cafes button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cafes button:disabled { cursor: default; }
+.cafes button:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; }
+.cafes h1, .cafes h2, .cafes h3, .cafes p { margin: 0; color: inherit; }
+
+/* ---- Tope: nombre y total de la semana ---- */
+.cafes-tope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+.cafes .cafes-titulo {
+  font-family: var(--gorda);
+  font-size: clamp(64px, 11vw, 136px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+.cafes-total { display: flex; flex-direction: column; text-align: right; }
+.cafes-total strong {
+  font-family: var(--gorda);
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cafes-total span { font-size: clamp(18px, 2vw, 24px); font-weight: 700; }
+
+/* ---- Dibujos ---- */
+.cafes-icono { display: block; flex: none; width: 48px; height: 48px; overflow: visible; }
+.cafes-icono-grande { width: 128px; height: 128px; }
+.cafes-espera .cafes-icono { margin: 0 auto 16px; }
+.cafes-mesa { display: flex; flex: 1; align-items: flex-end; justify-content: center; gap: clamp(12px, 2vw, 28px); }
+.cafes-mesa .cafes-icono { width: clamp(56px, 7vw, 100px); height: clamp(56px, 7vw, 100px); }
+.cafes-mesa .cafes-vapor path { animation: cafes-vapor 2.4s ease-in-out infinite alternate; }
+.cafes-mesa .cafes-vapor path + path { animation-delay: -1.2s; }
+@keyframes cafes-vapor {
+  from { transform: translateY(2px); opacity: 0.9; }
+  to { transform: translateY(-3px); opacity: 0.35; }
+}
+.cafes-quien { display: flex; align-items: center; gap: 12px; }
+
+/* ---- Semana ---- */
+.cafes-semana {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: clamp(20px, 3vw, 36px) 0 clamp(12px, 2vw, 20px);
+}
+.cafes .cafes-semana h2 { font-size: clamp(20px, 2.6vw, 32px); font-weight: 800; line-height: 1.15; }
+.cafes .cafes-flecha {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--fondo);
+  transition: transform 0.12s ease-out;
+}
+.cafes-flecha svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.cafes .cafes-flecha:disabled { background: transparent; color: var(--tinta); opacity: 0.25; }
+.cafes .cafes-flecha:active:not(:disabled), .cafes .cafes-boton:active { transform: scale(0.94); }
+.cafes-precio { margin-left: auto; font-weight: 700; }
+.cafes .cafes-boton {
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 26px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cafes-semana .cafes-boton { margin-left: auto; }
+
+.cafes-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+  padding: 14px 14px 14px 24px;
+  border-radius: 28px;
+  background: #fff;
+  font-weight: 700;
+}
+.cafes-cargando { opacity: 0.45; }
+.cafes-espera { padding: 48px 0; font-size: 24px; font-weight: 700; text-align: center; }
+.cafes-aviso-pantalla { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; font-size: 24px; }
+.cafes .cafes-salir { margin-top: 32px; text-align: center; }
+
+/* ---- Tazas ---- */
+.cafes-tazas { display: flex; flex-wrap: wrap; gap: 4px; }
+.cafes .cafes-taza-boton { flex: none; width: var(--lado); height: var(--lado); padding: 0; border-radius: 50%; }
+.cafes-taza { display: block; width: 100%; height: 100%; transition: transform 0.14s ease-out; }
+.cafes-taza-loza, .cafes-taza-asa { fill: var(--loza); }
+.cafes-taza-mas { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; opacity: 0.38; }
+.cafes-taza-liquido { fill: var(--cafe); }
+.cafes-taza-check { fill: none; stroke: var(--crema); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; }
+.cafes-taza-numero { fill: var(--crema); font-family: var(--gorda); font-size: 24px; }
+.cafes-taza-cafe { transform-origin: 28px 32px; animation: cafes-servir 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.cafes-taza-cafe .cafes-taza-check { animation: cafes-check 0.24s 0.1s ease-out backwards; }
+.cafes .cafes-taza-boton:active:not(:disabled) .cafes-taza { transform: scale(0.88); }
+@media (hover: hover) {
+  .cafes .cafes-taza-boton:hover:not(:disabled) .cafes-taza { transform: scale(1.08); }
+  .cafes .cafes-taza-boton:hover .cafes-taza-mas { opacity: 1; }
+}
+@keyframes cafes-servir { from { transform: scale(0.2); } }
+@keyframes cafes-check { from { stroke-dashoffset: 30; } }
+
+/* ---- Escritorio: toda la semana ---- */
+.cafes-grilla { --lado: 56px; width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cafes-grilla th, .cafes-grilla td { padding: 10px 8px; border: 0; text-align: left; vertical-align: middle; background: none; color: inherit; }
+.cafes-grilla thead th { position: sticky; top: 0; z-index: 1; height: 60px; background: var(--fondo); font-size: 18px; font-weight: 700; }
+.cafes-grilla thead th b { font-family: var(--gorda); font-size: 26px; font-weight: 400; }
+.cafes-grilla thead th:first-child { width: 22%; }
+.cafes-grilla thead th:last-child { width: 13%; text-align: right; }
+.cafes-grilla tbody tr { border-top: 2px solid var(--linea); }
+.cafes-grilla tbody th { font-size: 20px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.cafes-grilla .cafes-hoy { background: var(--hoy); }
+.cafes-grilla thead .cafes-hoy { border-radius: 20px 20px 0 0; }
+.cafes-grilla td:not(.cafes-hoy) .cafes-taza-loza, .cafes-grilla td:not(.cafes-hoy) .cafes-taza-asa { fill: #fff3d4; }
+.cafes-grilla .cafes-fila-total { text-align: right; white-space: nowrap; }
+.cafes-fila-total b { display: block; font-family: var(--gorda); font-size: 34px; font-weight: 400; line-height: 1; }
+.cafes-fila-total span { font-weight: 700; }
+
+/* ---- Celular y tablet: un día a la vez ---- */
+.cafes-dias {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 -16px;
+  padding: 8px 12px;
+  background: var(--fondo);
+}
+.cafes .cafes-dias button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 72px; padding: 0; border-radius: 22px; font-weight: 700; }
+.cafes .cafes-dias button span { font-size: 16px; line-height: 1; }
+.cafes .cafes-dias button b { font-family: var(--gorda); font-size: 30px; font-weight: 400; line-height: 1.1; }
+.cafes .cafes-dias button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+.cafes .cafes-dias button:disabled { opacity: 0.35; }
+.cafes-lista { --lado: 64px; margin: 0; padding: 0; list-style: none; }
+.cafes-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 92px; padding: 12px 0; border-bottom: 2px solid var(--linea); }
+.cafes-persona { flex: 1 1 0; min-width: 0; }
+.cafes .cafes-persona h3 { font-size: 20px; font-weight: 800; line-height: 1.15; }
+.cafes-persona p { margin-top: 4px; font-size: 16px; }
+/* Las tazas van al lado del nombre; si son muchas, bajan de renglón. */
+.cafes-lista .cafes-tazas { flex: none; justify-content: flex-end; max-width: calc(var(--lado) * 3 + 8px); }
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .cafes-lista { --lado: 76px; }
+  .cafes .cafes-persona h3 { font-size: 26px; }
+  .cafes-persona p { font-size: 18px; }
+  .cafes-lista .cafes-tazas { max-width: calc(var(--lado) * 5 + 16px); }
+}
+@media (max-width: 959px) {
+  .cafes-total { flex-basis: 100%; text-align: left; }
+  .cafes-mesa { justify-content: flex-end; }
+}
+@media (max-width: 599px) {
+  /* En celular, junto al título entra solo el pocillo. */
+  .cafes-mesa .cafes-icono { width: 84px; height: 84px; }
+  .cafes-mesa .cafes-icono + .cafes-icono { display: none; }
+  .cafes-lista .cafes-icono { width: 40px; height: 40px; }
+  .cafes-lista { --lado: 60px; }
+  .cafes-lista .cafes-tazas { max-width: calc(var(--lado) * 2 + 4px); }
+  .cafes-semana { display: grid; grid-template-columns: 60px 1fr 60px; }
+  .cafes .cafes-semana h2 { text-align: center; }
+  .cafes-semana .cafes-precio, .cafes-semana .cafes-boton { grid-column: 1 / -1; margin: 0; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafes *, .cafes *::before { animation: none !important; transition: none !important; }
+}

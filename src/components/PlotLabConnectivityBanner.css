@@ -1,0 +1,75 @@
+.plotlab-conn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  border-bottom: 1px solid transparent;
+}
+
+.plotlab-conn--compact {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+}
+
+.plotlab-conn--offline {
+  background: rgba(127, 29, 29, 0.92);
+  color: #fecaca;
+  border-bottom-color: rgba(248, 113, 113, 0.45);
+}
+
+.plotlab-conn--pending {
+  background: rgba(120, 53, 15, 0.92);
+  color: #fde68a;
+  border-bottom-color: rgba(251, 191, 36, 0.4);
+}
+
+.plotlab-conn--lan {
+  background: rgba(30, 58, 138, 0.9);
+  color: #bfdbfe;
+  border-bottom-color: rgba(96, 165, 250, 0.4);
+}
+
+.plotlab-conn--ok {
+  background: rgba(6, 78, 59, 0.88);
+  color: #a7f3d0;
+  border-bottom-color: rgba(52, 211, 153, 0.35);
+}
+
+.plotlab-conn__btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plotlab-conn__btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.plotlab-conn__msg {
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.plotlab-conn__conflict {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.plotlab-conn__link {
+  color: inherit;
+  opacity: 0.85;
+  text-decoration: underline;
+  font-weight: 600;
+}

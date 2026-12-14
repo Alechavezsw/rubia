@@ -1,0 +1,148 @@
+/*
+ * Modo día de Rubia Motors: ajustes a mano.
+ * El grueso del modo día se genera solo en el build (scripts/tema-dia/postcssTemaDia.mjs)
+ * a partir de los colores oscuros de cada CSS, con [data-tema='dia'] delante.
+ * Este archivo usa :root[data-tema='dia'] (una clase más de peso) para que estos
+ * retoques le ganen a lo generado sin depender del orden de carga.
+ */
+
+:root[data-tema='dia'] {
+  --surface: #f4f6fb;
+  --surface-muted: #eceff6;
+  --surface-card: #ffffff;
+  --surface-border: #d8dde9;
+  --text-primary: #131829;
+  --text-secondary: #4a5268;
+  --text-muted: #5e6578;
+  --brand: #243064;
+  --brand-strong: #1a2450;
+  --brand-soft: #e6eaf7;
+  --gradient: linear-gradient(135deg, #243064, #3a4d94);
+}
+
+:root[data-tema='dia'] body {
+  background: radial-gradient(circle at top, #ffffff 0%, #eef1f8 60%);
+  color: var(--text-primary);
+}
+
+/* ---- Cáscara del tablero ---- */
+
+:root[data-tema='dia'] .tp-header {
+  --header-fondo-velo: 0.84;
+  background-color: #fff;
+  background-image:
+    radial-gradient(ellipse 80% 120% at 0% 0%, rgba(74, 98, 184, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, var(--header-fondo-velo)) 0%,
+      rgba(244, 246, 251, var(--header-fondo-velo)) 100%
+    ),
+    url('/fondos/rubia.svg');
+  border-color: rgba(74, 98, 184, 0.35);
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+:root[data-tema='dia'] .filters-bar {
+  --filtros-fondo-velo: 0.8;
+  background-color: #fff;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, var(--filtros-fondo-velo)),
+      rgba(255, 255, 255, var(--filtros-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-tema='dia'] .board-panel {
+  --board-fondo-velo: 0.86;
+  background-color: #fff;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, var(--board-fondo-velo)),
+      rgba(255, 255, 255, var(--board-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+/* ---- Columnas y fichas ---- */
+
+:root[data-tema='dia'] .board-column {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--column-accent) 20%, #fff) 0%,
+    color-mix(in srgb, var(--column-accent) 7%, #fff) 100%
+  );
+  border-color: color-mix(in srgb, var(--column-accent) 32%, rgba(15, 23, 42, 0.1));
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+:root[data-tema='dia'] .task-card {
+  background: #fff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+  backdrop-filter: none;
+}
+
+:root[data-tema='dia'] .task-card .task-minimized-label,
+:root[data-tema='dia'] .task-card h4 {
+  text-shadow: none;
+}
+
+:root[data-tema='dia'] .task-min-op {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+:root[data-tema='dia'] .task-meta {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+/* ---- Controles de la barra de filtros ---- */
+
+:root[data-tema='dia'] .search-filter input {
+  background: #fff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+}
+
+:root[data-tema='dia'] .priority-group button {
+  color: rgba(19, 24, 41, 0.6);
+}
+
+:root[data-tema='dia'] .priority-group button:hover:not(.active) {
+  background: rgba(15, 23, 42, 0.06);
+  color: rgba(19, 24, 41, 0.92);
+}
+
+:root[data-tema='dia'] .insights-toggle-btn {
+  color: rgba(19, 24, 41, 0.72);
+}
+
+:root[data-tema='dia'] .insights-toggle-btn:hover {
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #131829;
+}
+
+:root[data-tema='dia'] .header-util-tools .header-board-tool {
+  color: #fff;
+}
+
+:root[data-tema='dia'] .header-util-tools .header-board-tool:hover {
+  color: #fff;
+}
+
+:root[data-tema='dia'] .chip-dot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.35);
+}
+
+/* Encabezado de columna relleno con el color del sector: el título usa el
+   color de texto que la app calcula para ese fondo (oscuro o claro). */
+:root[data-tema='dia'] .board-column--header-filled h3 {
+  color: color-mix(in srgb, var(--column-header-fg, #0f172a) 82%, transparent);
+}

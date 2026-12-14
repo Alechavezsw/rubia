@@ -1,0 +1,181 @@
+/* Extras para las pantallas contables avanzadas (se apoyan en ErpSectionPage.css). */
+.erpx-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.erpx-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--erp-line);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--erp-muted);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.erpx-tab:hover {
+  color: var(--erp-ink);
+}
+
+.erpx-tab.is-active {
+  color: #ecfdf5;
+  border-color: rgba(16, 185, 129, 0.55);
+  background: var(--erp-accent-dim);
+}
+
+.erpx-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 14px;
+  align-items: end;
+}
+
+.erpx-form .erp-field {
+  min-width: 0;
+}
+
+.erpx-form .erp-field textarea,
+.erpx-textarea {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--erp-line);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--erp-ink);
+  font-size: 0.88rem;
+  font-family: inherit;
+  min-height: 70px;
+  resize: vertical;
+}
+
+.erpx-form .erp-field--wide {
+  grid-column: 1 / -1;
+}
+
+.erpx-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.erpx-msg {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  border: 1px solid var(--erp-line);
+}
+
+.erpx-msg--ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  color: #a7f3d0;
+}
+
+.erpx-msg--error {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fecaca;
+}
+
+.erpx-msg--warn {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fde68a;
+}
+
+.erpx-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 0.84rem;
+}
+
+.erpx-btn-sm {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--erp-line);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--erp-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.erpx-btn-sm:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.erpx-btn-sm.is-danger:hover {
+  border-color: rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+}
+
+.erpx-right {
+  text-align: right;
+}
+
+.erpx-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 14px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--erp-line);
+  border-radius: 12px;
+}
+
+.erpx-checks label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.erpx-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.gf-cat-suministro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.gf-suministro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.gf-suministro__copy {
+  padding: 2px 8px !important;
+  height: auto !important;
+  font-size: 0.72rem !important;
+}
+
+@media print {
+  .erpx-noprint {
+    display: none !important;
+  }
+
+  .erp-section {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+
+  .erpx-certificado {
+    color: #000 !important;
+  }
+}

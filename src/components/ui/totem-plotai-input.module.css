@@ -1,0 +1,336 @@
+.wrap {
+  width: 100%;
+  padding: clamp(8px, 1.5vw, 14px) 0;
+  box-sizing: border-box;
+}
+
+.cardOuter {
+  position: relative;
+  width: 100%;
+  max-width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 12, 22, 0.75);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.growArea {
+  max-height: 164px;
+  overflow-y: auto;
+}
+
+.taWrap {
+  position: relative;
+  min-height: 52px;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 14px 16px 12px;
+  border: none;
+  border-radius: 18px 18px 0 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: none;
+  font-family: inherit;
+}
+
+.textarea::placeholder {
+  color: transparent;
+}
+
+.textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.iconBtnDisabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.placeholderOverlay {
+  pointer-events: none;
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: min(280px, 75%);
+  font-size: 0.92rem;
+  color: rgba(226, 232, 240, 0.55);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 250, 252, 0.55);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.iconBtn:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iconBtnActive {
+  background: rgba(127, 148, 222, 0.18);
+  border-color: rgba(127, 148, 222, 0.45);
+  color: #8fa1e2;
+}
+
+.clipLabel {
+  position: relative;
+  cursor: pointer;
+}
+
+.clipInput {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.globeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 250, 252, 0.55);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.globeBtn:hover {
+  color: #f8fafc;
+}
+
+.globeBtnActive {
+  background: rgba(127, 148, 222, 0.18);
+  border-color: rgba(127, 148, 222, 0.45);
+  color: #8fa1e2;
+}
+
+.globeLabel {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.attachStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 10px 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 148, 222, 0.35);
+  background: linear-gradient(135deg, rgba(127, 148, 222, 0.14), rgba(15, 23, 42, 0.55));
+  min-width: 0;
+}
+
+.attachStripCompact {
+  margin: 0 8px 8px;
+  padding: 8px;
+}
+
+.attachThumb {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b1220;
+}
+
+.attachThumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attachFileBadge {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #8fa1e2;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(127, 148, 222, 0.4);
+}
+
+.attachMeta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.attachName {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachHint {
+  font-size: 0.7rem;
+  color: rgba(226, 232, 240, 0.65);
+}
+
+.attachRemove {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.attachRemove:hover {
+  background: rgba(248, 113, 113, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+}
+
+.attachRemove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.iconSm {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ——— Variante compacta (tótem welcome) ——— */
+.wrapCompact {
+  padding: 0;
+}
+
+.cardOuterCompact {
+  padding: 0;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: #0f172a;
+  box-shadow: none;
+}
+
+.cardInnerCompact {
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.taWrapCompact {
+  min-height: 64px;
+}
+
+.textareaCompact {
+  min-height: 64px;
+  padding: 18px 16px 14px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  background: transparent;
+  border-radius: 12px 12px 0 0;
+  color: #f8fafc;
+}
+
+.placeholderCompact {
+  top: 18px;
+  left: 16px;
+  font-size: 1rem;
+  color: rgba(226, 232, 240, 0.5);
+}
+
+.toolbarCompact {
+  min-height: 52px;
+  padding: 10px 12px;
+  background: #1a2332;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0 0 10px 10px;
+}
+
+.toolbarCompact .iconBtn {
+  width: 40px;
+  height: 40px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toolbarCompact .globeBtn {
+  height: 40px;
+  padding: 0 12px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

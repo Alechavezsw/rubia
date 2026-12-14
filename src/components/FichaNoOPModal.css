@@ -1,0 +1,681 @@
+/* =============================================================================
+   FichaNoOPModal — solo asesor-presupuestos (Crear/Editar ficha).
+   Contraste: cuerpo gris-azulado + labels oscuros. No revertir con overrides
+   globales del tema oscuro (usar selectores bajo .ficha-no-op-modal).
+   ============================================================================= */
+
+.ficha-no-op-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.ficha-no-op-modal {
+  /* Fondo del panel: gris-azulado suave (no blanco puro). Solo FichaNoOPModal / asesor-presupuestos. */
+  background: linear-gradient(165deg, #e2e9f1 0%, #d8e2ec 42%, #cfd9e6 100%);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(74, 98, 184, 0.1);
+  border: 1px solid rgba(74, 98, 184, 0.2);
+}
+
+.ficha-no-op-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  border-bottom: 2px solid rgba(74, 98, 184, 0.15);
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 100%);
+  border-radius: 16px 16px 0 0;
+}
+
+.ficha-no-op-modal-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.close-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  font-size: 24px;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.ficha-no-op-modal-body {
+  padding: 28px;
+  /* Mismo criterio: no blanco #fff para no competir con tema oscuro global */
+  background: #dfe7f0 !important;
+  color: #0f172a !important;
+}
+
+.ficha-no-op-modal .form-group {
+  margin-bottom: 20px;
+}
+
+/* Títulos de campos: oscuros y fijos; el tema global no debe aclararlos. */
+.ficha-no-op-modal .ficha-no-op-modal-body .form-group label,
+.ficha-no-op-modal .ficha-no-op-modal-body label.motivos-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.ficha-no-op-modal .motivos-label {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* Checklist (Presupuestos) dentro de FichaNoOPModal: siempre negro y visible */
+.ficha-no-op-modal .checklist-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 16px;
+  background: #eef2f7;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.ficha-no-op-modal .checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+}
+
+.ficha-no-op-modal .checklist-item span {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ficha-no-op-modal .form-group input,
+.ficha-no-op-modal .form-group textarea,
+.ficha-no-op-modal .form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.2s;
+  background: #f8fafc;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+.ficha-no-op-modal .form-group input::placeholder,
+.ficha-no-op-modal .form-group textarea::placeholder {
+  color: #525252;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.ficha-no-op-modal .form-group input:focus,
+.ficha-no-op-modal .form-group textarea:focus,
+.ficha-no-op-modal .form-group select:focus {
+  outline: none;
+  border-color: #4a62b8;
+  box-shadow: 0 0 0 3px rgba(74, 98, 184, 0.1);
+  transform: translateY(-1px);
+}
+
+.ficha-no-op-modal .form-group select option {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.cliente-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #4a62b8;
+  border-radius: 10px;
+  margin-top: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #fef3c7;
+}
+
+.cliente-nombre {
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.cliente-info {
+  font-size: 0.88rem;
+  color: #000000;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.dropdown-item.crear-nuevo {
+  background-color: #fef3c7;
+  border-left: 3px solid #4a62b8;
+}
+
+.dropdown-item.crear-nuevo:hover {
+  background-color: #fde68a;
+}
+
+.ficha-no-op-modal .form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.file-upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ficha-adjunto-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.ficha-adjunto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+}
+
+.ficha-adjunto-row .ficha-adjunto-name {
+  font-weight: 700;
+  color: #000000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.ficha-adjunto-row .ficha-adjunto-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.ficha-no-op-modal .ficha-adjunto-eliminar {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.ficha-no-op-modal .ficha-adjunto-eliminar:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+
+.ficha-no-op-modal .ficha-adjunto-eliminar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.select-file-button {
+  padding: 12px 20px;
+  border: 2px solid #4a62b8;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f3fb 100%);
+  color: #000000;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  align-self: flex-start;
+  box-shadow: 0 2px 4px rgba(74, 98, 184, 0.15);
+}
+
+.select-file-button:hover {
+  background: linear-gradient(135deg, #f1f3fb 0%, #dde3f7 100%);
+  border-color: #4a62b8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(74, 98, 184, 0.2);
+}
+
+.file-name {
+  font-size: 0.95rem;
+  color: #000000;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.upload-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 100%);
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(74, 98, 184, 0.3);
+}
+
+.upload-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4a62b8 0%, #dc2626 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 98, 184, 0.4);
+}
+
+.upload-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.upload-success {
+  color: #10b981;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Link Ver fotos de relevos */
+.ficha-relevos-link {
+  margin: 16px 0;
+}
+
+.link-relevos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #000000;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  border: 2px solid #0284c7;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.link-relevos:hover {
+  background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Checkbox Relevos / Planilla Preliminar */
+.checkbox-group {
+  margin-top: 24px;
+}
+
+.checkbox-group.checkbox-relevos {
+  margin-top: 20px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 10px;
+  border: 2px solid #fbbf24;
+  transition: all 0.2s;
+}
+
+.checkbox-label:hover {
+  background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+  border-color: #f59e0b;
+  transform: translateX(4px);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  accent-color: #f59e0b;
+}
+
+.checkbox-label span {
+  font-size: 0.95rem;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Checkbox Relevos mejorado */
+/* Estado desmarcado: fondo claro, texto siempre negro y legible */
+.checkbox-relevos-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-radius: 12px;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.checkbox-relevos-label:hover {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #d97706;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Estado marcado: verde claro, texto negro (misma legibilidad que el resto del modal) */
+.checkbox-relevos-label.checkbox-relevos-checked {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 50%, #6ee7b7 100%) !important;
+  border: 3px solid #059669 !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28) !important;
+}
+
+.checkbox-relevos-label.checkbox-relevos-checked .checkbox-relevos-text {
+  color: #000000 !important;
+  text-shadow: none;
+}
+
+.checkbox-relevos-label.checkbox-relevos-checked .checkbox-relevos-hint {
+  color: #000000 !important;
+  opacity: 0.88;
+}
+
+.checkbox-relevos-label.checkbox-relevos-checked .checkbox-relevos-input {
+  accent-color: #059669;
+}
+
+.checkbox-check-icon {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1.1em;
+  margin-right: 4px;
+}
+
+.checkbox-relevos-input {
+  flex-shrink: 0;
+  width: 22px !important;
+  height: 22px !important;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #d97706;
+}
+
+.checkbox-relevos-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkbox-relevos-text {
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  letter-spacing: 0.01em;
+}
+
+.checkbox-relevos-hint {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #000000 !important;
+  opacity: 1;
+}
+
+.ficha-archivos-block {
+  margin-top: 4px;
+}
+
+.ficha-archivos-hint {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.ficha-archivos-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ficha-archivo-card {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.ficha-archivo-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.ficha-archivo-card__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.ficha-archivo-tipo {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1e40af;
+  background: #dbeafe;
+  border-radius: 4px;
+}
+
+.ficha-archivo-tipo--pdf {
+  color: #2d3f7f;
+  background: #dde3f7;
+}
+
+.ficha-archivo-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ficha-archivo-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ficha-archivo-btn:hover {
+  border-color: #4a62b8;
+  background: #f1f3fb;
+}
+
+.ficha-archivo-btn--link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ficha-archivo-preview {
+  display: block;
+  width: 100%;
+  border-top: 2px solid #e2e8f0;
+  background: #f1f5f9;
+}
+
+.ficha-archivo-preview--pdf {
+  height: 280px;
+  border: none;
+}
+
+.ficha-archivo-preview--img-wrap {
+  display: block;
+  max-height: 220px;
+  overflow: hidden;
+}
+
+.ficha-archivo-preview--img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  background: #0f172a;
+}
+
+.ficha-no-op-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 28px;
+  border-top: 2px solid rgba(74, 98, 184, 0.2);
+  background: #d5dee8;
+  border-radius: 0 0 16px 16px;
+}
+
+.ficha-no-op-modal-footer__right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.ficha-eliminar-ficha-btn {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid #f87171;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ficha-eliminar-ficha-btn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.ficha-eliminar-ficha-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cancel-button,
+.create-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.cancel-button {
+  background: #f3f4f6;
+  color: #000000;
+  font-weight: 700;
+  border: 2px solid #cbd5e1;
+}
+
+.cancel-button:hover {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.create-button {
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 98, 184, 0.3);
+}
+
+.create-button:hover {
+  background: linear-gradient(135deg, #4a62b8 0%, #dc2626 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 98, 184, 0.4);
+}
+

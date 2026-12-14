@@ -1,0 +1,23 @@
+.cliente-chat-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cliente-chat-info {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--cliente-border);
+}
+
+.cliente-chat-info h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chat-iframe {
+  width: 100%;
+  min-height: min(70vh, 640px);
+  border: none;
+  display: block;
+  background: var(--cliente-bg);
+}

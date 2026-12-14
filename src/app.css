@@ -1,0 +1,116 @@
+.trello-plot-app {
+  min-height: 100vh;
+  padding: 32px;
+  background: radial-gradient(circle at top left, rgba(74, 98, 184, 0.07), transparent 45%),
+    radial-gradient(circle at 20% 20%, rgba(146, 61, 255, 0.05), transparent 40%),
+    #fff;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+/* Sin paneles abiertos no se renderiza el aside: el tablero usa todo el ancho. */
+.app-layout.app-layout--sidebar-compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.board-panel {
+  /* Velo oscuro sobre el fondo geométrico: más bajo = patrón más visible. */
+  --board-fondo-velo: 0.88;
+  background-color: var(--surface-card);
+  background-image: linear-gradient(
+      rgba(31, 34, 51, var(--board-fondo-velo)),
+      rgba(31, 34, 51, var(--board-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(5, 6, 15, 0.5);
+}
+
+/* En móvil background-attachment: fixed rinde mal: se repite en baldosas. */
+@media (max-width: 900px) {
+  .board-panel {
+    background-attachment: scroll;
+    background-repeat: repeat;
+    background-size: auto, 420px auto;
+  }
+}
+
+.insights-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.insights-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease,
+    color 0.16s ease;
+}
+
+.insights-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.insights-toggle-btn[aria-expanded='true'],
+.insights-toggle-btn.insights-tools-trigger--open {
+  background: rgba(74, 98, 184, 0.18);
+  border-color: rgba(74, 98, 184, 0.42);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(74, 98, 184, 0.2);
+}
+
+#board-insights-toggle[aria-expanded='true'] {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.4);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.18);
+}
+
+.insights-toggle-btn:focus-visible {
+  outline: 2px solid #4a62b8;
+  outline-offset: 2px;
+}
+
+.insights-toggle-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+

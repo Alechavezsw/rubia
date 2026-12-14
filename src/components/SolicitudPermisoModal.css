@@ -1,0 +1,393 @@
+.solicitud-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100110;
+  padding: 20px;
+}
+
+.solicitud-modal {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  color: #111827 !important;
+}
+
+.solicitud-modal .solicitud-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.solicitud-modal .solicitud-modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827 !important;
+}
+
+.solicitud-modal .solicitud-modal-close {
+  background: transparent;
+  border: none;
+  color: #6b7280 !important;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.solicitud-modal .solicitud-modal-close:hover {
+  background: #f3f4f6;
+  color: #111827 !important;
+}
+
+.solicitud-modal .solicitud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.solicitud-modal .solicitud-error {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.solicitud-modal .solicitud-status {
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solicitud-modal .solicitud-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.solicitud-modal .solicitud-status-label {
+  font-weight: 600;
+  color: #111827;
+}
+
+.solicitud-modal .solicitud-status-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.solicitud-modal .solicitud-status-badge.estado-pendiente {
+  background: rgba(245, 158, 11, 0.18);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.solicitud-modal .solicitud-status-badge.estado-aprobado {
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.solicitud-modal .solicitud-status-badge.estado-rechazado {
+  background: rgba(239, 68, 68, 0.14);
+  color: #991b1b;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.solicitud-modal .solicitud-status-badge.estado-cancelado {
+  background: rgba(148, 163, 184, 0.22);
+  color: #334155;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.solicitud-modal .solicitud-status-details {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+.solicitud-modal .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.solicitud-modal .form-group label {
+  font-weight: 500;
+  color: #111827 !important;
+  font-size: 0.9rem;
+}
+
+.solicitud-modal .form-group input,
+.solicitud-modal .form-group select,
+.solicitud-modal .form-group textarea {
+  padding: 10px 12px;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #111827 !important;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+/* Solo este modal: desplegable legible frente a estilos globales del tablero */
+.solicitud-modal .form-group select {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155;
+  color-scheme: dark;
+}
+
+.solicitud-modal .form-group select option,
+.solicitud-modal .form-group select optgroup {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.solicitud-modal .form-group input:focus,
+.solicitud-modal .form-group select:focus,
+.solicitud-modal .form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.solicitud-modal .form-group select:focus {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.solicitud-modal .form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.solicitud-modal .readonly-input {
+  background: #f9fafb !important;
+  color: #6b7280 !important;
+  cursor: not-allowed;
+}
+
+.solicitud-modal .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.solicitud-modal .form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.solicitud-modal .solicitud-historial {
+  margin-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solicitud-modal .solicitud-historial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.solicitud-modal .solicitud-historial-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.solicitud-modal .solicitud-historial-refresh {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.solicitud-modal .solicitud-historial-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.solicitud-modal .solicitud-historial-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.solicitud-modal .solicitud-historial-loading,
+.solicitud-modal .solicitud-historial-empty {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.solicitud-modal .solicitud-historial-table-wrap {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.solicitud-modal .solicitud-historial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.solicitud-modal .solicitud-historial-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827;
+  font-weight: 700;
+}
+
+.solicitud-modal .solicitud-historial-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #111827;
+  vertical-align: top;
+}
+
+.solicitud-modal .solicitud-historial-table tbody tr {
+  cursor: pointer;
+}
+
+.solicitud-modal .solicitud-historial-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.solicitud-modal .solicitud-historial-table tbody tr.is-active {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.solicitud-modal .solicitud-historial-table .cell-clip {
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.solicitud-modal .solicitud-historial-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.solicitud-modal .solicitud-historial-badge.estado-pendiente {
+  background: rgba(245, 158, 11, 0.18);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.solicitud-modal .solicitud-historial-badge.estado-aprobado {
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.solicitud-modal .solicitud-historial-badge.estado-rechazado {
+  background: rgba(239, 68, 68, 0.14);
+  color: #991b1b;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.solicitud-modal .solicitud-historial-badge.estado-cancelado {
+  background: rgba(148, 163, 184, 0.22);
+  color: #334155;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.solicitud-modal .btn-primary,
+.solicitud-modal .btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.solicitud-modal .btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.solicitud-modal .btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.solicitud-modal .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.solicitud-modal .btn-secondary {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+}
+
+.solicitud-modal .btn-secondary:hover:not(:disabled) {
+  background: #e5e7eb !important;
+}
+
+@media (max-width: 768px) {
+  .solicitud-modal .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .solicitud-modal {
+    padding: 16px;
+  }
+}

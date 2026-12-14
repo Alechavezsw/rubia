@@ -1,0 +1,210 @@
+.marcar-llegada-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: marcar-llegada-fade 0.2s ease-out;
+}
+
+@keyframes marcar-llegada-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.marcar-llegada-modal {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.99) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.marcar-llegada-modal h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.marcar-llegada-sub {
+  margin: 0 0 20px 0;
+  font-size: 0.88rem;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.marcar-llegada-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.marcar-llegada-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  color-scheme: dark;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+.marcar-llegada-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.marcar-llegada-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.marcar-llegada-motivo {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.marcar-llegada-motivo-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.marcar-llegada-motivo-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.marcar-llegada-fieldset {
+  border: none;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+.marcar-llegada-fieldset .marcar-llegada-label {
+  margin-bottom: 10px;
+}
+
+.marcar-llegada-check-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.marcar-llegada-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.marcar-llegada-radio input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #22c55e;
+}
+
+.marcar-llegada-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  color-scheme: dark;
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.45;
+  resize: vertical;
+  min-height: 80px;
+  margin-bottom: 4px;
+}
+
+.marcar-llegada-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.marcar-llegada-textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.marcar-llegada-error {
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.marcar-llegada-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.marcar-llegada-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
+}
+
+.marcar-llegada-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.marcar-llegada-btn.primary {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+}
+
+.marcar-llegada-btn.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.marcar-llegada-btn.secondary {
+  background: rgba(51, 65, 85, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.marcar-llegada-btn.secondary:hover:not(:disabled) {
+  background: rgba(71, 85, 105, 0.95);
+}

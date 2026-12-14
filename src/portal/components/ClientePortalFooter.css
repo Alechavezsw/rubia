@@ -1,0 +1,95 @@
+.cliente-portal-footer {
+  border-top: 1px solid var(--cliente-border);
+  background: color-mix(in srgb, var(--cliente-surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem 0 2rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cliente-portal-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.cliente-portal-footer-logo {
+  display: block;
+  transition: transform 0.3s var(--cliente-ease-spring);
+}
+
+.cliente-portal-footer-logo:hover {
+  transform: scale(1.06);
+}
+
+.cliente-portal-footer-logo img {
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 2px 8px var(--cliente-brand-glow));
+}
+
+.cliente-portal-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.cliente-portal-footer-nav a {
+  font-size: 0.88rem;
+  color: var(--cliente-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s var(--cliente-ease-spring);
+}
+
+.cliente-portal-footer-nav a:hover {
+  color: var(--cliente-brand);
+  transform: translateY(-1px);
+}
+
+.cliente-portal-footer-divider {
+  width: 100%;
+  max-width: 32rem;
+  border-top: 1px dashed var(--cliente-border);
+}
+
+.cliente-portal-footer-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cliente-muted);
+}
+
+/* —— Estilo taller gráfico —— */
+.cliente-portal-footer {
+  border-top: var(--cliente-stroke) solid var(--cliente-border-strong);
+  background: var(--cliente-text);
+  color: var(--cliente-bg);
+  backdrop-filter: none;
+}
+
+.cliente-portal-footer-logo img {
+  filter: none;
+}
+
+.cliente-portal-footer-nav a {
+  color: var(--cliente-bg);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+}
+
+.cliente-portal-footer-nav a:hover {
+  color: var(--cliente-yellow);
+}
+
+.cliente-portal-footer-divider {
+  border-top: 1.5px dashed color-mix(in srgb, var(--cliente-bg) 40%, transparent);
+}
+
+.cliente-portal-footer-copy {
+  color: color-mix(in srgb, var(--cliente-bg) 70%, transparent);
+}

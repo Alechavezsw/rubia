@@ -1,0 +1,71 @@
+.cl-pre-sello {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  background: var(--sello, var(--cliente-yellow));
+  color: #141414;
+  border: 2px solid #141414;
+  border-radius: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cl-pre-pasos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-pre-pasos li {
+  position: relative;
+  padding-top: 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--cliente-muted);
+}
+
+/* Tramo entre un punto y el siguiente. */
+.cl-pre-pasos li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cliente-border);
+}
+
+.cl-pre-pasos li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--cliente-muted);
+  border-radius: 50%;
+  background: var(--cliente-surface);
+}
+
+.cl-pre-pasos li.hecho:not(:last-child)::before {
+  background: var(--cliente-border-strong);
+}
+
+.cl-pre-pasos li.hecho::after {
+  border-color: var(--cliente-border-strong);
+  background: var(--cliente-border-strong);
+}
+
+.cl-pre-pasos li.actual {
+  color: var(--cliente-text);
+  font-weight: 700;
+}
+
+.cl-pre-pasos li.actual::after {
+  border-color: var(--cliente-border-strong);
+  background: var(--cliente-brand);
+}

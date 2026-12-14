@@ -1,0 +1,128 @@
+/* Kiosko / pantalla grande: contenedor sobre fondo animado */
+.totem-kiosk-shell {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  /* Fondo geométrico también en el shell (márgenes fuera del inner) */
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: scroll, scroll, scroll, fixed;
+}
+
+@media (max-width: 900px) {
+  .totem-kiosk-shell {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, 420px auto;
+    background-attachment: scroll;
+  }
+}
+
+.totem-kiosk-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: min(1920px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-height: 0;
+  /* Mismo fondo geométrico colorido del kanban */
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: scroll, scroll, scroll, fixed;
+}
+
+@media (max-width: 900px) {
+  .totem-kiosk-inner {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, 420px auto;
+    background-attachment: scroll;
+  }
+}
+
+/* Páginas hijas: mismo geométrico del kanban (pisan gradientes opacos propios) */
+.totem-kiosk-inner > .totem-auto-page,
+.totem-kiosk-inner > .totem-cat-page,
+.totem-kiosk-inner > .totem-checkout-page,
+.totem-kiosk-inner > .totem-print-page,
+.totem-kiosk-inner > .totem-bo-page,
+.totem-kiosk-inner > .totem-consulta-page {
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233 !important;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg') !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: auto, auto, auto, cover !important;
+  background-attachment: scroll, scroll, scroll, fixed !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .totem-kiosk-inner > .totem-auto-page,
+  .totem-kiosk-inner > .totem-cat-page,
+  .totem-kiosk-inner > .totem-checkout-page,
+  .totem-kiosk-inner > .totem-print-page,
+  .totem-kiosk-inner > .totem-bo-page,
+  .totem-kiosk-inner > .totem-consulta-page {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat !important;
+    background-size: auto, auto, auto, 420px auto !important;
+    background-attachment: scroll !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  .totem-kiosk-inner {
+    max-width: min(1760px, 96vw);
+    padding-left: clamp(12px, 2vw, 28px);
+    padding-right: clamp(12px, 2vw, 28px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .totem-kiosk-inner {
+    font-size: 106%;
+    max-width: min(1840px, 94vw);
+  }
+}
+
+/* Menos carga GPU en kiosk: sin shimmer/gleam infinito ni blur */
+.totem-kiosk-shell .totem-welcome-button,
+.totem-kiosk-shell .totem-welcome-button::after,
+.totem-kiosk-shell .totem-idle-pulse,
+.totem-kiosk-shell .totem-senaletica-strip::after {
+  animation: none !important;
+}

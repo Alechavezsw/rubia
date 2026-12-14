@@ -1,0 +1,305 @@
+.ccp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.ccp-modal {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--cliente-surface, #fff);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
+  padding: 1rem 1.15rem;
+}
+
+.ccp-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ccp-modal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .ccp-modal__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ccp-modal__media {
+  min-width: 0;
+}
+
+.ccp-modal__hero {
+  width: 100%;
+  max-height: min(34vh, 240px);
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--cliente-bg, #f1f5f9);
+}
+
+.ccp-modal__hero--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cliente-muted);
+  font-size: 0.9rem;
+}
+
+.ccp-modal__thumbs {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.ccp-modal__thumb {
+  flex: 0 0 56px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+}
+
+.ccp-modal__thumb.is-active {
+  border-color: var(--cliente-brand, #4a62b8);
+}
+
+.ccp-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ccp-modal__galeria-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--cliente-muted);
+}
+
+.ccp-modal__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ccp-modal__categoria {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--cliente-brand-soft);
+  color: var(--cliente-brand);
+  margin-bottom: 0.25rem;
+}
+
+.ccp-modal__info h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  padding-right: 2rem;
+  color: var(--cliente-text);
+}
+
+.ccp-modal__precio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ccp-modal__precio {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cliente-brand);
+}
+
+.ccp-modal__tiempo {
+  font-size: 0.8rem;
+  color: var(--cliente-muted);
+}
+
+.ccp-modal__descripcion {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 0.5rem;
+}
+
+.ccp-modal__descripcion h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cliente-muted);
+}
+
+.ccp-modal__descripcion p {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 0.88rem;
+  color: var(--cliente-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ccp-modal__sin-desc {
+  margin: 0 0 0.5rem;
+  color: var(--cliente-muted);
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+.ccp-modal__btn-agregar {
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.ccp-modal .cliente-relacionados {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--cliente-border, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.ccp-modal .cliente-relacionados--compact .cliente-relacionados__head h3 {
+  font-size: 0.8rem;
+}
+
+.ccp-modal .cliente-relacionados--compact .cliente-relacionados__card {
+  flex: 0 0 100px;
+}
+
+.ccp-modal .cliente-relacionados--compact .cliente-relacionados__img {
+  height: 56px;
+}
+
+/* —— Estilo taller gráfico —— */
+.ccp-modal-overlay {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.ccp-modal {
+  border: var(--cliente-stroke) solid var(--cliente-border-strong);
+  border-radius: var(--cliente-radius-lg);
+  box-shadow: 8px 8px 0 #141414;
+  padding: 1.25rem 1.35rem;
+  color: var(--cliente-text);
+}
+
+.ccp-modal__close {
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--cliente-border-strong);
+  background: var(--cliente-surface);
+  color: var(--cliente-text);
+  transition: transform 0.25s var(--cliente-ease-spring), background 0.2s ease;
+}
+
+.ccp-modal__close:hover {
+  background: var(--cliente-yellow);
+  color: #141414;
+  transform: rotate(90deg);
+}
+
+.ccp-modal__hero {
+  border: 2px solid var(--cliente-border-strong);
+  border-radius: var(--cliente-radius);
+  overflow: hidden;
+}
+
+.ccp-modal__hero--empty {
+  padding: 0;
+}
+
+.ccp-modal__thumb.is-active {
+  border-color: var(--cliente-text);
+  box-shadow: 2px 2px 0 var(--cliente-brand);
+}
+
+.ccp-modal__categoria {
+  align-self: flex-start;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid #141414;
+  border-radius: 0.3rem;
+  background: var(--cliente-cyan);
+  color: #141414;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+  margin-bottom: 0.6rem;
+}
+
+.ccp-modal__info h2 {
+  font-family: var(--cliente-font-heading);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ccp-modal__precio {
+  font-family: var(--cliente-font-heading);
+  font-weight: 400;
+  font-size: 2.3rem;
+  letter-spacing: 0.01em;
+  color: var(--cliente-text);
+  background: var(--cliente-yellow);
+  color: #141414;
+  padding: 0 0.35rem;
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.ccp-modal__tiempo {
+  font-weight: 700;
+}
+
+.ccp-modal__btn-agregar {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.95rem 1.2rem;
+}
+
+.ccp-modal .cliente-relacionados {
+  border-top: 2px dashed var(--cliente-border-strong);
+}

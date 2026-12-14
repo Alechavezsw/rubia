@@ -1,0 +1,724 @@
+/* Modal presupuesto sobre fondo oscuro del CRM */
+.presupuesto-venta-modal {
+  max-width: 720px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.presupuesto-venta-modal .modal-body {
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+
+.presupuesto-venta-modal .form-section h3 {
+  color: #f1f5f9;
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.presupuesto-venta-modal .form-group label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.presupuesto-venta-modal .formas-pago-hint {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.presupuesto-venta-modal .formas-pago-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px 12px;
+}
+
+.presupuesto-venta-modal .formas-pago-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+
+.presupuesto-venta-modal .formas-pago-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #4a62b8;
+  flex-shrink: 0;
+}
+
+.presupuesto-venta-modal .form-input,
+.presupuesto-venta-modal .form-select,
+.presupuesto-venta-modal .form-textarea,
+.presupuesto-venta-modal input[type='text'],
+.presupuesto-venta-modal input[type='number'],
+.presupuesto-venta-modal input[type='date'],
+.presupuesto-venta-modal input[type='email'],
+.presupuesto-venta-modal select,
+.presupuesto-venta-modal textarea {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f8fafc !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+  width: 100%;
+  font-size: 0.95rem;
+  font-family: inherit;
+  -webkit-text-fill-color: #f8fafc;
+}
+
+.presupuesto-venta-modal .form-textarea,
+.presupuesto-venta-modal textarea.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+.presupuesto-venta-modal .form-input::placeholder,
+.presupuesto-venta-modal .form-textarea::placeholder,
+.presupuesto-venta-modal textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+  -webkit-text-fill-color: #64748b;
+}
+
+.presupuesto-venta-modal .form-input:focus,
+.presupuesto-venta-modal .form-select:focus,
+.presupuesto-venta-modal .form-textarea:focus,
+.presupuesto-venta-modal input:focus,
+.presupuesto-venta-modal select:focus,
+.presupuesto-venta-modal textarea:focus {
+  outline: none;
+  border-color: #3b82f6 !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc;
+}
+
+.presupuesto-venta-modal .cliente-search-container {
+  position: relative;
+}
+
+.presupuesto-venta-modal .cliente-search-container .form-input,
+.presupuesto-venta-modal .cliente-search-container input.form-input {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc;
+}
+
+.presupuesto-venta-modal .cliente-search-container--selected .form-input,
+.presupuesto-venta-modal .cliente-search-container--selected input.form-input {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #ecfdf5 !important;
+  -webkit-text-fill-color: #ecfdf5 !important;
+  cursor: default;
+}
+
+.presupuesto-venta-modal input[readonly],
+.presupuesto-venta-modal .form-input[readonly] {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  opacity: 1;
+}
+
+.presupuesto-venta-modal .cliente-search-container--selected input[readonly] {
+  color: #ecfdf5 !important;
+  -webkit-text-fill-color: #ecfdf5 !important;
+}
+
+.presupuesto-venta-modal .dropdown-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.presupuesto-venta-modal .dropdown-item {
+  padding: 12px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.presupuesto-venta-modal .dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.presupuesto-venta-modal .dropdown-item strong {
+  display: block;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.presupuesto-venta-modal .dropdown-subtext {
+  display: block;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.presupuesto-venta-modal .cliente-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.presupuesto-venta-modal .nuevo-cliente-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+}
+
+.presupuesto-venta-modal .nuevo-cliente-form .form-input:first-child {
+  grid-column: 1 / -1;
+}
+
+.presupuesto-venta-modal .nuevo-cliente-form__acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.presupuesto-venta-modal .nuevo-cliente-form__acciones .btn-primary,
+.presupuesto-venta-modal .nuevo-cliente-form__acciones .btn-secondary {
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+.presupuesto-venta-modal .cliente-seleccionado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 10px;
+  color: #d1fae5;
+}
+
+.presupuesto-venta-modal .cliente-seleccionado__meta {
+  display: block;
+  font-size: 0.85rem;
+  color: #6ee7b7;
+  margin-top: 4px;
+}
+
+.presupuesto-venta-modal .lista-precios-filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.presupuesto-venta-modal .lista-precios-filtros .form-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.presupuesto-venta-modal .lista-precios-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.5);
+  overflow: hidden;
+}
+
+.presupuesto-venta-modal .lista-precios-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.presupuesto-venta-modal .lista-precios-row {
+  display: grid;
+  grid-template-columns: minmax(72px, 96px) minmax(0, 1fr) auto;
+  justify-content: initial;
+  align-items: center;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.presupuesto-venta-modal .lista-precios-row:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.presupuesto-venta-modal .lista-precios-row:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.presupuesto-venta-modal .lista-precios-row--added {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.presupuesto-venta-modal .lista-precios-row__codigo {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presupuesto-venta-modal .lista-precios-row__nombre {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.presupuesto-venta-modal .lista-precios-row__icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #ffffff;
+}
+
+.presupuesto-venta-modal .lista-precios-row__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: #ffffff;
+}
+
+.presupuesto-venta-modal .lista-precios-row__nombre-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.presupuesto-venta-modal .lista-precios-row__nombre-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presupuesto-venta-modal .lista-precios-row__desc {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presupuesto-venta-modal .lista-precios-row__meta {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.presupuesto-venta-modal .lista-precios-row__precio {
+  font-weight: 700;
+  color: #34d399;
+  white-space: nowrap;
+}
+
+.presupuesto-venta-modal .lista-precios-more {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.presupuesto-venta-modal .lista-precios-empty {
+  padding: 16px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Item cards — contraste sobre fondo oscuro */
+.presupuesto-venta-modal .item-card {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.presupuesto-venta-modal .item-card strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.presupuesto-venta-modal .item-codigo {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.presupuesto-venta-modal .item-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.presupuesto-venta-modal .item-control label {
+  font-size: 0.72rem;
+  color: #94a3b8 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.presupuesto-venta-modal .form-input-small {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc !important;
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.presupuesto-venta-modal .item-subtotal {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: right;
+  color: #34d399;
+  font-weight: 700;
+}
+
+.presupuesto-venta-modal .presupuesto-total-box {
+  margin-top: 16px;
+  padding: 14px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 10px;
+  color: #f8fafc;
+  font-size: 1.1rem;
+}
+
+.presupuesto-venta-modal .venta-rapida-lista-badge {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.presupuesto-venta-modal .lista-selector-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.presupuesto-venta-modal .lista-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.presupuesto-venta-modal .lista-chip--active {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.2);
+  color: #fff;
+}
+
+.presupuesto-exito {
+  text-align: center;
+  padding: 32px 20px;
+  color: #e2e8f0;
+}
+
+.presupuesto-exito h3 {
+  color: #34d399;
+  margin: 0 0 8px;
+}
+
+.presupuesto-exito__numero {
+  font-size: 1.15rem;
+  margin: 16px 0;
+  color: #f8fafc;
+}
+
+.presupuesto-exito__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .presupuesto-venta-modal .nuevo-cliente-form {
+    grid-template-columns: 1fr;
+  }
+
+  .presupuesto-venta-modal .item-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Overrides finales — gana sobre VentaRapidaModal.css (form-input/select con !important) */
+.modal-content.presupuesto-venta-modal .form-input,
+.modal-content.presupuesto-venta-modal .form-select,
+.modal-content.presupuesto-venta-modal .form-textarea,
+.modal-content.presupuesto-venta-modal input,
+.modal-content.presupuesto-venta-modal select,
+.modal-content.presupuesto-venta-modal textarea {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc;
+}
+
+.modal-content.presupuesto-venta-modal .lista-precios-filtros .form-input,
+.modal-content.presupuesto-venta-modal .lista-precios-filtros .form-select,
+.modal-content.presupuesto-venta-modal .lista-precios-filtros input,
+.modal-content.presupuesto-venta-modal .lista-precios-filtros select {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.modal-content.presupuesto-venta-modal .lista-precios-categoria {
+  min-width: 140px;
+  max-width: 100%;
+  width: 100%;
+}
+
+@media (min-width: 641px) {
+  .modal-content.presupuesto-venta-modal .lista-precios-filtros {
+    display: grid;
+    grid-template-columns: 1fr minmax(160px, 220px);
+    gap: 10px;
+    align-items: center;
+  }
+
+  .modal-content.presupuesto-venta-modal .lista-precios-categoria {
+    width: auto;
+  }
+}
+
+.modal-content.presupuesto-venta-modal select option {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.modal-content.presupuesto-venta-modal .form-input::placeholder,
+.modal-content.presupuesto-venta-modal input::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+  opacity: 1;
+}
+
+.modal-content.presupuesto-venta-modal .form-input:focus,
+.modal-content.presupuesto-venta-modal .form-select:focus,
+.modal-content.presupuesto-venta-modal input:focus,
+.modal-content.presupuesto-venta-modal select:focus,
+.modal-content.presupuesto-venta-modal textarea:focus {
+  border-color: #3b82f6 !important;
+  background: rgba(15, 23, 42, 0.98) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.modal-content.presupuesto-venta-modal .cliente-search-container--selected .form-input,
+.modal-content.presupuesto-venta-modal .cliente-search-container--selected .form-input--search {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  color: #ecfdf5 !important;
+  -webkit-text-fill-color: #ecfdf5 !important;
+}
+
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:focus,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:hover,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:-webkit-autofill,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:-webkit-autofill:hover,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:-webkit-autofill:focus,
+.modal-content.presupuesto-venta-modal .nuevo-cliente-form .form-input:-webkit-autofill:active {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc;
+  box-shadow: 0 0 0 1000px #0f172a inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+  transition: background-color 99999s ease-out;
+}
+
+/* Ítems del presupuesto — tema oscuro (anula VentaRapidaModal.css blanco) */
+.modal-content.presupuesto-venta-modal .presupuesto-items-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card,
+.modal-content.presupuesto-venta-modal .presupuesto-item-card.item-card {
+  background: linear-gradient(165deg, #1e293b 0%, #172033 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card strong {
+  color: #f8fafc !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.presupuesto-item-desc-label,
+.modal-content.presupuesto-venta-modal .presupuesto-item-desc-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.presupuesto-item-desc-input,
+.modal-content.presupuesto-venta-modal .presupuesto-item-desc-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.95) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .item-codigo {
+  color: #7dd3fc !important;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card__remove,
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .btn-remove {
+  flex-shrink: 0;
+  background: rgba(127, 29, 29, 0.35) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  border-radius: 10px !important;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fecaca !important;
+  box-shadow: none !important;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card__remove:hover,
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .btn-remove:hover {
+  background: rgba(153, 27, 27, 0.55) !important;
+  border-color: #f87171 !important;
+  transform: scale(1.04);
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .item-control label {
+  color: #94a3b8 !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .form-input-small,
+.modal-content.presupuesto-venta-modal .presupuesto-item-card input[type='number'] {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .form-input-small:focus,
+.modal-content.presupuesto-venta-modal .presupuesto-item-card input[type='number']:focus {
+  border-color: #3b82f6 !important;
+  background: rgba(15, 23, 42, 1) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+  outline: none !important;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .item-precio-calc {
+  margin: 8px 0 0;
+  color: #94a3b8 !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.modal-content.presupuesto-venta-modal .presupuesto-item-card .item-subtotal {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+  text-align: right;
+  color: #34d399 !important;
+  font-size: 1.05rem;
+  font-weight: 800;
+}

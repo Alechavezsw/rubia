@@ -1,0 +1,459 @@
+.rrhh-reportes-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.rrhh-reportes-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.rrhh-reportes-header {
+  margin-bottom: 30px;
+}
+
+.rrhh-reportes-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-reporte-filters {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+.rrhh-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rrhh-filter-section label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.rrhh-filter-select,
+.rrhh-date-input {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.rrhh-filter-select:focus,
+.rrhh-date-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.rrhh-filter-select option {
+  background: rgba(0, 0, 0, 0.9);
+  color: var(--text-primary);
+  padding: 8px;
+}
+
+.rrhh-reporte-results {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.rrhh-reporte-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rrhh-reporte-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.rrhh-export-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-export {
+  padding: 10px 16px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  color: #3b82f6;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-export:hover {
+  background: rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.rrhh-reporte-content {
+  color: var(--text-muted);
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-usuarios-list {
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  color: #fca5a5;
+}
+
+.rrhh-error-message p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.rrhh-stats-grid {
+  display: grid;
+  /* Evita columnas más anchas que el contenedor (sin scroll horizontal fantasma) */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px 18px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.rrhh-stat-card h3,
+.rrhh-stat-card h4 {
+  margin: 0 0 14px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.rrhh-stat-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+}
+
+.rrhh-stat-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rrhh-stat-item:last-child {
+  border-bottom: none;
+}
+
+.rrhh-stat-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.rrhh-stat-value {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rrhh-stat-value.success {
+  color: #10b981;
+}
+
+.rrhh-stat-value.warning {
+  color: #f59e0b;
+}
+
+.rrhh-usuarios-list h3 {
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-stat-rows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-stat-card--with-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Gráficos de torta (recharts) — solo reportes RRHH */
+.rrhh-reporte-pie {
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.rrhh-reporte-pie--compact {
+  margin-top: 8px;
+}
+
+.rrhh-reporte-pie-global {
+  margin-bottom: 8px;
+}
+
+.rrhh-reporte-pie-title {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-reporte-pie--empty {
+  padding: 16px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.rrhh-reporte-pie-empty-msg {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.rrhh-reporte-pie .recharts-legend-item-text {
+  color: var(--text-primary) !important;
+}
+
+.rrhh-reporte-pie .recharts-pie-label-text {
+  fill: var(--text-primary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rrhh-reporte-pie--compact .recharts-pie-label-text {
+  font-size: 10px;
+}
+
+/* Panel resumen + leyenda + tabla detalle (reportes enriquecidos) */
+.rrhh-reporte-resumen-panel {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.rrhh-reporte-resumen-heading {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.rrhh-reporte-resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px 20px;
+}
+
+.rrhh-reporte-resumen-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rrhh-reporte-resumen-cell--wide {
+  grid-column: 1 / -1;
+}
+
+.rrhh-reporte-resumen-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.rrhh-reporte-resumen-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.rrhh-reporte-legend {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.rrhh-reporte-legend summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-reporte-legend-list {
+  margin: 10px 0 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
+.rrhh-reporte-intro {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.rrhh-reporte-card-note {
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  padding: 10px 12px;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 8px;
+  border-left: 3px solid rgba(59, 130, 246, 0.45);
+}
+
+.rrhh-reporte-tabla-section {
+  margin-top: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rrhh-reporte-tabla-title {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-reporte-tabla-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rrhh-reporte-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.rrhh-reporte-tabla th,
+.rrhh-reporte-tabla td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.rrhh-reporte-tabla th {
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-reporte-tabla td {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rrhh-reporte-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .rrhh-reporte-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-reporte-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rrhh-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-stat-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rrhh-stat-value {
+    text-align: left;
+    white-space: normal;
+  }
+}
+

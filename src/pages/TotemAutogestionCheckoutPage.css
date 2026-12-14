@@ -1,0 +1,299 @@
+@import './totemAutogestionTheme.css';
+
+.totem-checkout-page {
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: scroll, scroll, scroll, fixed;
+  color: var(--totem-text);
+}
+
+@media (max-width: 900px) {
+  .totem-checkout-page {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, 420px auto;
+    background-attachment: scroll;
+  }
+}
+
+.totem-checkout-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 22px) clamp(18px, 3vw, 28px);
+  border-bottom: 1px solid var(--totem-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(12px);
+}
+
+.totem-checkout-header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.totem-checkout-header p {
+  margin: 4px 0 0;
+  color: var(--totem-text-muted);
+  font-size: 0.98rem;
+}
+
+.totem-checkout-back {
+  border: 1px solid var(--totem-line-bright);
+  background: var(--totem-glass);
+  color: var(--totem-text);
+  padding: 12px 16px;
+  border-radius: var(--totem-radius-md);
+  cursor: pointer;
+  font-weight: 800;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.totem-checkout-back:hover {
+  border-color: rgba(127, 148, 222, 0.4);
+  background: var(--totem-glass-hover);
+}
+
+.totem-checkout-main {
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px);
+  display: flex;
+  justify-content: center;
+}
+
+.totem-checkout-card {
+  width: min(720px, 100%);
+  border-radius: var(--totem-radius-xl);
+  border: 1px solid var(--totem-line);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.totem-checkout-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.totem-checkout-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.totem-checkout-kv > div {
+  padding: 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.totem-checkout-kv span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--totem-text-muted);
+  margin-bottom: 6px;
+}
+
+.totem-checkout-kv strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.totem-checkout-label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.totem-checkout-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line-bright);
+  background: rgba(8, 10, 20, 0.8);
+  color: var(--totem-text);
+  font-size: 1.06rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.totem-checkout-stock-warn {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.totem-checkout-hint {
+  margin-top: 8px;
+  color: var(--totem-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.totem-checkout-details {
+  margin-top: 12px;
+}
+
+.totem-checkout-error {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--totem-radius-md);
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(69, 10, 10, 0.45));
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  font-weight: 600;
+}
+
+.totem-checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.totem-checkout-primary {
+  border: none;
+  border-radius: var(--totem-radius-lg);
+  background: linear-gradient(135deg, var(--totem-orange) 0%, var(--totem-orange-hot) 50%, var(--totem-orange-deep) 100%);
+  color: var(--totem-cta-text);
+  padding: 15px 22px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 52px;
+  font-size: 1rem;
+  box-shadow: 0 12px 36px rgba(74, 98, 184, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.totem-checkout-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(74, 98, 184, 0.4);
+}
+
+.totem-checkout-secondary {
+  border: 1px solid var(--totem-line-bright);
+  background: var(--totem-glass);
+  color: var(--totem-text);
+  padding: 15px 20px;
+  border-radius: var(--totem-radius-lg);
+  cursor: pointer;
+  font-weight: 800;
+  min-height: 52px;
+  transition: background 0.15s ease;
+}
+
+.totem-checkout-secondary:hover {
+  background: var(--totem-glass-hover);
+}
+
+.totem-checkout-success {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.totem-checkout-hint--ok {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.totem-checkout-items {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totem-checkout-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--totem-line);
+  font-size: 0.92rem;
+}
+
+.totem-checkout-items li > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.totem-checkout-remove {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.totem-checkout-remove:hover {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fecaca;
+}
+
+.totem-checkout-remove:active {
+  transform: scale(0.94);
+}
+
+.totem-checkout-card--pay {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totem-checkout-card--pay .mp-checkout-pay {
+  margin: 0;
+}
+
+.totem-checkout-card--done {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: linear-gradient(165deg, rgba(52, 211, 153, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: 0 22px 60px rgba(16, 185, 129, 0.12);
+}
+
+@media (max-width: 560px) {
+  .totem-checkout-kv {
+    grid-template-columns: 1fr;
+  }
+}

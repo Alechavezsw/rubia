@@ -1,0 +1,164 @@
+.cl-pre-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cl-pre-filtros {
+  margin-bottom: 1.5rem;
+}
+
+.cl-pre-filtros__num {
+  margin-left: 0.2rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-pre-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada presupuesto es un talón: el cuerpo y, tras el troquelado, el importe. */
+.cl-pre-talon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16.5rem;
+  background: var(--cliente-surface);
+  border: var(--cliente-stroke) solid var(--cliente-border-strong);
+  border-radius: var(--cliente-radius-lg);
+  box-shadow: var(--cliente-shadow-sm);
+}
+
+.cl-pre-talon__cuerpo {
+  min-width: 0;
+  padding: 1.35rem 1.5rem;
+}
+
+.cl-pre-talon__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.cl-pre-talon__cabeza h2 {
+  margin: 0;
+  font-family: var(--cliente-font-heading);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.cl-pre-talon__cabeza a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cl-pre-talon__cabeza a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--cliente-brand);
+  text-underline-offset: 0.15em;
+}
+
+.cl-pre-talon__cabeza a:focus-visible {
+  outline: 3px solid var(--cliente-cyan);
+  outline-offset: 3px;
+}
+
+.cl-pre-talon__detalle {
+  margin: 0.5rem 0 0;
+  color: var(--cliente-muted);
+}
+
+.cl-pre-talon .cl-pre-pasos {
+  max-width: 32rem;
+  margin-top: 1.1rem;
+}
+
+.cl-pre-talon__stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-left: 2px dashed var(--cliente-border-strong);
+}
+
+.cl-pre-talon__total {
+  display: block;
+  font-family: var(--cliente-font-heading);
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.cl-pre-talon__fecha {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--cliente-muted);
+}
+
+.cl-pre-vacio {
+  padding: clamp(2rem, 6vw, 4rem);
+  background: var(--cliente-surface);
+  border: var(--cliente-stroke) solid var(--cliente-border-strong);
+  border-radius: var(--cliente-radius-lg);
+  box-shadow: var(--cliente-shadow-md);
+}
+
+.cl-pre-vacio h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--cliente-font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+}
+
+.cl-pre-vacio p {
+  max-width: 34rem;
+  margin: 0.9rem 0 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--cliente-muted);
+}
+
+@media (max-width: 760px) {
+  .cl-pre-talon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cl-pre-talon__cuerpo,
+  .cl-pre-talon__stub {
+    padding: 1.1rem;
+  }
+
+  .cl-pre-talon__stub {
+    flex-flow: row wrap;
+    align-items: center;
+    border-left: 0;
+    border-top: 2px dashed var(--cliente-border-strong);
+  }
+
+  /* Los filtros corren de costado en vez de apilarse. */
+  .cl-pre-filtros {
+    flex-wrap: nowrap;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cl-pre-filtros > button {
+    flex-shrink: 0;
+  }
+}

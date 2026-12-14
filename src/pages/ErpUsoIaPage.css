@@ -1,0 +1,88 @@
+.usoia-page {
+  --u-bg: #f6f7f9;
+  --u-surface: #ffffff;
+  --u-border: #e2e5ea;
+  --u-text: #1c2430;
+  --u-muted: #667085;
+  --u-accent: #30489e;
+  --u-accent-soft: #dce2f5;
+  --u-err: #b42318;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  color: var(--u-text);
+  background: var(--u-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .usoia-page {
+    --u-bg: #12161c;
+    --u-surface: #1b2129;
+    --u-border: #2c3440;
+    --u-text: #e6e9ee;
+    --u-muted: #98a2b3;
+    --u-accent: #4a62b8;
+    --u-accent-soft: #3a2416;
+    --u-err: #f87171;
+  }
+}
+
+.usoia-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.usoia-header h1 { margin: 0; font-size: 1.4rem; }
+.usoia-header p { margin: 2px 0 0; color: var(--u-muted); font-size: 0.9rem; }
+.usoia-header select {
+  font: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--u-border);
+  background: var(--u-surface);
+  color: var(--u-text);
+}
+
+.usoia-alert { border: 1px solid var(--u-err); color: var(--u-err); border-radius: 8px; padding: 8px 12px; }
+.usoia-vacio { color: var(--u-muted); margin: 0; }
+
+.usoia-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.usoia-kpi {
+  background: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.usoia-kpi span { color: var(--u-muted); font-size: 0.85rem; }
+.usoia-kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.usoia-kpi small { color: var(--u-muted); font-size: 0.75rem; }
+
+.usoia-card {
+  background: var(--u-surface);
+  border: 1px solid var(--u-border);
+  border-radius: 12px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.usoia-card h2 { margin: 0 0 10px; font-size: 1rem; }
+.usoia-card table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.usoia-card th { text-align: left; color: var(--u-muted); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--u-border); }
+.usoia-card td { padding: 6px; border-bottom: 1px solid var(--u-border); vertical-align: top; }
+.usoia-card .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.usoia-label { overflow-wrap: anywhere; }
+.usoia-bar { height: 4px; border-radius: 2px; background: var(--u-accent); margin-top: 4px; min-width: 2px; }
+
+.usoia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+
+.usoia-dias { display: flex; align-items: flex-end; gap: 2px; height: 120px; }
+.usoia-dia { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.usoia-dia-bar { width: 100%; background: var(--u-accent); border-radius: 3px 3px 0 0; }
+.usoia-dia:hover .usoia-dia-bar { background: var(--u-text); }
+.usoia-dias-eje { display: flex; justify-content: space-between; color: var(--u-muted); font-size: 0.75rem; margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .usoia-grid { grid-template-columns: 1fr; }
+}

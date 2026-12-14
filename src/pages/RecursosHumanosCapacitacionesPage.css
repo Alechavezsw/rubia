@@ -1,0 +1,567 @@
+.rrhh-capacitaciones-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 20px;
+}
+
+.rrhh-capacitaciones-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.rrhh-capacitaciones-loading .spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.rrhh-capacitaciones-header {
+  margin-bottom: 30px;
+}
+
+.rrhh-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rrhh-header-content h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.rrhh-capacitaciones-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Filtros */
+.rrhh-filters-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rrhh-filter-select,
+.rrhh-date-input {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.rrhh-filter-select:focus,
+.rrhh-date-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Lista de capacitaciones */
+.rrhh-capacitaciones-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 16px;
+}
+
+.rrhh-capacitacion-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #111827 !important;
+}
+
+.rrhh-capacitacion-info {
+  flex: 1;
+}
+
+.rrhh-capacitacion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rrhh-capacitacion-icon {
+  font-size: 24px;
+}
+
+.rrhh-capacitacion-header h3 {
+  margin: 0;
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827 !important;
+}
+
+.rrhh-capacitacion-descripcion {
+  color: #4b5563 !important;
+  font-size: 0.9rem;
+  margin: 8px 0;
+}
+
+.rrhh-capacitacion-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rrhh-capacitacion-details p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: #4b5563 !important;
+}
+
+.rrhh-capacitacion-details p strong {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+.rrhh-obligatoria {
+  color: #f59e0b !important;
+  font-weight: 600;
+}
+
+.rrhh-capacitacion-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rrhh-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rrhh-badge.badge-planificada {
+  background: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+
+.rrhh-badge.badge-abierta {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.rrhh-badge.badge-en-curso {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.rrhh-badge.badge-completada {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.rrhh-badge.badge-cancelada {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Modal */
+.rrhh-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.rrhh-modal {
+  background: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.rrhh-modal-large {
+  max-width: 900px;
+}
+
+.rrhh-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.rrhh-modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rrhh-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.rrhh-modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.rrhh-capacitacion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.rrhh-modal .form-group label,
+.rrhh-capacitaciones-page .form-group label,
+.form-group label {
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  font-size: 0.9rem;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin: 0 !important;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.checkbox-label:hover {
+  opacity: 0.8;
+}
+
+.checkbox-input {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  cursor: pointer;
+  accent-color: #3b82f6;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.checkbox-input:checked {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.checkbox-input:focus {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
+
+.rrhh-modal .form-group input,
+.rrhh-modal .form-group select,
+.rrhh-modal .form-group textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 8px;
+  color: #ffffff !important;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.rrhh-inscripciones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rrhh-inscripcion-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rrhh-inscripcion-info {
+  flex: 1;
+}
+
+.rrhh-inscripcion-info strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.rrhh-inscripcion-info p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.rrhh-inscripcion-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.rrhh-aprobar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rrhh-aprobar-form p {
+  margin: 0;
+  color: var(--text-primary) !important;
+}
+
+.rrhh-aprobar-form textarea {
+  color: var(--text-primary) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-success {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.rrhh-capacitacion-card .btn-secondary,
+.rrhh-modal .btn-secondary,
+.rrhh-capacitaciones-page .btn-secondary,
+button.btn-secondary {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #3b82f6 !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+  font-weight: 600 !important;
+}
+
+.rrhh-capacitacion-card .btn-secondary:hover,
+.rrhh-modal .btn-secondary:hover,
+.rrhh-capacitaciones-page .btn-secondary:hover,
+button.btn-secondary:hover {
+  background: rgba(59, 130, 246, 0.3) !important;
+  color: #2563eb !important;
+  border-color: rgba(59, 130, 246, 0.6) !important;
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.btn-success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+.btn-back {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.rrhh-info-box {
+  background: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.rrhh-info-box p {
+  margin: 0;
+  color: #4b5563;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rrhh-capacitaciones-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-filters-section {
+    flex-direction: column;
+  }
+
+  .rrhh-filters-section > * {
+    width: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-capacitacion-actions {
+    flex-direction: column;
+  }
+
+  .rrhh-capacitacion-actions button {
+    width: 100%;
+  }
+
+  .rrhh-modal {
+    padding: 16px;
+  }
+}
+

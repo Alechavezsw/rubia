@@ -1,0 +1,927 @@
+.plotai-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: plotai-overlay-fade-in 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes plotai-overlay-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.plotai-chat {
+  background: var(--surface-card);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1350px;
+  height: 96vh;
+  max-height: 950px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--surface-border);
+  overflow: hidden;
+  animation: plotai-chat-slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom left;
+}
+
+@keyframes plotai-chat-slide-up {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.plotai-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.plotai-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.plotai-side-panel {
+  width: 380px;
+  max-width: 420px;
+  border-right: 1px solid var(--surface-border);
+  background: var(--surface-card);
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.plotai-chat-stream {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.plotai-intel-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intel-section {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intel-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: white;
+}
+
+.intel-label.alert {
+  background: #ff4d4f;
+}
+
+.intel-label.opportunity {
+  background: #36cfc9;
+}
+
+.intel-label.actions {
+  background: #9254de;
+}
+
+.intel-label.creation {
+  background: #0ea5e9;
+}
+
+.intel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intel-pill {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--surface-border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+}
+
+.intel-section.wide {
+  flex: 1;
+}
+
+.intel-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.intel-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.intel-hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.quick-op-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-op-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.quick-op-grid label,
+.quick-op-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.quick-op-grid input,
+.quick-op-grid select,
+.quick-op-description textarea {
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.quick-op-description textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.quick-op-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.quick-op-actions button {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.quick-op-actions button.primary {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  color: #fff;
+}
+
+.quick-op-actions button.ghost {
+  background: transparent;
+  border: 1px solid var(--surface-border);
+  color: var(--text-secondary);
+}
+
+.quick-op-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quick-op-actions button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.quick-op-feedback {
+  font-size: 0.8rem;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.quick-op-feedback.success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.quick-op-feedback.error {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.intel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agent-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(146, 84, 222, 0.3);
+  background: rgba(146, 84, 222, 0.08);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.agent-action strong {
+  font-size: 0.9rem;
+}
+
+.agent-action span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.agent-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(146, 84, 222, 0.6);
+}
+
+.agent-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.plotai-action-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(74, 98, 184, 0.45);
+  background: linear-gradient(145deg, rgba(74, 98, 184, 0.14), rgba(15, 23, 42, 0.55));
+  color: #f1f3fb;
+}
+
+.plotai-action-card--done {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.plotai-action-card--cancelled,
+.plotai-action-card--cancelled {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.plotai-action-card-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.plotai-action-card-hint {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.plotai-action-card-fields {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.plotai-action-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plotai-action-confirm,
+.plotai-action-cancel {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.plotai-action-confirm {
+  background: #4a62b8;
+  color: #fff;
+}
+
+.plotai-action-confirm:hover:not(:disabled) {
+  background: #30489e;
+}
+
+.plotai-action-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.plotai-action-cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.plotai-action-confirm:disabled,
+.plotai-action-cancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.plotai-action-card-result {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.plotai-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plotai-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: white;
+  font-weight: 700;
+}
+
+.plotai-header p {
+  margin: 4px 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.plotai-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+}
+
+.plotai-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.plotai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+}
+
+.plotai-message {
+  display: flex;
+  gap: 12px;
+  animation: message-slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.plotai-message:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.plotai-message:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.plotai-message:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes message-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.plotai-message.user {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  background: var(--surface-muted);
+  border: 2px solid var(--surface-border);
+}
+
+.plotai-message.user .message-avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+.plotai-message.assistant .message-avatar {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-color: #f5576c;
+}
+
+.message-content {
+  flex: 1;
+  max-width: 75%;
+}
+
+.plotai-message.user .message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.message-text {
+  background: var(--surface-muted);
+  padding: 12px 16px;
+  border-radius: 16px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: 1px solid var(--surface-border);
+}
+
+.plotai-message.user .message-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.plotai-message.assistant .message-text {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+}
+
+.message-attachments {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.attachment-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--surface-border);
+}
+
+.attachment-image-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.attachment-image {
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.attachment-caption {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.generated-media {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.generated-image-wrapper,
+.generated-video-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.generated-image {
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.generated-video {
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+}
+
+.generated-media-caption {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-top: 1px solid rgba(102, 126, 234, 0.2);
+  font-style: italic;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.plotai-message.user .message-time {
+  text-align: right;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  align-items: center;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: loading-bounce 1.4s ease-in-out infinite;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loading-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.8) translateY(0);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(1.2) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.plotai-input-area {
+  padding: 16px 24px;
+  background: var(--surface-card);
+  border-top: 1px solid var(--surface-border);
+  animation: input-area-slide-up 0.3s ease;
+}
+
+@keyframes input-area-slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.uploaded-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(102, 126, 234, 0.2);
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.file-preview-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.file-chip span {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-chip button {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.file-chip button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.attach-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.attach-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.plotai-textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: none;
+  min-height: 60px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 4px 8px;
+  line-height: 1.5;
+}
+
+.plotai-textarea:focus {
+  outline: none;
+}
+
+.plotai-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.send-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.send-button:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mic-button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mic-button.recording {
+  background: linear-gradient(180deg, rgba(248, 113, 113, 0.35), rgba(248, 113, 113, 0.18));
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fee2e2;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.12), 0 0 18px rgba(248, 113, 113, 0.35);
+  animation: mic-pulse 1.25s ease-in-out infinite;
+}
+
+.mic-button.recording::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fecaca;
+  display: inline-block;
+  margin-left: 6px;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.65);
+}
+
+@keyframes mic-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.mic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mic-button:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+.mic-error {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #fca5a5;
+}
+
+/* (Se eliminó la llamada en vivo; queda solo dictado por voz.) */
+
+.voice-button,
+.voice-stop-button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.voice-button:hover,
+.voice-stop-button:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.voice-button.enabled {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.voice-stop-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 1100px) {
+  .plotai-body {
+    flex-direction: column;
+  }
+
+  .plotai-side-panel {
+    width: 100%;
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .plotai-chat {
+    height: 100%;
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .quick-op-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scrollbar styling */
+.plotai-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.plotai-messages::-webkit-scrollbar-track {
+  background: var(--surface-muted);
+}
+
+.plotai-messages::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 4px;
+}
+
+.plotai-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+

@@ -1,0 +1,296 @@
+.totem-cat-add-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(2, 3, 10, 0.82);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  box-sizing: border-box;
+  animation: totem-cat-add-fade-in 0.22s ease-out;
+}
+
+@keyframes totem-cat-add-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.totem-cat-add-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(88vh, 820px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1px solid rgba(127, 148, 222, 0.4);
+  background: linear-gradient(168deg, rgba(28, 32, 52, 0.98) 0%, rgba(12, 14, 28, 0.99) 100%);
+  color: var(--totem-text, #f1f5f9);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  animation: totem-cat-add-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.totem-cat-add-modal--brief {
+  width: min(720px, 100%);
+  max-height: min(92vh, 900px);
+}
+
+.totem-cat-add-modal--upload {
+  width: min(600px, 100%);
+}
+
+@keyframes totem-cat-add-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.totem-cat-add-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--totem-line, rgba(255, 255, 255, 0.14));
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--totem-text, #f1f5f9);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.totem-cat-add-modal__close:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.totem-cat-add-modal__head {
+  flex-shrink: 0;
+  padding: 22px 64px 12px 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--totem-line, rgba(255, 255, 255, 0.08));
+}
+
+.totem-cat-add-modal__step {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa1e2;
+  background: rgba(127, 148, 222, 0.15);
+  border: 1px solid rgba(127, 148, 222, 0.35);
+}
+
+.totem-cat-add-modal h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.totem-cat-add-modal__sub {
+  margin: 10px 0 0;
+  color: var(--totem-text-muted, #94a3b8);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.totem-cat-add-modal__error {
+  flex-shrink: 0;
+  margin: 0 18px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.totem-cat-add-modal__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 22px 22px;
+}
+
+.totem-cat-add-modal__paso {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totem-cat-add-modal__paso--center {
+  align-items: stretch;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.totem-cat-add-modal__paso--upload {
+  max-width: 520px;
+}
+
+.totem-cat-add-modal__paso--brief {
+  max-width: 100%;
+}
+
+.totem-cat-add-modal__pregunta {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.12rem;
+  text-align: center;
+}
+
+.totem-cat-add-modal__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totem-cat-add-modal__opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 22px 20px;
+  min-height: 120px;
+  border-radius: 18px;
+  border: 2px solid var(--totem-line, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.totem-cat-add-modal__opcion:hover {
+  transform: translateY(-3px);
+}
+
+.totem-cat-add-modal__opcion--yes:hover {
+  border-color: rgba(74, 222, 128, 0.6);
+  background: rgba(74, 222, 128, 0.12);
+  box-shadow: 0 14px 40px rgba(22, 163, 74, 0.2);
+}
+
+.totem-cat-add-modal__opcion--no:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.12);
+  box-shadow: 0 14px 40px rgba(56, 189, 248, 0.18);
+}
+
+.totem-cat-add-modal__opcion-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.totem-cat-add-modal__opcion strong {
+  font-size: 1.08rem;
+}
+
+.totem-cat-add-modal__opcion span:last-child {
+  font-size: 0.88rem;
+  color: var(--totem-text-muted, #94a3b8);
+  max-width: 280px;
+}
+
+.totem-cat-add-modal__back {
+  align-self: flex-start;
+  margin-bottom: 4px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--totem-line, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #7f94de;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.totem-cat-add-modal__primary {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 55%, #30489e 100%);
+  color: #0b1120;
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(74, 98, 184, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.totem-cat-add-modal__primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(74, 98, 184, 0.42);
+}
+
+.totem-cat-add-modal__primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Upload dentro del modal */
+.totem-cat-add-modal__paso--upload .totem-cat-upload {
+  width: 100%;
+}
+
+.totem-cat-add-modal__paso--upload .totem-cat-upload__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.totem-cat-add-modal__paso--upload .totem-cat-upload__qr-img {
+  width: min(240px, 70vw);
+  height: min(240px, 70vw);
+}
+
+.totem-cat-add-modal__paso--upload .totem-cat-upload__tab {
+  min-height: 56px;
+  font-size: 1rem;
+}
+
+@media (min-width: 900px) {
+  .totem-cat-add-modal__opciones {
+    flex-direction: row;
+  }
+
+  .totem-cat-add-modal__opcion {
+    flex: 1;
+  }
+}

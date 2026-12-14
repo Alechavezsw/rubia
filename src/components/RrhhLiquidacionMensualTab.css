@@ -1,0 +1,746 @@
+.liq-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.liq-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.liq-campo input,
+.liq-num {
+  width: 148px;
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.liq-num:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.liq-campo span {
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.liq-cargas {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.liq-cargas summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.liq-cargas p {
+  margin: 8px 0 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.liq-cargas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 12px;
+}
+
+.liq-tabla-hint {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.liq-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
+.liq-btn-pdf,
+.liq-btn-excel {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.liq-btn-pdf:hover:not(:disabled),
+.liq-btn-excel:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #f8fafc;
+}
+
+.liq-btn-pdf:disabled,
+.liq-btn-excel:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.liq-tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  min-width: 2084px;
+}
+
+.liq-tabla--compacta {
+  min-width: 980px;
+}
+
+.liq-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.liq-desc-warn {
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.liq-muted-inline {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.liq-nombre-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.liq-tabla th,
+.liq-tabla td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  background: var(--bg-primary, #0b1220);
+}
+
+.liq-pct {
+  font-weight: 700;
+}
+
+/* Precio / sueldo / sin declarar / neto siempre visibles al scrollear */
+.liq-sticky {
+  position: sticky;
+  z-index: 2;
+}
+
+.liq-sticky-precio {
+  right: 470px;
+  min-width: 140px;
+  box-shadow: -8px 0 12px -10px rgba(0, 0, 0, 0.55);
+}
+
+.liq-sticky-sueldo {
+  right: 320px;
+  min-width: 150px;
+}
+
+.liq-sticky-sin {
+  right: 170px;
+  min-width: 150px;
+}
+
+.liq-sticky-neto {
+  right: 0;
+  min-width: 170px;
+  padding-right: 12px;
+}
+
+.liq-tabla--compacta .liq-sticky-precio {
+  right: 470px;
+}
+
+.liq-tabla--compacta th.liq-sticky-sueldo,
+.liq-tabla--compacta th.liq-sticky-sin,
+.liq-tabla--compacta th.liq-sticky-neto,
+.liq-tabla--compacta th.liq-sticky-precio {
+  font-size: 0.75rem;
+  white-space: normal;
+  line-height: 1.2;
+  max-width: 150px;
+}
+
+.liq-neto-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liq-neto-edit .liq-num {
+  width: 132px;
+}
+
+.liq-neto-auto {
+  border: 0;
+  background: rgba(110, 231, 183, 0.15);
+  color: #6ee7b7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.liq-neto-auto:hover {
+  background: rgba(110, 231, 183, 0.28);
+}
+
+.liq-pagos-lista {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.liq-pagos-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.liq-pagos-acciones {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.liq-pagos-acciones a,
+.liq-pagos-acciones button {
+  background: none;
+  border: 0;
+  color: #93c5fd;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.liq-pagos-acciones button {
+  color: #fca5a5;
+}
+
+.liq-pagos-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: end;
+  margin-top: 8px;
+}
+
+.liq-pagos-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.liq-pagos-form input[type='date'],
+.liq-pagos-form input[type='text'] {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  color-scheme: dark;
+}
+
+.liq-pagos-file input[type='file'] {
+  max-width: 220px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.liq-btn-pago {
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.liq-btn-pago:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.liq-tabla th {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.liq-nombre {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: #93c5fd;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.liq-aviso {
+  display: block;
+  margin-top: 2px;
+  color: #fbbf24;
+  font-size: 0.68rem;
+  white-space: normal;
+}
+
+.liq-sub {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.liq-neto {
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.liq-detalle td {
+  white-space: normal;
+  background:
+    radial-gradient(1200px 280px at 0% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+    radial-gradient(900px 240px at 100% 0%, rgba(52, 211, 153, 0.07), transparent 50%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.98));
+  position: static;
+  right: auto;
+  box-shadow: none;
+  min-width: 0;
+  padding: 14px 12px 18px;
+}
+
+.liq-detalle .liq-sticky {
+  position: static;
+  right: auto;
+  box-shadow: none;
+}
+
+.liq-detalle-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: liq-detalle-in 0.28s ease-out;
+}
+
+@keyframes liq-detalle-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.liq-detalle-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 4px 2px 2px;
+}
+
+.liq-detalle-kicker {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.liq-detalle-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.liq-detalle-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.liq-kpi {
+  min-width: 112px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(2, 6, 23, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.liq-kpi span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.liq-kpi strong {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+.liq-kpi-neto {
+  border-color: rgba(110, 231, 183, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.liq-kpi-neto strong {
+  color: #6ee7b7;
+}
+
+.liq-detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.liq-panel {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.liq-panel h4 {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liq-panel h4 em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.liq-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.liq-dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.liq-dl dt {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.liq-dl dd {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 600;
+}
+
+.liq-dl-total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.liq-dl-total dt,
+.liq-dl-total dd {
+  color: #6ee7b7;
+  font-weight: 750;
+}
+
+.liq-dl-emphasis dd,
+.liq-dd-neg {
+  color: #fda4af !important;
+}
+
+.liq-muted {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.liq-hint {
+  margin: 0 0 10px;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.liq-footnote {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.liq-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.liq-badge-row strong {
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.liq-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.liq-badge-warn {
+  background: rgba(251, 113, 133, 0.16);
+  color: #fda4af;
+}
+
+.liq-badge-ok {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+
+.liq-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.liq-chips li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+}
+
+.liq-chips time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #7dd3fc;
+  font-size: 0.72rem;
+}
+
+.liq-chips span {
+  font-weight: 600;
+}
+
+.liq-chips small {
+  width: 100%;
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.liq-chips-warn li {
+  border-color: rgba(251, 113, 133, 0.22);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.liq-chips-ok li {
+  border-color: rgba(52, 211, 153, 0.2);
+  background: rgba(6, 78, 59, 0.22);
+}
+
+.liq-chips-soft li {
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.liq-pagos {
+  grid-column: 1 / -1;
+}
+
+.liq-pagos-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.liq-pagos-resumen-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.liq-subhead {
+  margin: 14px 0 8px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.liq-badge-soft {
+  background: rgba(125, 211, 252, 0.14);
+  color: #7dd3fc;
+}
+
+.liq-pagos-form select,
+.liq-pagos-form input[type='month'] {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  color-scheme: dark;
+}
+
+.liq-pagos-resumen > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(2, 6, 23, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.liq-pagos-resumen span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.liq-pagos-resumen strong {
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+
+.liq-saldo-ok {
+  color: #6ee7b7 !important;
+}
+
+@media (max-width: 1100px) {
+  .liq-pagos-resumen-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .liq-pagos-resumen,
+  .liq-pagos-resumen-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .liq-dl > div {
+    grid-template-columns: 1fr;
+  }
+
+  .liq-dl dd {
+    text-align: left;
+  }
+}
+
+.liq-tabla tfoot td {
+  font-weight: 700;
+  color: #f8fafc;
+}

@@ -1,0 +1,91 @@
+/* Sin transform en la entrada: si no, position:sticky del mockup no funciona */
+.cliente-portal-main > .cliente-brief-form-page.cliente-page {
+  animation: cliente-brief-form-page-in 0.45s var(--cliente-ease-out) both;
+}
+
+@keyframes cliente-brief-form-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cliente-brief-form-main {
+  border: 1px solid var(--cliente-border);
+  border-radius: var(--cliente-radius);
+  background: var(--cliente-surface);
+  overflow: visible;
+}
+
+.cliente-brief-form-page .brief-publico-page--cliente {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+  display: block;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: visible;
+}
+
+.cliente-brief-form-page .brief-container--cliente {
+  max-width: none;
+  width: 100%;
+  padding: 1.25rem 1.35rem 1.5rem;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+.cliente-brief-form-page .brief-studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: 1.35rem;
+  align-items: start;
+  overflow: visible;
+}
+
+.cliente-brief-form-page .brief-form {
+  min-width: 0;
+}
+
+/* Columna derecha: acompaña el scroll del formulario */
+.cliente-brief-form-page .brief-mockup-aside {
+  position: sticky;
+  top: 5.75rem;
+  align-self: start;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: calc(100vh - 6.25rem);
+}
+
+.cliente-brief-form-page .brief-mockup-studio {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100vh - 6.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+  .cliente-brief-form-page .brief-studio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cliente-brief-form-page .brief-mockup-aside {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+
+  .cliente-brief-form-page .brief-mockup-studio {
+    max-height: none;
+  }
+}

@@ -1,0 +1,435 @@
+.board-wrapper {
+  overflow: hidden;
+}
+
+/* During drag, disable expensive visual effects to avoid UI stutter */
+.board-wrapper.is-dragging .task-card {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/*
+ * La ficha arrastrada conserva su transición: hello-pangea confirma el movimiento recién cuando termina
+ * (transitionend). Sin ella, la ficha queda flotando y no se guarda hasta el próximo scroll.
+ */
+.board-wrapper.is-dragging .task-card:not(.is-dragging) {
+  transition: none !important;
+}
+
+/* will-change en todas las fichas promueve capas GPU y puede tildar; solo la que se arrastra */
+.board-wrapper.is-dragging .task-card.is-dragging {
+  will-change: transform;
+}
+
+.board-wrapper.is-dragging .task-card.is-new-move::before {
+  display: none !important;
+}
+
+.board-wrapper.is-dragging .task-card:hover {
+  transform: none !important;
+}
+
+.board-wrapper.is-dragging .task-min-thumb img {
+  transition: none !important;
+  transform: none !important;
+}
+
+/*
+ * Durante el arrastre: sin animaciones en contenedores conocidos.
+ * Evitar `.columns-grid *` — el selector universal fuerza recálculo de estilos en cada nodo y tilda el tablero.
+ */
+.board-wrapper.is-dragging .columns-grid,
+.board-wrapper.is-dragging .board-column,
+.board-wrapper.is-dragging .column-body,
+.board-wrapper.is-dragging .column-header,
+.board-wrapper.is-dragging .column-pill,
+.board-wrapper.is-dragging .column-load-indicator,
+.board-wrapper.is-dragging .column-show-more-btn,
+.board-wrapper.is-dragging .column-empty,
+.board-wrapper.is-dragging .task-card:not(.is-dragging) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Miniaturas de ficha en columnas: siempre acotadas (evita img a tamaño natural). */
+.column-body .task-min-thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  max-width: 56px;
+  max-height: 56px;
+  overflow: hidden;
+  contain: strict;
+}
+
+.column-body .task-min-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.column-body .task-card.is-minimized {
+  min-height: 0;
+  padding: 10px 12px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.column-body .task-minimized-label {
+  flex-wrap: wrap;
+  align-items: center;
+  overflow: visible;
+  row-gap: 4px;
+}
+
+.column-body .task-min-client {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Hide expensive thumbnails while dragging; reappear on drop */
+.board-wrapper.is-dragging .task-min-thumb {
+  display: none !important;
+}
+
+/* Reduce glow/paint pressure while dragging */
+.board-wrapper.is-dragging .task-new-pill {
+  box-shadow: none !important;
+}
+
+/* Aísla layout/pintura de fichas que no se arrastran (menos invalidación cruzada) */
+.board-wrapper.is-dragging .task-card:not(.is-dragging) {
+  contain: layout style;
+}
+
+.board-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.board-nav__chip {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.board-nav__chip strong {
+  color: var(--text-primary);
+}
+
+.board-nav__chip:hover {
+  border-color: var(--brand);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.columns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  overflow-x: auto;
+  /* Sin scroll-snap horizontal: con scroll vertical dentro de cada columna el snap desincroniza el gesto en trackpad/táctil. */
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.board-column {
+  /* Color de etapa por columna (Kanban asesor / general); fallback naranja Plot */
+  --column-accent: #4a62b8;
+  /* Fondo teñido con el color de la etapa, más fuerte arriba. */
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--column-accent) 16%, var(--surface-card)) 0%,
+    color-mix(in srgb, var(--column-accent) 6%, var(--surface-card)) 100%
+  );
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--column-accent) 30%, var(--surface-border));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  min-height: 420px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  height: fit-content;
+}
+
+.column-load-indicator {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--column-accent) 58%, transparent) 0%,
+    color-mix(in srgb, var(--column-accent) 82%, transparent) 50%,
+    color-mix(in srgb, var(--column-accent) 58%, transparent) 100%
+  );
+  border-radius: 2px 0 0 2px;
+  transition: height 0.3s ease, opacity 0.3s ease;
+  opacity: 0.75;
+  z-index: 1;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--column-accent) 42%, transparent);
+}
+
+.column-load-indicator:hover {
+  opacity: 1;
+  width: 6px;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--column-accent) 55%, transparent);
+}
+
+.board-column header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.board-column--header-filled header {
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--column-accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--column-accent) 35%, transparent);
+}
+
+.board-column--header-filled .column-eyebrow {
+  color: var(--column-header-fg, #0f172a);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.board-column--header-filled h3 {
+  color: color-mix(in srgb, var(--column-header-fg, #0f172a) 72%, transparent);
+}
+
+.board-column--header-filled .column-pill {
+  background: color-mix(in srgb, var(--column-header-fg, #0f172a) 16%, transparent) !important;
+  color: var(--column-header-fg, #0f172a);
+  border: 1px solid color-mix(in srgb, var(--column-header-fg, #0f172a) 28%, transparent);
+}
+
+.column-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.column-logo {
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 6px;
+  vertical-align: -0.3em;
+}
+
+.board-column h3 {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.column-pill {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #0c0e18;
+}
+
+.column-body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 98, 184, 0.5) transparent;
+  /* Evitar `contain: layout` aquí: en Chromium suele empeorar el scroll anidado (columna dentro de carril horizontal). */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+/*
+ * Fichas dentro de la columna con scroll: backdrop-filter + sombras fuertes + blur en acciones
+ * obligan a recomponer muchas capas en cada frame al scrollear (tildado).
+ * Misma apariencia aproximada con fondo casi opaco y sombra simple.
+ */
+.column-body .task-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(8, 10, 22, 0.995);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+.column-body .task-card:hover {
+  transform: none;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+}
+
+.column-body .task-card .task-actions-extra {
+  filter: none;
+  transform: translateX(4px);
+}
+
+.column-body .task-card:hover .task-actions-extra {
+  transform: translateX(0);
+}
+
+.column-body .task-action-btn {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(28, 32, 48, 0.94);
+}
+
+.column-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.column-body::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.column-body::-webkit-scrollbar-thumb {
+  background: rgba(74, 98, 184, 0.5);
+  border-radius: 4px;
+}
+
+.column-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 98, 184, 0.8);
+}
+
+.column-empty {
+  border: 1px dashed var(--surface-border);
+  border-radius: 12px;
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--text-muted);
+}
+
+.column-show-more-btn {
+  margin-top: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.column-show-more-btn:hover {
+  border-color: rgba(74, 98, 184, 0.45);
+  background: rgba(74, 98, 184, 0.1);
+  color: var(--text-primary);
+}
+
+.column-active {
+  border-color: var(--brand);
+  /* Sin translateY: evita capa composited extra y “saltos” al cruzar columnas con scroll activo */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent), 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Escritorio: una sola fila. En el teléfono el carril ya vive en plotlab-mobile.css */
+@media (min-width: 769px) {
+  .board-wrapper {
+    position: relative;
+    padding-top: 44px;
+  }
+
+  .columns-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-inline: 8px 12px;
+  }
+
+  .board-column,
+  .columns-grid > .entregas-sin-retiro,
+  .columns-grid > .etiquetas-nube {
+    flex: 1 0 252px;
+    min-width: 252px;
+    max-width: 340px;
+  }
+
+  .board-column.is-rail-target {
+    box-shadow: 0 0 0 2px var(--column-accent);
+  }
+
+  .board-rail-arrow {
+    position: absolute;
+    top: 4px;
+    z-index: 8;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--brand) 75%, #fff);
+    background: var(--brand, #4a62b8);
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 10px 20px rgba(0, 0, 0, 0.32);
+  }
+
+  .board-rail-arrow--prev {
+    left: 10px;
+  }
+
+  .board-rail-arrow--next {
+    right: 10px;
+  }
+
+  .board-rail-arrow:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .board-rail-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+    filter: grayscale(0.25);
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .board-rail-arrow {
+    display: none;
+  }
+}
+

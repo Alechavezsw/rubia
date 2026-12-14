@@ -1,0 +1,170 @@
+.cl-agregar-page {
+  min-height: 100vh;
+  padding: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  background: #0b0d17;
+  color: #f1f5f9;
+}
+
+.cl-agregar-denied {
+  padding: 32px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.cl-agregar-header {
+  margin-bottom: 24px;
+}
+
+.cl-agregar-back {
+  border: none;
+  background: none;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.cl-agregar-back:hover {
+  color: #fff;
+}
+
+.cl-agregar-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.cl-agregar-header p {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cl-agregar-form {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 28, 0.92);
+}
+
+.cl-agregar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cl-agregar-span2 {
+  grid-column: 1 / -1;
+}
+
+.cl-agregar-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.cl-agregar-grid input,
+.cl-agregar-grid select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  color: #f8fafc;
+  font-size: 14px;
+}
+
+.cl-agregar-grid input:focus {
+  outline: none;
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.cl-agregar-req {
+  color: #f87171;
+}
+
+.cl-agregar-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.cl-agregar-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+  font-size: 13px;
+}
+
+.cl-agregar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cl-agregar-btn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.cl-agregar-btn--primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: transparent;
+  color: #fff;
+}
+
+.cl-agregar-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cl-agregar-btn--ghost {
+  background: transparent;
+}
+
+.cl-agregar-ok {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.cl-agregar-ok p {
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.cl-agregar-ok__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .cl-agregar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-agregar-span2 {
+    grid-column: auto;
+  }
+}

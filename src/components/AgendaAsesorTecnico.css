@@ -1,0 +1,501 @@
+.agenda-asesor-tecnico {
+  padding: 24px;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 25%, #fce7f3 50%, #dbeafe 75%, #e0f2fe 100%);
+  background-attachment: fixed;
+  min-height: calc(100vh - 80px);
+}
+
+.agenda-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.agenda-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.agenda-header h2 {
+  margin: 0;
+  color: #000000;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.month-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-nav {
+  padding: 8px 12px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #000000;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-nav:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.month-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000000;
+  text-transform: capitalize;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.agenda-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+}
+
+.agenda-calendar {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.weekday-header {
+  text-align: center;
+  font-weight: 700;
+  color: #000000;
+  padding: 12px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  min-height: 100px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-day::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.calendar-day:hover::before {
+  transform: scaleX(1);
+}
+
+.calendar-day:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.calendar-day.other-month {
+  opacity: 0.3;
+  background: rgba(249, 250, 251, 0.5);
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-color: #2196f3;
+  border-width: 3px;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.calendar-day.today .day-number {
+  color: #000000;
+  font-weight: 800;
+}
+
+.day-number {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #000000;
+}
+
+.day-citas {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cita-indicator {
+  font-size: 0.75rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: #000000;
+  transition: all 0.2s;
+}
+
+.cita-indicator:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.cita-indicator.estado-programada {
+  background: #fff3cd;
+  color: #000000;
+  border: 1px solid #fbbf24;
+}
+
+.cita-indicator.estado-confirmada {
+  background: #d1ecf1;
+  color: #000000;
+  border: 1px solid #0ea5e9;
+}
+
+.cita-indicator.estado-en_curso {
+  background: #d4edda;
+  color: #000000;
+  border: 1px solid #10b981;
+}
+
+.cita-indicator.estado-completada {
+  background: #d1fae5;
+  color: #000000;
+  border: 1px solid #059669;
+}
+
+.cita-indicator.estado-cancelada {
+  background: #f8d7da;
+  color: #000000;
+  border: 1px solid #ef4444;
+}
+
+.cita-more {
+  font-size: 0.7rem;
+  color: #000000;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.agenda-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 12px;
+}
+
+.sidebar-section-header h3 {
+  margin: 0;
+  color: #000000;
+  font-size: 1.3rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-sidebar-pdf {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  background: #ffffff;
+  color: #667eea;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-sidebar-pdf:hover:not(:disabled) {
+  background: #667eea;
+  color: #ffffff;
+}
+
+.btn-sidebar-pdf:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sidebar-section h3 {
+  margin: 0 0 20px 0;
+  color: #000000;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 12px;
+}
+
+.sidebar-section .sidebar-section-header h3 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.citas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cita-item {
+  padding: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #ffffff;
+  margin-bottom: 8px;
+}
+
+.cita-item:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Mismos colores que en el calendario para Citas de Hoy */
+.cita-item.estado-programada {
+  background: #fff3cd;
+  border-color: #fbbf24;
+}
+
+.cita-item.estado-confirmada {
+  background: #d1ecf1;
+  border-color: #0ea5e9;
+}
+
+.cita-item.estado-en_curso {
+  background: #d4edda;
+  border-color: #10b981;
+}
+
+.cita-item.estado-completada {
+  background: #d1fae5;
+  border-color: #059669;
+}
+
+.cita-item.estado-cancelada {
+  background: #f8d7da;
+  border-color: #ef4444;
+}
+
+.cita-item.estado-programada:hover {
+  background: #fff3cd;
+  border-color: #f59e0b;
+}
+
+.cita-item.estado-confirmada:hover {
+  background: #d1ecf1;
+  border-color: #0284c7;
+}
+
+.cita-item.estado-en_curso:hover {
+  background: #d4edda;
+  border-color: #059669;
+}
+
+.cita-item.estado-completada:hover {
+  background: #d1fae5;
+  border-color: #047857;
+}
+
+.cita-item.estado-cancelada:hover {
+  background: #f8d7da;
+  border-color: #dc2626;
+}
+
+.cita-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cita-fecha {
+  font-weight: 700;
+  color: #000000;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cita-estado {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.cita-titulo {
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.cita-cliente,
+.cita-telefono,
+.cita-ref-orden,
+.cita-direccion,
+.cita-duracion {
+  font-size: 0.85rem;
+  color: #000000;
+  margin-top: 4px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.empty-state {
+  text-align: center;
+  color: #000000;
+  padding: 20px;
+  font-style: italic;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.loading {
+  text-align: center;
+  color: #000000;
+  padding: 20px;
+  font-weight: 600;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: rgba(254, 226, 226, 0.95);
+  color: #c33;
+  border: 2px solid #fcc;
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .agenda-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .agenda-asesor-tecnico {
+    padding: 16px;
+  }
+
+  .agenda-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calendar-day {
+    min-height: 80px;
+  }
+
+  .cita-indicator {
+    font-size: 0.7rem;
+  }
+}
+

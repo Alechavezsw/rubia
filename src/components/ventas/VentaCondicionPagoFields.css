@@ -1,0 +1,434 @@
+.venta-condicion-fields {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.venta-condicion-fields__hint {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.venta-condicion-fields__warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #111827;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.venta-condicion-fields__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.venta-condicion-fields__grid--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.venta-condicion-fields--efectivo .form-input--vuelto {
+  font-weight: 700;
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+@media (max-width: 640px) {
+  .venta-condicion-fields__grid,
+  .venta-condicion-fields__grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.venta-condicion-cuenta-card {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venta-condicion-cuenta-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  font-size: 0.86rem;
+}
+
+.venta-condicion-cuenta-card__label {
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.venta-condicion-cuenta-card code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  word-break: break-all;
+}
+
+.venta-condicion-fields--mp {
+  border-color: rgba(0, 188, 212, 0.35);
+  background: rgba(0, 188, 212, 0.08);
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-condicion-fields {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-condicion-fields__hint {
+  color: #475569;
+}
+
+.venta-condicion-fields--transferencia .form-group > label {
+  font-weight: 800;
+  color: #111827;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--transferencia
+  .form-group
+  > label {
+  color: #000000 !important;
+  font-weight: 800 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-condicion-cuenta-card {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-condicion-cuenta-card__label {
+  color: #1d4ed8;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-condicion-cuenta-card code {
+  color: #0f172a;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--cheque
+  label,
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--cheque
+  .form-group
+  label {
+  color: #000000 !important;
+  font-weight: 800 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--cheque
+  .form-select,
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--cheque
+  .form-input,
+.venta-rapida-modal.venta-rapida-modal--mostrador
+  .venta-condicion-fields--cheque
+  .form-select
+  option {
+  color: #111827 !important;
+}
+
+.venta-condicion-banco-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: stretch;
+}
+
+.venta-condicion-banco-add .form-input {
+  flex: 1;
+  margin: 0;
+}
+
+.venta-condicion-banco-add__btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0 12px;
+  font-size: 0.85rem;
+}
+
+.venta-pago-mixto {
+  position: relative;
+  z-index: 25;
+  margin: 8px 0 16px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 2px solid #7f94de;
+  background: linear-gradient(165deg, #1e3a8a 0%, #0f172a 52%, #273567 100%);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(74, 98, 184, 0.28);
+  pointer-events: auto;
+}
+
+.venta-pago-mixto__title {
+  margin: 0 0 6px;
+  font-weight: 900;
+  font-size: 1.28rem;
+  letter-spacing: 0.02em;
+  color: #8fa1e2;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.venta-pago-mixto__hint {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.venta-pago-mixto__combo-label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8fa1e2;
+}
+
+.venta-pago-mixto__combos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.venta-pago-mixto__combo {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #64748b;
+  background: #0f172a;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.venta-pago-mixto__combo.is-on {
+  border-color: #8fa1e2;
+  background: linear-gradient(135deg, #4a62b8, #4a62b8);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(74, 98, 184, 0.4);
+}
+
+.venta-pago-mixto__combo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.venta-pago-mixto__parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.venta-pago-mixto__part {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+}
+
+.venta-pago-mixto__part--otro {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+
+.venta-pago-mixto__part label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a;
+}
+
+.venta-pago-mixto__part .form-input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border: 2px solid #334155;
+  font-size: 1.2rem;
+  font-weight: 800;
+  pointer-events: auto !important;
+  user-select: text !important;
+  caret-color: #0f172a;
+}
+
+.venta-pago-mixto__part-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.venta-pago-mixto__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) auto auto;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.venta-pago-mixto__resto {
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.venta-pago-mixto__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.venta-pago-mixto__suma {
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.venta-pago-mixto__suma.is-ok { color: #86efac; }
+.venta-pago-mixto__suma.is-off { color: #8fa1e2; }
+
+@media (max-width: 720px) {
+  .venta-pago-mixto__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .venta-pago-mixto__parts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.venta-rapida-revision {
+  margin: 12px 0 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 2px solid #f59e0b;
+  background: linear-gradient(160deg, #f1f3fb, #fffbeb);
+  color: #1c1408;
+}
+
+.venta-rapida-revision__kicker {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #30489e;
+}
+
+.venta-rapida-revision__total {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.venta-rapida-revision__list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.venta-rapida-revision__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(48, 72, 158, 0.15);
+  font-weight: 700;
+}
+
+.venta-rapida-revision__note {
+  margin: 0 0 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #131b37;
+}
+
+.venta-rapida-revision__list b {
+  color: #2d3f7f;
+}
+
+.venta-rapida-revision__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.venta-rapida-revision__back,
+.venta-rapida-revision__confirm {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.venta-rapida-revision__back {
+  background: #1e293b;
+  color: #fff;
+}
+
+.venta-rapida-revision__confirm {
+  flex: 1;
+  min-width: 200px;
+  background: linear-gradient(135deg, #4a62b8, #4a62b8);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(74, 98, 184, 0.35);
+}
+
+.venta-rapida-revision__confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.venta-rapida-mp-panel {
+  margin: 12px 0 20px;
+  padding: 8px;
+  border-radius: 18px;
+  border: none;
+  background: transparent;
+}
+
+.venta-rapida-mp-panel .mp-checkout-pay {
+  margin: 0;
+}
+
+.venta-rapida-mp-panel .mp-checkout-pay-title {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.venta-rapida-modal.venta-rapida-modal--mostrador .venta-rapida-mp-panel {
+  background: transparent;
+  border: none;
+}

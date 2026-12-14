@@ -1,0 +1,211 @@
+{
+  "crons": [
+    { "path": "/api/cron/compromisos-vencimientos", "schedule": "0 11 * * *" },
+    { "path": "/api/cron/resumen-diario", "schedule": "30 10 * * 1-6" },
+    { "path": "/api/cron/ventas-bandeja", "schedule": "0 10 * * 1-6" }
+  ],
+  "functions": {
+    "api/plotai/chat-public.ts": { "maxDuration": 60 },
+    "api/agents/chat.ts": { "maxDuration": 300 },
+    "api/agents/confirm.ts": { "maxDuration": 30 },
+    "api/cron/resumen-diario.ts": { "maxDuration": 300 },
+    "api/cron/ventas-bandeja.ts": { "maxDuration": 300 },
+    "api/ventas/crm.ts": { "maxDuration": 300 },
+    "api/plotai/generate-content.ts": { "maxDuration": 120 },
+    "api/erp/extract-ticket.ts": { "maxDuration": 60 },
+    "api/rrhh/extract-cv.ts": { "maxDuration": 60 },
+    "api/rrhh/extract-certificado.ts": { "maxDuration": 60 },
+    "api/rrhh/submit-cv.ts": { "maxDuration": 60 },
+    "api/rrhh/filter-postulaciones.ts": { "maxDuration": 60 },
+    "api/telegram/webhook.ts": { "maxDuration": 300 },
+    "api/plotai/design-studio.ts": { "maxDuration": 120 },
+    "api/plotai/generate-image.ts": { "maxDuration": 120 },
+    "api/plotai/generate-video.ts": { "maxDuration": 300 },
+    "api/plotai/reloj-tablet-identificar.ts": { "maxDuration": 60 },
+    "api/plotai/reloj-tablet-precalentar.ts": { "maxDuration": 60 },
+    "api/plotai/reloj-tablet-marcar-auto.ts": { "maxDuration": 60 },
+    "api/plotai/reloj-tablet-marcar.ts": { "maxDuration": 30 },
+    "api/plotai/reloj-tablet-empleados.ts": { "maxDuration": 15 },
+    "api/plotai/reloj-tablet-verificar.ts": { "maxDuration": 30 },
+    "api/plotai/reloj-tablet-detectar.ts": { "maxDuration": 25 },
+    "api/rrhh/reloj-tablet-marcaciones.ts": { "maxDuration": 20 },
+    "api/erp/afip-autorizar.ts": { "maxDuration": 60 },
+    "api/erp/afip-pdf.ts": { "maxDuration": 30 },
+    "api/erp/clasificacion-ia.ts": { "maxDuration": 60 }
+  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/tablet-firma",
+      "destination": "/tablet-firma.html"
+    },
+    {
+      "source": "/tablet-firma/(.*)",
+      "destination": "/tablet-firma.html"
+    },
+    {
+      "source": "/tablet-reloj",
+      "destination": "/tablet-reloj.html"
+    },
+    {
+      "source": "/tablet-reloj/(.*)",
+      "destination": "/tablet-reloj.html"
+    },
+    {
+      "source": "/lector-afip",
+      "destination": "/lector-afip/index.html"
+    },
+    {
+      "source": "/lector-afip/",
+      "destination": "/lector-afip/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|lector-afip/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://gestion.rubiamotors.com"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=()"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/((?!embed/|tablet-reloj|totem|escanear-op|lector-afip).*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/models/plotai-robot.glb",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/tablet-reloj(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=*, microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/tablet-reloj.html",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=*, microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/totem(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=*, microphone=(self), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/escanear-op",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=*, microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/lector-afip(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=*, microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}
+

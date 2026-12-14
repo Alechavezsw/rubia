@@ -1,0 +1,368 @@
+/* Evitar recorte del botón: iframe ocupa todo el espacio y no recorta */
+html.embed-widget-page {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.embed-widget-page body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+html.embed-widget-page.embed-shell-widget {
+  overflow: hidden !important;
+}
+
+html.embed-widget-page.embed-shell-widget body {
+  overflow: hidden !important;
+}
+
+/* Fondo transparente: no afectar el diseño de la página WordPress; altura = iframe */
+.embed-widget-wrap {
+  background: transparent !important;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+  position: relative;
+}
+
+.embed-widget-wrap.is-open {
+  height: var(--embed-vh, 100%);
+  max-height: var(--embed-vh, 100%);
+  overflow: hidden;
+}
+
+/* Logo RubiaAI en el header del panel */
+.embed-widget-panel .embed-chat-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: #0f172a;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+/* Botón flotante: sin fondo, solo ícono atractivo */
+.embed-widget-button {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  left: auto;
+  transform: none;
+  z-index: 99998;
+  width: var(--embed-btn-size, 64px);
+  height: var(--embed-btn-size, 64px);
+  min-width: 48px;
+  min-height: 48px;
+  max-width: 72px;
+  max-height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #4a62b8;
+  cursor: pointer;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  overflow: visible;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.embed-widget-wrap.is-open .embed-widget-button {
+  /* Oculto detrás del panel: evita foco/hover sticky que deforma el launcher */
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .embed-widget-button:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 2px 8px rgba(74, 98, 184, 0.5)) drop-shadow(0 4px 16px rgba(74, 98, 184, 0.25));
+  }
+
+  .embed-widget-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 98, 184, 0.5);
+  }
+
+  .embed-widget-button:hover .embed-widget-button-icon {
+    filter: none;
+  }
+}
+
+.embed-widget-button:active {
+  transform: scale(0.96);
+}
+
+.embed-widget-button:focus {
+  outline: none;
+}
+
+.embed-widget-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  animation: embed-widget-badge-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes embed-widget-badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+.embed-widget-button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2)) drop-shadow(0 2px 6px rgba(74, 98, 184, 0.2));
+  pointer-events: none;
+}
+
+.embed-widget-button-chat-icon {
+  width: clamp(40px, calc(var(--embed-btn-size, 64px) * 0.72), 52px);
+  height: clamp(40px, calc(var(--embed-btn-size, 64px) * 0.72), 52px);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.embed-widget-button-close {
+  font-size: clamp(1.1rem, calc(var(--embed-btn-size, 64px) * 0.32), 1.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: #1f2937;
+}
+
+/* Panel: ocupa todo el iframe; el padre (WordPress) controla el tamaño */
+.embed-widget-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: var(--embed-vh, 100%);
+  max-height: var(--embed-vh, 100%);
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: embed-widget-panel-in 0.22s ease-out;
+  display: flex;
+  flex-direction: column;
+  background: #0f1115;
+  touch-action: manipulation;
+}
+
+@media (max-width: 520px) {
+  .embed-widget-panel {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .embed-widget-panel .embed-chat-header {
+    padding: 10px 12px;
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+
+  .embed-widget-panel .embed-chat-logo {
+    justify-content: flex-start;
+  }
+
+  .embed-widget-panel .embed-chat-logo-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .embed-widget-panel .embed-chat-msg {
+    max-width: 92%;
+    font-size: 0.875rem;
+    padding: 10px 12px;
+  }
+
+  .embed-widget-panel .embed-chat-footer {
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .embed-widget-panel .embed-chat-input {
+    min-height: 44px;
+    font-size: 16px; /* evita zoom automático iOS */
+  }
+
+  .embed-widget-panel .embed-attach,
+  .embed-widget-panel .embed-chat-send,
+  .embed-widget-panel .embed-voice-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .embed-widget-panel .embed-chat-send-text {
+    display: none;
+  }
+}
+
+@keyframes embed-widget-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed-widget-panel {
+    animation: none;
+  }
+}
+
+.embed-widget-panel-inner {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: inherit;
+  flex: 1;
+}
+
+.embed-widget-panel-inner.embed-chat {
+  min-height: 0;
+  max-height: 100%;
+  height: 100%;
+}
+
+.embed-widget-panel .embed-chat {
+  min-height: 0;
+  max-height: 100%;
+  height: 100%;
+}
+
+.embed-widget-panel .embed-chat-header {
+  flex-shrink: 0;
+  padding-right: 12px;
+}
+
+.embed-widget-panel .embed-chat-header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.embed-widget-panel .embed-chat-logo {
+  justify-content: flex-start;
+  min-width: 0;
+  flex: 1;
+}
+
+.embed-widget-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.embed-widget-expand,
+.embed-widget-close {
+  position: static;
+  transform: none;
+  top: auto;
+  right: auto;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.embed-widget-expand:hover,
+.embed-widget-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.embed-widget-expand:active,
+.embed-widget-close:active {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.embed-widget-panel .embed-chat-messages {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Mensajes del equipo (respuestas desde el dashboard) */
+.embed-widget-panel .embed-chat-msg--staff {
+  align-self: flex-start;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-bottom-left-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.embed-widget-panel .embed-chat-msg-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.embed-widget-panel .embed-chat-msg--staff .embed-chat-msg-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 420px) {
+  .embed-widget-button-chat-icon {
+    width: clamp(36px, calc(var(--embed-btn-size, 64px) * 0.7), 48px);
+    height: clamp(36px, calc(var(--embed-btn-size, 64px) * 0.7), 48px);
+  }
+  .embed-widget-button-close {
+    font-size: clamp(0.9rem, calc(var(--embed-btn-size, 64px) * 0.28), 1.25rem);
+  }
+}

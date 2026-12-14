@@ -1,0 +1,464 @@
+.wp-job-detalle {
+  position: fixed;
+  inset: 0;
+  z-index: 12100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(11, 11, 11, 0.5);
+  cursor: pointer;
+}
+
+.wp-job-detalle__panel {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  max-height: min(92vh, 900px);
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #0b0b0b;
+  border-radius: 16px;
+  background: #fff;
+  color: #0b0b0b;
+  box-shadow: 10px 10px 0 0 #0b0b0b;
+  overflow: hidden;
+}
+
+.wp-job-detalle__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  border-bottom: 2px solid #0b0b0b;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fff 55%);
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #064e3b;
+}
+
+.wp-job-detalle__head h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__badge {
+  padding: 3px 9px;
+  border: 2px solid #0b0b0b;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__badge--disponible {
+  background: #d1fae5;
+}
+
+.wp-job-detalle__badge--asignado,
+.wp-job-detalle__badge--en_curso {
+  background: #f3e8ff;
+}
+
+.wp-job-detalle__badge--entregado,
+.wp-job-detalle__badge--aprobado {
+  background: #dcfce7;
+}
+
+.wp-job-detalle__badge--cambios {
+  background: #fef9c3;
+}
+
+.wp-job-detalle__close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #0b0b0b;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b0b0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wp-job-detalle__body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #0b0b0b;
+  background: #fff;
+}
+
+.wp-job-detalle__section h3 {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__grid {
+  display: grid;
+  gap: 10px;
+}
+
+.wp-job-detalle__field {
+  padding: 10px 12px;
+  border: 2px solid #0b0b0b;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.wp-job-detalle__value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__muted {
+  margin: 0;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.wp-job-detalle__error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid #ef4444;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+
+.wp-job-detalle__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-weight: 800;
+  color: #064e3b;
+}
+
+.wp-job-detalle__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.wp-job-detalle__thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 2px solid #0b0b0b;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  text-decoration: none;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__thumb img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.wp-job-detalle__thumb span {
+  padding: 0 8px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wp-job-detalle__files li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid #0b0b0b;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__file-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  word-break: break-word;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__file-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wp-job-detalle__file-actions a,
+.wp-job-detalle__file-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid #0b0b0b;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #ecfdf5;
+  color: #0b0b0b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wp-job-detalle__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  border-top: 2px solid #0b0b0b;
+  background: #f8fafc;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__footer .phi-btn,
+.wp-job-detalle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 3px solid #0b0b0b;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wp-job-detalle__footer .phi-btn--outline,
+.wp-job-detalle__btn--ghost {
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__footer .phi-btn--outline:hover,
+.wp-job-detalle__btn--ghost:hover {
+  background: #f1f5f9;
+}
+
+.wp-job-detalle__footer .phi-btn--dark,
+.wp-job-detalle__btn--primary {
+  background: #0b0b0b !important;
+  color: #fff !important;
+  border-color: #0b0b0b !important;
+  box-shadow: 4px 4px 0 0 #16a34a;
+}
+
+.wp-job-detalle__footer .phi-btn--dark:hover,
+.wp-job-detalle__btn--primary:hover {
+  background: #000 !important;
+  color: #fff !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 #16a34a;
+}
+
+.wp-job-detalle__subtitle {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.wp-job-detalle__section--drive h3 {
+  margin-bottom: 10px;
+}
+
+.wp-job-detalle__drive-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 2px solid #0b0b0b;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5, #fff);
+  color: #0b0b0b;
+  text-decoration: none;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.wp-job-detalle__drive-box:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0 0 #0b0b0b;
+}
+
+.wp-job-detalle__drive-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wp-job-detalle__drive-url {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #047857;
+  word-break: break-all;
+}
+
+.wp-job-detalle__section--drive-missing {
+  padding-top: 0;
+}
+
+.wp-job-detalle__error--inline {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed #f87171;
+  background: #fef2f2;
+  font-size: 0.84rem;
+}
+
+.wp-job-detalle__btn--warn {
+  background: #f1f3fb !important;
+  color: #2d3f7f !important;
+  border-color: #4a62b8 !important;
+  box-shadow: 4px 4px 0 0 #8fa1e2;
+}
+
+.wp-job-detalle__bitacora {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wp-job-detalle__bitacora li {
+  padding: 10px 12px;
+  border: 2px solid #0b0b0b;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.wp-job-detalle__bitacora-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.wp-job-detalle__bitacora-tipo {
+  color: #065f46;
+}
+
+.wp-job-detalle__bitacora p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+.wp-job-detalle__bitacora small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.wp-job-detalle__bitacora-adj {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wp-job-detalle__bitacora-adj a {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #0b0b0b;
+  background: #fff;
+  color: #0b0b0b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.wp-job-detalle__bitacora-adj a:hover {
+  background: #ecfdf5;
+}

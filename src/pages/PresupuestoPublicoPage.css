@@ -1,0 +1,1117 @@
+/*
+ * Presupuesto público (/presupuesto). Página abierta, sin sesión.
+ * Paleta propia: no depende del tema día/noche del staff.
+ */
+.presu-pub {
+  --presu-brand: #4a62b8;
+  --presu-fondo: #0c0e18;
+  --presu-card: #171a29;
+  --presu-borde: rgba(255, 255, 255, 0.1);
+  --presu-texto: #f4f6fb;
+  --presu-suave: #9aa3bb;
+
+  min-height: 100vh;
+  padding: 28px 20px 60px;
+  background-color: var(--presu-fondo);
+  background-image: linear-gradient(rgba(12, 14, 24, 0.9), rgba(12, 14, 24, 0.94)),
+    url('/fondos/rubia.svg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--presu-texto);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.presu-pub__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.presu-pub__inner--centrado {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+}
+
+/* ——— Hero ——— */
+.presu-pub__hero {
+  text-align: center;
+  padding: 20px 0 34px;
+}
+
+.presu-pub__logo {
+  height: 54px;
+  width: auto;
+  margin-bottom: 18px;
+}
+
+.presu-pub__badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 98, 184, 0.45);
+  background: rgba(74, 98, 184, 0.14);
+  color: #a1b1e8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.presu-pub__hero h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.presu-pub__hero p {
+  margin: 0 auto;
+  max-width: 620px;
+  color: var(--presu-suave);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+/* ——— Layout ——— */
+.presu-pub__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 22px;
+  align-items: start;
+}
+
+.presu-pub__catalogo,
+.presu-pub__resumen,
+.presu-pub__form,
+.presu-pub__exito {
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--presu-borde);
+  background: color-mix(in srgb, var(--presu-card) 92%, transparent);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+}
+
+.presu-pub__panel {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ——— Buscador y rubros ——— */
+.presu-pub__buscador input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-texto);
+  font-size: 1rem;
+}
+
+.presu-pub__buscador input:focus-visible {
+  outline: 2px solid var(--presu-brand);
+  outline-offset: 1px;
+}
+
+.presu-pub__rubros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.presu-pub__rubro {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--presu-borde);
+  background: transparent;
+  color: var(--presu-suave);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.presu-pub__rubro span {
+  opacity: 0.55;
+  font-size: 0.74rem;
+}
+
+.presu-pub__rubro:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--presu-texto);
+}
+
+.presu-pub__rubro.is-activo {
+  border-color: var(--presu-brand);
+  background: rgba(74, 98, 184, 0.16);
+  color: #fff;
+}
+
+/* ——— Productos ——— */
+.presu-pub__productos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.presu-pub__producto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.5);
+}
+
+.presu-pub__producto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.presu-pub__producto-info strong {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.presu-pub__producto-info span {
+  color: var(--presu-suave);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.presu-pub__producto-info em {
+  font-style: normal;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(161, 177, 232, 0.75);
+}
+
+.presu-pub__producto-precio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.presu-pub__producto-precio b {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+/* ——— Botones ——— */
+.presu-pub__btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4a62b8, #7f94de);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.presu-pub__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.presu-pub__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.presu-pub__btn--chico {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.presu-pub__btn--enviar {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1rem;
+}
+
+.presu-pub__btn--pdf {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.presu-pub__btn--fantasma {
+  background: transparent;
+  border: 1px solid var(--presu-borde);
+  color: var(--presu-texto);
+}
+
+/* ——— Resumen ——— */
+.presu-pub__resumen h2,
+.presu-pub__form h2,
+.presu-pub__sin-catalogo h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.presu-pub__resumen ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.presu-pub__resumen li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--presu-borde);
+}
+
+.presu-pub__resumen-nombre {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.presu-pub__cantidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presu-pub__cantidad button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--presu-texto);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.presu-pub__cantidad b {
+  min-width: 26px;
+  text-align: center;
+}
+
+.presu-pub__quitar {
+  margin-left: auto;
+  width: auto !important;
+  height: auto !important;
+  padding: 4px 8px;
+  border: none !important;
+  background: transparent !important;
+  color: var(--presu-suave) !important;
+  font-size: 0.76rem !important;
+  text-decoration: underline;
+}
+
+.presu-pub__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.presu-pub__total strong {
+  font-size: 1.5rem;
+  color: #a1b1e8;
+}
+
+.presu-pub__aclaracion,
+.presu-pub__legal {
+  margin: 0;
+  color: var(--presu-suave);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.presu-pub__legal {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ——— Formulario ——— */
+.presu-pub__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--presu-suave);
+}
+
+.presu-pub__form input,
+.presu-pub__form textarea {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-texto);
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.presu-pub__form input:focus-visible,
+.presu-pub__form textarea:focus-visible {
+  outline: 2px solid var(--presu-brand);
+  outline-offset: 1px;
+}
+
+.presu-pub__error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+  font-size: 0.82rem;
+}
+
+/* ——— Estados ——— */
+.presu-pub__estado {
+  margin: 0;
+  padding: 30px 0;
+  text-align: center;
+  color: var(--presu-suave);
+}
+
+.presu-pub__estado--error {
+  color: #fca5a5;
+}
+
+.presu-pub__sin-catalogo p {
+  margin: 0;
+  color: var(--presu-suave);
+  line-height: 1.5;
+}
+
+/* ——— Elegir modo (Manual / RubiaAI) ——— */
+.presu-pub__elegir {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.presu-pub__modo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 280px;
+  padding: 28px 26px;
+  border-radius: 24px;
+  border: 1px solid var(--presu-borde);
+  background: color-mix(in srgb, var(--presu-card) 92%, transparent);
+  color: var(--presu-texto);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.presu-pub__modo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.presu-pub__modo-card--manual::before {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.18), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(74, 98, 184, 0.12), transparent 40%);
+}
+
+.presu-pub__modo-card--ai::before {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(74, 98, 184, 0.28), transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.18), transparent 45%);
+}
+
+.presu-pub__modo-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(74, 98, 184, 0.5);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+}
+
+.presu-pub__modo-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.presu-pub__modo-card__icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--presu-borde);
+  font-size: 1.6rem;
+}
+
+.presu-pub__modo-card__icono img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.presu-pub__modo-card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a1b1e8;
+}
+
+.presu-pub__modo-card strong {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.presu-pub__modo-card p {
+  margin: 0;
+  color: var(--presu-suave);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+.presu-pub__modo-card__cta {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #a1b1e8;
+}
+
+.presu-pub__modo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.presu-pub__modo-back {
+  margin-right: auto;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--presu-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.presu-pub__modo-back:hover {
+  color: #fff;
+}
+
+.presu-pub__modo-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--presu-borde);
+  background: transparent;
+  color: var(--presu-suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.presu-pub__modo-tab.is-activo {
+  border-color: var(--presu-brand);
+  background: rgba(74, 98, 184, 0.16);
+  color: #fff;
+}
+
+.presu-pub__grid--ai {
+  grid-template-columns: minmax(0, 1.4fr) 300px;
+}
+
+/* ——— Manual guiado ——— */
+.presu-pub__manual-guiado h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.presu-pub__manual-guiado__hint {
+  margin: 0 0 18px;
+  color: var(--presu-suave);
+  font-size: 0.9rem;
+}
+
+.presu-pub__tipo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.presu-pub__tipo-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 108px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.55);
+  color: var(--presu-texto);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.presu-pub__tipo-chip span {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.presu-pub__tipo-chip strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.presu-pub__tipo-chip em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--presu-suave);
+  line-height: 1.3;
+}
+
+.presu-pub__tipo-chip__precio {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.presu-pub__tipo-chip.is-activo .presu-pub__tipo-chip__precio {
+  color: #bbf7d0;
+}
+
+.presu-pub__sugeridos {
+  margin: 22px 0 8px;
+  display: grid;
+  gap: 12px;
+}
+
+.presu-pub__sugeridos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.presu-pub__sugeridos-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.presu-pub__sugeridos-head input {
+  flex: 1;
+  min-width: 160px;
+  max-width: 280px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-texto);
+  font-size: 0.9rem;
+}
+
+.presu-pub__panel-vacio {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--presu-borde);
+  color: var(--presu-suave);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.presu-pub__resumen-lista {
+  margin: -4px 0 12px;
+  font-size: 0.8rem;
+  color: #86efac;
+}
+
+.presu-pub__unit {
+  margin-right: auto;
+  font-size: 0.78rem;
+  color: var(--presu-suave);
+}
+
+.presu-pub__tipo-chip:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.presu-pub__tipo-chip.is-activo {
+  border-color: var(--presu-brand);
+  background: rgba(74, 98, 184, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(74, 98, 184, 0.25);
+}
+
+.presu-pub__manual-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--presu-suave);
+}
+
+.presu-pub__manual-detalle textarea {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-texto);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.presu-pub__manual-detalle textarea:focus-visible {
+  outline: 2px solid var(--presu-brand);
+  outline-offset: 1px;
+}
+
+/* ——— Chat AI ——— */
+.presu-pub__ai {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 520px;
+}
+
+.presu-pub__ai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.presu-pub__ai-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a1b1e8;
+}
+
+.presu-pub__ai-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.presu-pub__ai-head p {
+  margin: 0;
+  color: var(--presu-suave);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.presu-pub__ai-presupuesto .embed-brief-banner,
+.presu-pub__ai-presupuesto .embed-presupuesto-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(74, 98, 184, 0.55);
+  background: rgba(74, 98, 184, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.presu-pub__ai-presupuesto .embed-brief-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: var(--presu-suave);
+}
+
+.presu-pub__ai-presupuesto .embed-brief-text strong,
+.presu-pub__ai-presupuesto .embed-presupuesto-total {
+  color: #fff;
+}
+
+.presu-pub__ai-presupuesto .embed-brief-button {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4a62b8, #7f94de);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.presu-pub__ai-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.55);
+}
+
+.presu-pub__ai-burbuja {
+  max-width: min(92%, 520px);
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.presu-pub__ai-burbuja--bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--presu-borde);
+  color: var(--presu-texto);
+}
+
+.presu-pub__ai-burbuja--user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #4a62b8, #f59e0b);
+  color: #fff;
+}
+
+.presu-pub__ai-burbuja.is-typing {
+  color: var(--presu-suave);
+  font-style: italic;
+}
+
+.presu-pub__ai-sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presu-pub__ai-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--presu-borde);
+  background: transparent;
+  color: var(--presu-suave);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.presu-pub__ai-chip:hover:not(:disabled) {
+  border-color: rgba(74, 98, 184, 0.5);
+  color: #fff;
+}
+
+.presu-pub__ai-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.presu-pub__ai-composer {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.presu-pub__ai-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.presu-pub__ai-attach {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-suave);
+  cursor: pointer;
+}
+
+.presu-pub__ai-attach:hover:not(:disabled) {
+  color: var(--presu-texto);
+  border-color: color-mix(in srgb, var(--presu-brand) 55%, var(--presu-borde));
+}
+
+.presu-pub__ai-attach:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.presu-pub__ai-composer input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+  background: rgba(8, 10, 18, 0.75);
+  color: var(--presu-texto);
+  font-size: 1rem;
+}
+
+.presu-pub__ai-composer input[type='text']:focus-visible {
+  outline: 2px solid var(--presu-brand);
+  outline-offset: 1px;
+}
+
+.presu-pub__ai-msg-img {
+  display: block;
+  max-width: min(220px, 70vw);
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.presu-pub__ai-attach-preview {
+  position: relative;
+  display: inline-flex;
+  margin: 0 0 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--presu-borde);
+}
+
+.presu-pub__ai-attach-preview img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+}
+
+.presu-pub__ai-attach-preview button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.presu-pub__ai-wa {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--presu-suave);
+}
+
+.presu-pub__ai-wa a {
+  color: var(--presu-brand);
+  font-weight: 600;
+}
+
+.presu-pub__ai-propuesta {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.presu-pub__ai-propuesta-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--presu-suave);
+}
+
+.presu-pub__ai-propuesta-wait {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--presu-suave);
+}
+
+.presu-pub__ai-propuesta img {
+  display: block;
+  width: min(100%, 360px);
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--presu-borde);
+}
+
+.presu-pub__tips {
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--presu-borde);
+  background: color-mix(in srgb, var(--presu-card) 92%, transparent);
+}
+
+.presu-pub__tips h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.presu-pub__tips ol {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  color: var(--presu-suave);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.presu-pub__tips li + li {
+  margin-top: 8px;
+}
+
+.presu-pub__tips p {
+  margin: 0;
+  color: var(--presu-suave);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.presu-pub__tips-ok {
+  margin: 0 0 12px !important;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(61, 213, 152, 0.35);
+  background: rgba(61, 213, 152, 0.12);
+  color: #bbf7d0 !important;
+  font-size: 0.82rem !important;
+}
+
+.presu-pub__tips-ok a {
+  color: #86efac;
+  font-weight: 600;
+}
+
+/* ——— Éxito ——— */
+.presu-pub__exito {
+  max-width: 520px;
+  text-align: center;
+}
+
+.presu-pub__exito-icono {
+  font-size: 2.6rem;
+}
+
+.presu-pub__exito h1 {
+  margin: 12px 0 12px;
+  font-size: 1.7rem;
+}
+
+.presu-pub__exito p {
+  margin: 0 0 12px;
+  color: var(--presu-suave);
+  line-height: 1.55;
+}
+
+.presu-pub__exito-total strong {
+  color: #a1b1e8;
+  font-size: 1.2rem;
+}
+
+.presu-pub__exito-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ——— Responsive ——— */
+@media (max-width: 940px) {
+  .presu-pub {
+    background-attachment: scroll;
+  }
+
+  .presu-pub__grid,
+  .presu-pub__grid--ai,
+  .presu-pub__elegir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .presu-pub__panel {
+    position: static;
+  }
+
+  .presu-pub__modo-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .presu-pub {
+    padding: 20px 14px 44px;
+  }
+
+  .presu-pub__catalogo,
+  .presu-pub__resumen,
+  .presu-pub__form {
+    padding: 16px;
+  }
+
+  .presu-pub__producto {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .presu-pub__producto-precio {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .presu-pub__ai-composer {
+    flex-direction: column;
+  }
+
+  .presu-pub__ai-presupuesto .embed-brief-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,891 @@
+.totem-print-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--totem-radius-xl, 20px);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: linear-gradient(165deg, rgba(167, 139, 250, 0.1) 0%, rgba(8, 10, 20, 0.55) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.totem-print-monitor--empty {
+  min-height: 280px;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.totem-print-monitor-mock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.totem-print-monitor-mock--bw {
+  filter: grayscale(1);
+}
+
+.totem-print-monitor-mock-format {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+.totem-print-monitor-mock-papel {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+.totem-print-monitor-mock-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(71, 85, 105, 0.9);
+  max-width: 18ch;
+  line-height: 1.35;
+}
+
+.totem-print-monitor-doble-shadow {
+  position: absolute;
+  inset: 18px 12px 10px 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 2px 3px 0 rgba(15, 23, 42, 0.18);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.totem-print-monitor-screen--doble {
+  position: relative;
+  z-index: 1;
+}
+
+/* Texturas de papel */
+.totem-print-monitor-screen--papel-obra {
+  background:
+    linear-gradient(180deg, #faf8f5 0%, #f3efe8 100%);
+  box-shadow: inset 0 0 0 1px rgba(120, 113, 108, 0.18);
+}
+
+.totem-print-monitor-screen--papel-ilust {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.25), 0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.totem-print-monitor-screen--papel-adh {
+  background:
+    linear-gradient(135deg, rgba(254, 243, 199, 0.55), transparent 40%),
+    linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.28);
+}
+
+.totem-print-monitor-screen--papel-esp-texturado {
+  background-color: #f5f5f4;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(68, 64, 60, 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(90deg, rgba(68, 64, 60, 0.04) 0 1px, transparent 1px 3px);
+}
+
+.totem-print-monitor-screen--papel-esp-metalizado {
+  background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 35%, #cbd5e1 55%, #f1f5f9 100%);
+  box-shadow: inset 0 0 0 1px rgba(100, 116, 139, 0.35), 0 0 20px rgba(148, 163, 184, 0.35);
+}
+
+.totem-print-monitor-screen--papel-esp-perlado {
+  background: linear-gradient(135deg, #fdf4ff 0%, #fce7f3 40%, #e0e7ff 70%, #f8fafc 100%);
+  box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.28);
+}
+
+.totem-print-monitor-chip--papel {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+.totem-print-monitor-overlay-tag--papel {
+  background: rgba(14, 165, 233, 0.88);
+  color: #0f172a;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.totem-print-monitor-overlay {
+  flex-wrap: wrap;
+  max-width: calc(100% - 16px);
+}
+
+.totem-print-monitor-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.totem-print-monitor-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.totem-print-monitor-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.totem-print-monitor-range {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  letter-spacing: 0.01em;
+}
+
+.totem-print-monitor-more-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.totem-print-monitor-overlay-tag--page {
+  background: rgba(56, 189, 248, 0.85);
+  color: #0f172a;
+}
+
+.totem-print-monitor-bezel {
+  position: relative;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.totem-print-monitor-led {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.totem-print-monitor-screen {
+  position: relative;
+  width: 100%;
+  max-height: min(52vh, 420px);
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.totem-print-monitor-screen--a3 {
+  max-width: 92%;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+.totem-print-monitor-screen--a3e {
+  max-width: 96%;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.4);
+}
+
+.totem-print-monitor-screen--a4 {
+  max-width: 78%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.totem-print-monitor-screen--color {
+  background: linear-gradient(180deg, #fff 0%, #f1f5f9 100%);
+}
+
+.totem-print-monitor-screen--bw {
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.totem-print-monitor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.35s ease;
+}
+
+.totem-print-monitor-img--color {
+  filter: none;
+}
+
+.totem-print-monitor-img--bw {
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
+}
+
+.totem-print-monitor-state {
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.totem-print-monitor-state--error {
+  color: #b91c1c;
+}
+
+.totem-print-monitor-overlay {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.totem-print-monitor-overlay-tag {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+}
+
+.totem-print-monitor-overlay-tag--color {
+  background: rgba(74, 98, 184, 0.88);
+}
+
+.totem-print-monitor-overlay-tag--bw {
+  background: rgba(51, 65, 85, 0.92);
+}
+
+.totem-print-monitor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.totem-print-monitor-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.totem-print-monitor-chip--color {
+  background: rgba(74, 98, 184, 0.18);
+  border-color: rgba(74, 98, 184, 0.45);
+  color: #8fa1e2;
+}
+
+.totem-print-monitor-chip--bw {
+  background: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #e2e8f0;
+}
+
+.totem-print-monitor-chip--pages {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.totem-print-monitor-chip--mixed {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #ddd6fe;
+}
+
+.totem-print-monitor-thumb-badge {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.58rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.totem-print-monitor-thumb-badge--color {
+  background: rgba(74, 98, 184, 0.9);
+}
+
+.totem-print-monitor-thumb-badge--bw {
+  background: rgba(51, 65, 85, 0.92);
+}
+
+.totem-print-monitor-overlay-tag--color {
+  background: rgba(74, 98, 184, 0.88);
+}
+
+.totem-print-monitor-overlay-tag--bw {
+  background: rgba(51, 65, 85, 0.92);
+}
+
+.totem-print-monitor-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.totem-print-monitor-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.totem-print-monitor-file {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(241, 245, 255, 0.85);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.totem-print-monitor-file--active {
+  border-color: rgba(127, 148, 222, 0.7);
+  background: rgba(127, 148, 222, 0.18);
+  color: #f1f3fb;
+}
+
+.totem-print-monitor-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.totem-print-monitor-page-actions button {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.totem-print-monitor-page-actions button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.totem-print-monitor-page-actions-hint {
+  color: rgba(241, 245, 255, 0.55);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.totem-print-monitor-thumb-wrap {
+  position: relative;
+  width: 72px;
+}
+
+.totem-print-monitor-thumb-wrap--off {
+  opacity: 0.55;
+}
+
+.totem-print-monitor-thumb--excluded {
+  filter: grayscale(0.35);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.totem-print-monitor-page-toggle {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid rgba(15, 23, 42, 0.85);
+  background: #64748b;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.totem-print-monitor-page-toggle.is-on {
+  background: #16a34a;
+}
+
+.totem-print-monitor-thumb {
+  position: relative;
+  width: 72px;
+  height: 96px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.totem-print-monitor-thumb--active {
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.35);
+}
+
+.totem-print-monitor-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.35s ease;
+}
+
+.totem-print-monitor-thumb-img--bw {
+  filter: grayscale(1) contrast(1.08);
+}
+
+.totem-print-monitor-thumb-num {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+}
+
+.totem-print-monitor-more {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--totem-text-muted, #94a3b8);
+  padding: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Pulido visual del Monitor de impresión (misma estética, más vida)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes tpm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tpm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tpm-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55), 0 0 10px #22c55e;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0), 0 0 14px #22c55e;
+  }
+}
+
+@keyframes tpm-shimmer {
+  from {
+    background-position: -240px 0;
+  }
+  to {
+    background-position: calc(240px + 100%) 0;
+  }
+}
+
+@keyframes tpm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tpm-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.totem-print-monitor {
+  position: relative;
+  gap: 16px;
+  padding: 20px;
+  border-color: rgba(167, 139, 250, 0.34);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.14), transparent 46%),
+    radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.2), transparent 50%),
+    linear-gradient(165deg, rgba(167, 139, 250, 0.1) 0%, rgba(8, 10, 20, 0.6) 100%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: tpm-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.totem-print-monitor-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.totem-print-monitor-kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: tpm-pulse 2.2s ease-in-out infinite;
+}
+
+.totem-print-monitor-edited-badge {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #0a0d18;
+  background: linear-gradient(135deg, #8fa1e2, #7f94de);
+  animation: tpm-pop 0.3s ease both;
+}
+
+.totem-print-monitor-title {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.totem-print-monitor-range {
+  margin-top: 4px;
+  line-height: 1.45;
+  color: #d4c8ff;
+}
+
+.totem-print-monitor-bezel {
+  padding: 16px;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%),
+    linear-gradient(180deg, #1e293b 0%, #0b1120 100%);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.09);
+  transition: box-shadow 0.3s ease;
+}
+
+.totem-print-monitor-led {
+  animation: tpm-pulse 2.2s ease-in-out infinite;
+}
+
+.totem-print-monitor-screen {
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease, max-width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.totem-print-monitor-img {
+  animation: tpm-pop 0.35s ease both;
+}
+
+/* estado vacío */
+
+.totem-print-monitor--empty {
+  border-style: solid;
+  min-height: 300px;
+}
+
+.totem-print-monitor-mock {
+  gap: 6px;
+  border: 2px dashed rgba(99, 102, 241, 0.35);
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, rgba(99, 102, 241, 0.04) 0 12px, transparent 12px 24px);
+}
+
+.totem-print-monitor-mock-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 4px;
+  border-radius: 20px;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.12);
+  animation: tpm-float 3.4s ease-in-out infinite;
+}
+
+.totem-print-monitor-mock-hint {
+  max-width: 22ch;
+  font-size: 0.86rem;
+}
+
+/* carga */
+
+.totem-print-monitor-state--loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #475569;
+  font-size: 0.88rem;
+}
+
+.totem-print-monitor-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eef2f7 0%, #f8fafc 40%, #eef2f7 80%);
+  background-size: 240px 100%;
+  background-repeat: no-repeat;
+  background-color: #eef2f7;
+  animation: tpm-shimmer 1.3s linear infinite;
+}
+
+.totem-print-monitor-spinner {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 4px solid rgba(99, 102, 241, 0.2);
+  border-top-color: #6366f1;
+  animation: tpm-spin 0.8s linear infinite;
+}
+
+.totem-print-monitor-state--loading > span:last-child {
+  position: relative;
+}
+
+/* chips */
+
+.totem-print-monitor-meta {
+  gap: 8px;
+}
+
+.totem-print-monitor-chip {
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  animation: tpm-pop 0.3s ease both;
+}
+
+.totem-print-monitor-overlay-tag {
+  backdrop-filter: blur(6px);
+}
+
+/* acciones de foto */
+
+.totem-print-monitor-photo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  animation: tpm-rise 0.4s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.totem-print-monitor-photo-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(127, 148, 222, 0.5);
+  background: linear-gradient(135deg, rgba(127, 148, 222, 0.26), rgba(74, 98, 184, 0.1));
+  color: #f1f3fb;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(74, 98, 184, 0.16);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.totem-print-monitor-photo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(74, 98, 184, 0.28);
+}
+
+.totem-print-monitor-photo-btn:active {
+  transform: scale(0.97);
+}
+
+.totem-print-monitor-photo-btn--ai {
+  border-color: rgba(196, 181, 253, 0.55);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.42), rgba(236, 72, 153, 0.3));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(168, 85, 247, 0.22);
+}
+
+.totem-print-monitor-photo-btn--ai:hover {
+  box-shadow: 0 14px 32px rgba(168, 85, 247, 0.36);
+}
+
+.totem-print-monitor-photo-ico {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.totem-print-monitor-photo-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.totem-print-monitor-photo-copy strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.totem-print-monitor-photo-copy small {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.totem-print-monitor-photo-revert {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: rgba(241, 245, 255, 0.78);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.totem-print-monitor-photo-revert:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* miniaturas y controles de hojas, más cómodos para el dedo */
+
+.totem-print-monitor-file {
+  min-height: 44px;
+  padding: 9px 16px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.totem-print-monitor-file:active {
+  transform: scale(0.96);
+}
+
+.totem-print-monitor-page-actions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.totem-print-monitor-page-actions button:active {
+  transform: scale(0.96);
+}
+
+.totem-print-monitor-thumb-wrap {
+  width: 78px;
+  animation: tpm-pop 0.3s ease both;
+}
+
+.totem-print-monitor-thumb {
+  width: 78px;
+  height: 104px;
+}
+
+.totem-print-monitor-thumb:hover {
+  transform: translateY(-2px);
+  border-color: rgba(196, 181, 253, 0.7);
+}
+
+.totem-print-monitor-page-toggle {
+  width: 34px;
+  height: 34px;
+  top: -9px;
+  right: -9px;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.totem-print-monitor-page-toggle:active {
+  transform: scale(0.88);
+}
+
+@media (max-width: 420px) {
+  .totem-print-monitor-photo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .totem-print-monitor,
+  .totem-print-monitor-kicker-dot,
+  .totem-print-monitor-led,
+  .totem-print-monitor-img,
+  .totem-print-monitor-chip,
+  .totem-print-monitor-photo,
+  .totem-print-monitor-thumb-wrap,
+  .totem-print-monitor-mock-icon,
+  .totem-print-monitor-skeleton,
+  .totem-print-monitor-edited-badge {
+    animation: none;
+  }
+  .totem-print-monitor-spinner {
+    animation-duration: 1.8s;
+  }
+}

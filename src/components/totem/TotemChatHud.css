@@ -1,0 +1,913 @@
+/* Tótem RubiaAI (/totem) — capa visual: barra superior, cartelitos, voz, titular y cinta. */
+
+/* —— Franja CMYK + barra superior —— */
+.totem-hud-cmyk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  height: 5px;
+  pointer-events: none;
+}
+
+.totem-hud-cmyk__seg {
+  flex: 1;
+  transform-origin: left center;
+}
+
+.totem-hud-cmyk__seg--c { background: #00aeef; }
+.totem-hud-cmyk__seg--m { background: #ec008c; }
+.totem-hud-cmyk__seg--y { background: #ffd800; }
+.totem-hud-cmyk__seg--k { background: #64748b; }
+
+.totem-hud-top {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.7rem, 1.8vh, 1.1rem) clamp(1rem, 2.6vw, 2rem);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 2, 8, 0.72) 0%, transparent 100%);
+}
+
+.totem-hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.totem-hud-brand__logo {
+  width: clamp(46px, 6vh, 58px);
+  height: clamp(46px, 6vh, 58px);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(74, 98, 184, 0.18);
+}
+
+.totem-hud-brand__logo img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.totem-hud-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.totem-hud-brand__text strong {
+  font-size: clamp(1.35rem, 2.9vh, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.totem-hud-brand__text em {
+  font-style: normal;
+  background: linear-gradient(100deg, #ffb347, #4a62b8 60%, #ff5ea8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.totem-hud-brand__text small {
+  margin-top: 3px;
+  font-size: clamp(0.7rem, 1.5vh, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.totem-hud-clock {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: clamp(1.05rem, 2.2vh, 1.35rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: rgba(10, 8, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+/* —— Cartelitos que flotan alrededor del robot —— */
+.totem-hud-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.totem-hud-tag {
+  position: absolute;
+}
+
+.totem-hud-tag--a { top: 6%; left: -2%; }
+.totem-hud-tag--b { top: 17%; right: -3%; }
+.totem-hud-tag--c { bottom: 10%; left: 2%; }
+
+.totem-hud-tag__in {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem 0.5rem 0.65rem;
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(30, 22, 52, 0.86), rgba(10, 8, 18, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(74, 98, 184, 0.16);
+}
+
+.totem-hud-tag--b .totem-hud-tag__in { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(56, 189, 248, 0.22); }
+.totem-hud-tag--c .totem-hud-tag__in { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(236, 72, 153, 0.22); }
+
+.totem-hud-tag__ico {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  font-size: 1.05em;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* —— Panel: más aire y más presencia —— */
+@media (min-width: 900px) {
+  .totem-ui {
+    width: min(96vw, 1200px);
+  }
+
+  .totem-panel {
+    flex: 1;
+    max-width: 500px;
+  }
+}
+
+.totem-conversation-box {
+  padding: clamp(1.1rem, 2.4vh, 1.7rem) clamp(1.1rem, 2.2vw, 1.7rem);
+  border-radius: 26px;
+  background:
+    linear-gradient(160deg, rgba(34, 24, 56, 0.82) 0%, rgba(10, 8, 18, 0.8) 60%),
+    rgba(10, 8, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 60px rgba(0, 0, 0, 0.5),
+    0 0 48px rgba(var(--totem-accent-rgb), 0.16);
+  overflow: visible;
+}
+
+.totem-conversation-box::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(var(--totem-accent-rgb), 0.9), transparent 38%, transparent 62%, rgba(var(--totem-cyan-rgb), 0.75));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+}
+
+/* —— Idle: titular, texto, botón y sugerencias —— */
+.totem-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.totem-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  font-size: clamp(0.66rem, 1.4vh, 0.76rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cad3f2;
+  background: rgba(var(--totem-accent-rgb), 0.16);
+  border: 1px solid rgba(var(--totem-accent-rgb), 0.5);
+}
+
+.totem-eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--totem-accent);
+  box-shadow: 0 0 12px rgba(var(--totem-accent-rgb), 0.9);
+}
+
+.totem-eyebrow--near {
+  color: #c9ffe0;
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.totem-eyebrow--near::before {
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+}
+
+.totem-hl {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.6vh, 2.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.totem-hl__line {
+  display: block;
+}
+
+.totem-hl__mask {
+  display: inline-block;
+  overflow: hidden;
+  /* deja respirar las letras con cola (y, g, p) sin que la máscara las corte */
+  padding: 0.04em 0.06em 0.14em 0;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.totem-hl__word {
+  display: inline-block;
+}
+
+.totem-hl__word--accent {
+  background: linear-gradient(100deg, #ffc46b 0%, #7f94de 45%, #ff4d94 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.totem-lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(0.95rem, 2vh, 1.12rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.totem-cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.totem-tap-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.1rem;
+  padding: 0.55rem 1.7rem 0.55rem 0.6rem;
+  font-size: clamp(1rem, 2.2vh, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.totem-tap-cta__mic {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #ffb347;
+  background: rgba(12, 8, 6, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.totem-tap-cta__mic svg {
+  width: 24px;
+  height: 24px;
+}
+
+.totem-tap-cta--blocked .totem-tap-cta__mic {
+  color: #fca5a5;
+}
+
+.totem-tap-cta__shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+}
+
+.totem-idle .totem-idle-camera-hint,
+.totem-idle .totem-camera-warn {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(0.74rem, 1.55vh, 0.9rem);
+}
+
+.totem-chips-title {
+  margin: 0.25rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.totem-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.totem-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 16px;
+  font: inherit;
+  font-size: clamp(0.8rem, 1.7vh, 0.94rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.totem-chip:hover {
+  border-color: rgba(var(--totem-accent-rgb), 0.7);
+  background: linear-gradient(145deg, rgba(var(--totem-accent-rgb), 0.22), rgba(255, 255, 255, 0.04));
+}
+
+.totem-chip__ico {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 12px;
+  font-size: 1.1em;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* —— Estados activos: visualizador de voz —— */
+.totem-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.totem-voice {
+  --c: var(--totem-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: clamp(54px, 9vh, 76px);
+}
+
+.totem-voice[data-state='speaking'] { --c: var(--totem-cyan); }
+.totem-voice[data-state='thinking'] { --c: var(--totem-think); }
+
+.totem-voice__bar {
+  flex: 1;
+  max-width: 7px;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: center;
+  background: linear-gradient(180deg, #fff 0%, var(--c) 55%, rgba(255, 255, 255, 0.15) 130%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.totem-active .totem-state--label {
+  margin: 0;
+  text-align: center;
+}
+
+.totem-active .totem-end-cta {
+  margin-top: 0.4rem;
+}
+
+/* —— Conversación: burbujas con más carácter —— */
+.totem-transcript {
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(30, 22, 52, 0.8), rgba(10, 8, 18, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.totem-transcript__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.totem-transcript__head::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--totem-cyan);
+  box-shadow: 0 0 10px rgba(var(--totem-cyan-rgb), 0.9);
+}
+
+.totem-msg {
+  animation: none;
+}
+
+.totem-msg--plotai .totem-msg__text {
+  background: linear-gradient(145deg, rgba(var(--totem-cyan-rgb), 0.22), rgba(var(--totem-cyan-rgb), 0.07));
+  border-color: rgba(var(--totem-cyan-rgb), 0.4);
+  box-shadow: 0 6px 20px rgba(var(--totem-cyan-rgb), 0.1);
+}
+
+.totem-msg--cliente .totem-msg__text {
+  background: linear-gradient(145deg, rgba(var(--totem-accent-rgb), 0.34), rgba(var(--totem-accent-rgb), 0.12));
+  border-color: rgba(var(--totem-accent-rgb), 0.55);
+  box-shadow: 0 6px 20px rgba(var(--totem-accent-rgb), 0.12);
+}
+
+.totem-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 6px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  border-top-left-radius: 4px;
+  background: rgba(var(--totem-cyan-rgb), 0.12);
+  border: 1px solid rgba(var(--totem-cyan-rgb), 0.3);
+}
+
+.totem-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--totem-cyan);
+}
+
+/* —— Cinta inferior —— */
+.totem-ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: clamp(34px, 5vh, 44px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 2, 8, 0.2), rgba(3, 2, 8, 0.86));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.totem-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: totem-ticker-run 52s linear infinite;
+}
+
+.totem-ticker__row {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.totem-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding-right: 1.4rem;
+  font-size: clamp(0.68rem, 1.5vh, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.totem-ticker__item i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes totem-ticker-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* —— Pantallas bajas (kiosco apaisado chico): saco lo accesorio —— */
+@media (max-height: 680px) {
+  .totem-chips,
+  .totem-chips-title,
+  .totem-hud-tags {
+    display: none;
+  }
+}
+
+/* —— Portrait / tablet angosta —— */
+@media (max-width: 899px) {
+  .totem-idle {
+    align-items: center;
+    text-align: center;
+  }
+
+  .totem-cta-row {
+    align-items: center;
+  }
+
+  .totem-idle .totem-idle-camera-hint,
+  .totem-idle .totem-camera-warn {
+    text-align: center;
+  }
+
+  .totem-hud-tags {
+    display: none;
+  }
+
+  .totem-ui {
+    gap: 0.5rem;
+    padding-top: clamp(4.2rem, 10vh, 5.5rem);
+    padding-bottom: clamp(2.8rem, 7vh, 3.6rem);
+  }
+
+  /* en vertical el robot cede alto para que entre el panel con las sugerencias */
+  .totem-hero-stage {
+    height: clamp(240px, 33vh, 400px);
+  }
+}
+
+/* —— Una sola acción principal: botón ancho con un aro que late; las sugerencias, tarjetas debajo —— */
+.totem-idle .totem-cta-row {
+  align-items: stretch;
+}
+
+.totem-idle .totem-tap-cta {
+  width: 100%;
+  justify-content: center;
+  padding-right: 0.6rem;
+  animation: totem-cta-ring 2.2s ease-out infinite;
+}
+
+.totem-tap-cta__label {
+  flex: 1;
+  text-align: center;
+  /* compensa el círculo del micrófono para que el texto quede centrado en el botón */
+  margin-right: 46px;
+}
+
+@keyframes totem-cta-ring {
+  0% {
+    box-shadow:
+      0 8px 30px rgba(var(--totem-accent-rgb), 0.45),
+      0 0 0 0 rgba(var(--totem-accent-rgb), 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 8px 30px rgba(var(--totem-accent-rgb), 0.45),
+      0 0 0 22px rgba(var(--totem-accent-rgb), 0),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+.totem-idle .totem-tap-cta--proximity {
+  animation:
+    totem-cta-ring 1.2s ease-out infinite,
+    totem-cta-proximity 1.2s ease-in-out infinite;
+}
+
+.totem-idle .totem-tap-cta--blocked {
+  animation: none;
+}
+
+.totem-idle .totem-idle-camera-hint {
+  color: #86efac;
+  text-align: center;
+}
+
+.totem-idle .totem-camera-warn {
+  text-align: center;
+}
+
+.totem-idle .totem-chips-title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.totem-idle .totem-chips-title::before,
+.totem-idle .totem-chips-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.totem-idle .totem-chip {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0.6rem;
+  text-align: center;
+  border-radius: 20px;
+}
+
+.totem-idle .totem-chip__ico {
+  width: 2.6em;
+  height: 2.6em;
+  font-size: 1.25em;
+  border-radius: 50%;
+  background: rgba(var(--totem-accent-rgb), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--totem-accent-rgb), 0.3);
+}
+
+/* —— Conversación como subtítulos: la última frase manda, lo anterior queda atenuado —— */
+.totem-msg {
+  transition: opacity 0.35s ease;
+}
+
+.totem-msg:not(.totem-msg--last) {
+  opacity: 0.5;
+}
+
+.totem-msg--last .totem-msg__text {
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  font-weight: 600;
+}
+
+/* —— Tótem vertical (1080×1920 y similares): una sola columna, robot arriba y panel abajo ——
+   Va al final y con .totem-page delante para ganarle a las reglas de min-width: 900px. */
+@media (orientation: portrait) and (min-width: 600px) {
+  .totem-page .totem-ui {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    gap: clamp(1rem, 2.2vh, 2.5rem);
+    padding: clamp(5.5rem, 9vh, 10rem) 6vw clamp(3.5rem, 6vh, 6rem);
+  }
+
+  .totem-page .totem-hero {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .totem-page .totem-hero-stage,
+  .totem-page[data-holo-image='on'] .totem-hero-stage {
+    width: min(88vw, 900px);
+    height: clamp(280px, 33vh, 720px);
+  }
+
+  .totem-page .totem-hero-ring--outer {
+    width: min(74vw, 40vh);
+    height: min(74vw, 40vh);
+  }
+
+  .totem-page .totem-hero-ring--inner {
+    width: min(64vw, 35vh);
+    height: min(64vw, 35vh);
+  }
+
+  .totem-page .totem-panel,
+  .totem-page[data-holo-image='on'] .totem-panel {
+    flex: 0 0 auto;
+    width: min(88vw, 940px);
+    max-width: none;
+    gap: 1.6vh;
+  }
+
+  /* el globo del panel apunta hacia arriba, al robot */
+  .totem-page .totem-conversation-box::before {
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top: none;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 11px solid rgba(var(--totem-accent-rgb), 0.5);
+  }
+
+  .totem-page .totem-conversation-box {
+    padding: clamp(1.5rem, 3.2vh, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: clamp(26px, 3.4vw, 40px);
+  }
+
+  /* reposo: todo centrado y del tamaño que se lee a un par de metros */
+  .totem-page .totem-idle {
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.9rem, 1.7vh, 1.8rem);
+  }
+
+  .totem-page .totem-eyebrow {
+    padding: 0.5em 1.2em;
+    font-size: clamp(0.8rem, 1.6vw, 1.15rem);
+  }
+
+  .totem-page .totem-hl {
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  }
+
+  .totem-page .totem-lead {
+    max-width: 30ch;
+    font-size: clamp(1.15rem, 2.5vw, 1.75rem);
+  }
+
+  .totem-page .totem-cta-row {
+    align-items: center;
+  }
+
+  .totem-page .totem-tap-cta {
+    gap: 1.1rem;
+    padding: 0.8rem 0.8rem;
+    font-size: clamp(1.4rem, 3.6vw, 2.5rem);
+  }
+
+  .totem-page .totem-tap-cta__label {
+    margin-right: clamp(52px, 6.6vw, 76px);
+  }
+
+  .totem-page .totem-tap-cta__mic {
+    width: clamp(52px, 6.6vw, 76px);
+    height: clamp(52px, 6.6vw, 76px);
+  }
+
+  .totem-page .totem-tap-cta__mic svg {
+    width: 48%;
+    height: 48%;
+  }
+
+  .totem-page .totem-idle .totem-idle-camera-hint,
+  .totem-page .totem-idle .totem-camera-warn {
+    text-align: center;
+    font-size: clamp(0.85rem, 1.7vw, 1.2rem);
+  }
+
+  .totem-page .totem-chips-title {
+    margin-top: 0.6vh;
+    font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  }
+
+  .totem-page .totem-chips {
+    gap: clamp(0.6rem, 1.6vw, 1.1rem);
+  }
+
+  .totem-page .totem-chip {
+    min-height: clamp(96px, 12.5vw, 150px);
+    gap: 0.7rem;
+    padding: 1rem 0.8rem;
+    border-radius: clamp(16px, 2.2vw, 24px);
+    font-size: clamp(1rem, 2.3vw, 1.6rem);
+  }
+
+  /* conversación: subtítulos grandes */
+  .totem-page .totem-voice {
+    height: clamp(64px, 8vh, 130px);
+  }
+
+  .totem-page .totem-state--label {
+    font-size: clamp(1.1rem, 2.6vw, 1.9rem);
+  }
+
+  .totem-page .totem-barge-hint,
+  .totem-page .totem-context-hint {
+    font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+  }
+
+  .totem-page .totem-end-cta {
+    padding: 0.75rem 1.6rem;
+    font-size: clamp(0.95rem, 2vw, 1.35rem);
+  }
+
+  .totem-page .totem-transcript__head {
+    padding: 0.9rem 1.6rem;
+    font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  }
+
+  .totem-page .totem-transcript__list {
+    max-height: 30vh;
+    gap: 1rem;
+    padding: 1.2rem 1.6rem 1.5rem;
+  }
+
+  /* mientras conversa, los subtítulos ocupan todo el alto que queda debajo del robot */
+  .totem-page:not([data-state='idle']) .totem-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .totem-page:not([data-state='idle']) .totem-transcript {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .totem-page:not([data-state='idle']) .totem-transcript__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .totem-page .totem-msg--last .totem-msg__text {
+    font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+    line-height: 1.32;
+  }
+
+  .totem-page .totem-msg__who {
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+  }
+
+  .totem-page .totem-msg__text {
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    font-size: clamp(1.1rem, 2.6vw, 1.85rem);
+  }
+
+  /* barra superior y cinta, a escala de la pantalla */
+  .totem-page .totem-hud-brand__logo {
+    width: clamp(52px, 7vw, 84px);
+    height: clamp(52px, 7vw, 84px);
+  }
+
+  .totem-page .totem-hud-brand__text strong {
+    font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+  }
+
+  .totem-page .totem-hud-brand__text small {
+    font-size: clamp(0.7rem, 1.5vw, 1.05rem);
+  }
+
+  .totem-page .totem-hud-clock {
+    font-size: clamp(1.2rem, 3vw, 2.1rem);
+  }
+
+  .totem-page .totem-ticker {
+    height: clamp(40px, 4.2vh, 72px);
+  }
+
+  .totem-page .totem-ticker__item {
+    font-size: clamp(0.8rem, 1.7vw, 1.2rem);
+  }
+
+  /* fondo: el portal queda centrado detrás del robot y se oscurece hacia abajo, donde está el texto */
+  .totem-page .totem-bg-plate {
+    background-position: 30% 50%;
+  }
+
+  .totem-page .totem-bg-glow {
+    background: radial-gradient(ellipse 60% 26% at 50% 30%, rgba(var(--totem-accent-rgb), 0.22) 0%, transparent 70%);
+  }
+
+  .totem-page .totem-bg::after {
+    background:
+      linear-gradient(180deg, transparent 38%, rgba(3, 2, 8, 0.6) 70%, rgba(3, 2, 8, 0.82) 100%),
+      radial-gradient(ellipse 110% 70% at 50% 35%, transparent 55%, rgba(3, 2, 8, 0.6) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .totem-ticker__track {
+    animation: none;
+  }
+}

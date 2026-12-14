@@ -1,0 +1,1589 @@
+@import './totemAutogestionTheme.css';
+
+.totem-print-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  /* Fondo geométrico del kanban (el kiosk lo refuerza con !important) */
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: scroll, scroll, scroll, fixed;
+  color: var(--totem-text);
+}
+
+@media (max-width: 900px) {
+  .totem-print-page {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, 420px auto;
+    background-attachment: scroll;
+  }
+}
+
+.totem-print-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(12px, 1.8vw, 18px) clamp(16px, 2.4vw, 24px);
+  border-bottom: 1px solid var(--totem-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(12px);
+}
+
+.totem-print-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.totem-print-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 10, 20, 0.35);
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.totem-print-step.is-done {
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #d1fae5;
+}
+
+.totem-print-step.is-current {
+  border-color: rgba(127, 148, 222, 0.7);
+  background: linear-gradient(135deg, rgba(127, 148, 222, 0.28), rgba(74, 98, 184, 0.12));
+  color: #f1f3fb;
+  box-shadow: 0 10px 24px rgba(74, 98, 184, 0.2);
+}
+
+.totem-print-step__n {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.totem-print-step.is-current .totem-print-step__n,
+.totem-print-step.is-done .totem-print-step__n {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.totem-print-step__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.totem-print-step__copy strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.totem-print-step__copy small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.totem-print-stageLead {
+  margin: 0 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.totem-print-stageLead strong {
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.totem-print-ico-ring {
+  flex-shrink: 0;
+  width: clamp(52px, 7vw, 60px);
+  height: clamp(52px, 7vw, 60px);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.35), rgba(131, 24, 67, 0.18));
+  border: 1px solid var(--totem-line-bright);
+  color: #fbcfe8;
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.2);
+}
+
+.totem-print-kicker {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--totem-orange);
+}
+
+.totem-print-header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, #fff 0%, rgba(226, 232, 240, 0.9) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.totem-print-header p {
+  margin: 4px 0 0;
+  color: var(--totem-text-muted);
+  font-size: 0.98rem;
+}
+
+.totem-print-back {
+  border: 1px solid var(--totem-line-bright);
+  background: var(--totem-glass);
+  color: var(--totem-text);
+  padding: 14px 18px;
+  min-height: 56px;
+  border-radius: var(--totem-radius-md);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1rem;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.totem-print-back:hover {
+  border-color: rgba(244, 114, 182, 0.4);
+  background: var(--totem-glass-hover);
+}
+
+.totem-print-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px) clamp(28px, 4vw, 40px);
+  display: flex;
+  justify-content: center;
+}
+
+.totem-print-card {
+  width: min(1180px, 100%);
+  border-radius: var(--totem-radius-xl);
+  border: 1px solid var(--totem-line);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.totem-print-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.totem-print-body {
+  display: block;
+}
+
+.totem-print-body--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Paso 1/2: instructivo arriba a ancho completo; el formulario (nombre) no se achica */
+.totem-print-body--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.totem-print-body--stack .totem-print-grid {
+  gap: 14px 16px;
+}
+
+/* Paso 1: panel centrado (no un input a 1200px) */
+.totem-print-datosPanel {
+  width: min(520px, 100%);
+  margin: 8px auto 0;
+  padding: 22px 22px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(127, 148, 222, 0.35);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(74, 98, 184, 0.2), transparent 45%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.1), rgba(8, 10, 24, 0.72));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.totem-print-datosPanel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.totem-print-datosPanel__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fa1e2;
+}
+
+.totem-print-datosPanel__title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.totem-print-datosPanel__hint {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.totem-print-datosNombre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.totem-print-datosNombre__label {
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.totem-print-datosPanel .totem-print-nombreWrap > input {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 14px;
+  border: 1px solid rgba(127, 148, 222, 0.45);
+  background: rgba(8, 12, 28, 0.88);
+  color: var(--totem-text);
+  box-sizing: border-box;
+}
+
+.totem-print-datosPanel .totem-print-nombreWrap > input::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+  font-weight: 500;
+}
+
+.totem-print-datosRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.totem-print-datosPanel .totem-print-datosRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.totem-print-datosPanel .totem-print-datosRow input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: rgba(8, 12, 28, 0.85);
+  color: var(--totem-text);
+  box-sizing: border-box;
+}
+
+.totem-print-datosPanel .totem-print-datosFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+  .totem-print-datosRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.totem-print-sideCol {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.totem-print-previewAside {
+  min-width: 0;
+}
+
+.totem-print-guideAside {
+  border-radius: var(--totem-radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 18px 18px 16px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(127, 148, 222, 0.22), transparent 48%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(8, 10, 24, 0.55));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.totem-print-guideAside--banner {
+  padding: 12px 14px 10px;
+}
+
+.totem-print-guideAside__head {
+  margin-bottom: 8px;
+}
+
+.totem-print-guideAside--banner .totem-print-guideAside__title {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.totem-print-guideList--row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.totem-print-guideAside--banner .totem-print-guideCase__text {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.totem-print-guideAside--banner .totem-print-guideCase__label {
+  font-size: 0.86rem;
+}
+
+.totem-print-guideAside--archivo .totem-print-guideList--row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .totem-print-guideList--row {
+    grid-template-columns: 1fr;
+  }
+
+  .totem-print-guideAside--archivo .totem-print-guideList--row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.totem-print-guideAside--archivo {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.26), transparent 48%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(8, 10, 24, 0.55));
+}
+
+.totem-print-guideAside--opciones {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(52, 211, 153, 0.22), transparent 48%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(8, 10, 24, 0.55));
+}
+
+.totem-print-guideAside--compact {
+  padding: 14px 14px 12px;
+}
+
+.totem-print-guideAside--compact .totem-print-guideCase__text {
+  font-size: 0.82rem;
+}
+
+.totem-print-guideAside__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.totem-print-guideAside__title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.totem-print-guideAside--datos .totem-print-guideAside__title {
+  color: #8fa1e2;
+}
+
+.totem-print-guideAside--archivo .totem-print-guideAside__title {
+  color: #7dd3fc;
+}
+
+.totem-print-guideAside--opciones .totem-print-guideAside__title {
+  color: #6ee7b7;
+}
+
+.totem-print-guideList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.totem-print-guideCase {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.totem-print-guideCase__n {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0a0d18;
+  background: linear-gradient(135deg, #ffe600, #7f94de);
+}
+
+.totem-print-guideAside--archivo .totem-print-guideCase__n {
+  background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+  color: #042f4a;
+}
+
+.totem-print-guideAside--opciones .totem-print-guideCase__n {
+  background: linear-gradient(135deg, #6ee7b7, #10b981);
+  color: #052e16;
+}
+
+.totem-print-guideCase__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.totem-print-guideCase__label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.totem-print-guideCase__text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.totem-print-hojasHint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.totem-print-jobTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totem-print-jobTabs-label {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.totem-print-jobTabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.totem-print-jobTab {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--totem-text);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.totem-print-jobTab.is-active {
+  border-color: rgba(127, 148, 222, 0.7);
+  background: rgba(127, 148, 222, 0.18);
+}
+
+.totem-print-readonlyField {
+  gap: 8px !important;
+}
+
+.totem-print-detectedTipo {
+  padding: 14px 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: rgba(167, 139, 250, 0.1);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #e9d5ff;
+}
+
+.totem-print-priceTotal {
+  padding: 14px 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid rgba(74, 98, 184, 0.45);
+  background: rgba(74, 98, 184, 0.12);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #8fa1e2;
+}
+
+.totem-print-priceLine {
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.85);
+  margin-top: 0.35rem;
+  line-height: 1.35;
+}
+
+.totem-print-fileOk {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.totem-print-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.totem-print-grid input,
+.totem-print-grid select,
+.totem-print-grid textarea,
+.totem-print-origenBlock input,
+.totem-print-origenBlock select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  min-height: 58px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line-bright);
+  background: rgba(8, 10, 20, 0.8);
+  color: var(--totem-text);
+  font-size: 1.12rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.totem-print-desc {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.4;
+  font-family: inherit;
+}
+
+.totem-print-nombreWrap {
+  position: relative;
+  z-index: 5;
+  overflow: visible;
+}
+
+.totem-print-nombreWrap > input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  min-height: 58px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line-bright);
+  background: rgba(8, 10, 20, 0.8);
+  color: var(--totem-text);
+  font-size: 1.12rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.totem-print-nombreHint {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--totem-text-muted);
+}
+
+.totem-print-input--matched {
+  border-color: rgba(74, 222, 128, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 2px rgba(74, 222, 128, 0.15) !important;
+}
+
+.totem-print-clienteOk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.16), rgba(22, 163, 74, 0.08));
+  color: #bbf7d0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.totem-print-clienteOk__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(74, 222, 128, 0.25);
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #86efac;
+}
+
+.totem-print-clienteOk strong {
+  color: #ecfccb;
+}
+
+.totem-print-suggest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  max-height: min(280px, 40vh);
+  overflow-y: auto;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line-bright);
+  background: linear-gradient(180deg, rgba(18, 22, 38, 0.98) 0%, rgba(10, 12, 22, 0.99) 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Evitar que la grilla/tarjeta recorten el menú de clientes */
+.totem-print-body--stack,
+.totem-print-body--stack .totem-print-grid,
+.totem-print-card {
+  overflow: visible;
+}
+
+.totem-print-suggest li + li {
+  margin-top: 4px;
+}
+
+.totem-print-suggestBtn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--totem-radius-md);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--totem-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.totem-print-suggestBtn:hover {
+  background: rgba(127, 148, 222, 0.12);
+  border-color: rgba(127, 148, 222, 0.35);
+}
+
+.totem-print-suggestTitle {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.totem-print-suggestMeta {
+  font-size: 0.82rem;
+  color: var(--totem-text-muted);
+  font-weight: 600;
+}
+
+.totem-print-origenBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 8px;
+  border-radius: var(--totem-radius-lg);
+  transition: box-shadow 0.3s ease;
+}
+
+.totem-print-origenBlock--pulse {
+  box-shadow: 0 0 0 3px rgba(127, 148, 222, 0.45);
+}
+
+.totem-print-origenBlock > label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.totem-print-origenFieldLabel {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.totem-print-origenTabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.totem-print-origenTab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid var(--totem-line-bright);
+  background: rgba(8, 10, 20, 0.6);
+  color: var(--totem-text-soft);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 92px;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.totem-print-origenTab:hover {
+  background: var(--totem-glass-hover);
+  transform: translateY(-1px);
+}
+
+.totem-print-origenTab.is-active {
+  border-color: rgba(127, 148, 222, 0.7);
+  background: linear-gradient(135deg, rgba(127, 148, 222, 0.28), rgba(74, 98, 184, 0.14));
+  color: #f1f3fb;
+  box-shadow: 0 10px 28px rgba(74, 98, 184, 0.2);
+}
+
+.totem-print-origenPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--totem-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.totem-print-origenPanel--wa {
+  border-color: rgba(52, 211, 153, 0.25);
+  background: linear-gradient(145deg, rgba(52, 211, 153, 0.08), rgba(8, 10, 20, 0.5));
+}
+
+.totem-print-origenPanel--email {
+  border-color: rgba(56, 189, 248, 0.28);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.1), rgba(8, 10, 20, 0.5));
+}
+
+.totem-print-origenLead {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--totem-text-soft);
+  line-height: 1.45;
+}
+
+.totem-print-origenLabel {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--totem-text-soft);
+}
+
+.totem-print-waRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.totem-print-qr {
+  border-radius: 16px;
+  border: 3px solid #fff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.totem-print-qrFallback {
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--totem-text-muted);
+  font-weight: 700;
+}
+
+.totem-print-waAside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.totem-print-waNum {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.totem-print-waLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: var(--totem-radius-md);
+  font-weight: 800;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #052e16;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.totem-print-waLink:hover {
+  filter: brightness(1.06);
+}
+
+.totem-print-waHint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--totem-text-muted);
+  line-height: 1.45;
+  max-width: 42ch;
+}
+
+.totem-print-emailAddr {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.totem-print-emailLink {
+  color: #7dd3fc;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.totem-print-emailLink:hover {
+  text-decoration: underline;
+}
+
+.totem-print-fileLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.totem-print-fileList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.totem-print-fileList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.totem-print-fileList__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.totem-print-fileList__remove {
+  flex: none;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.35);
+  color: #fecaca;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.totem-print-fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.totem-print-addFileBtn {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.18);
+  color: #e0f2fe;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.totem-print-addFileBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.totem-print-addFileBtn--block {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.totem-print-driveAdd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.totem-print-driveAdd input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.totem-print-fileInput {
+  padding: 12px !important;
+  cursor: pointer;
+}
+
+.totem-print-origenPanel--qr {
+  border-color: rgba(167, 139, 250, 0.35);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.12), rgba(8, 10, 20, 0.5));
+}
+
+.totem-print-qrError {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--totem-radius-md);
+  background: rgba(127, 29, 29, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-weight: 600;
+}
+
+.totem-print-waLink--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--totem-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.totem-print-span2 {
+  grid-column: span 2;
+}
+
+.totem-print-error {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--totem-radius-md);
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(69, 10, 10, 0.45));
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  font-weight: 600;
+}
+
+.totem-print-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.totem-print-actions--tablet {
+  justify-content: stretch;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  margin-top: 16px;
+  padding: 14px 0 4px;
+  background: linear-gradient(180deg, transparent, rgba(22, 24, 38, 0.96) 22%);
+}
+
+.totem-print-actions--tablet .totem-print-secondary,
+.totem-print-actions--tablet .totem-print-primary {
+  flex: 1;
+}
+
+.totem-print-secondary {
+  border: 1px solid var(--totem-line-bright);
+  border-radius: var(--totem-radius-lg);
+  background: var(--totem-glass);
+  color: var(--totem-text);
+  padding: 16px 22px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 64px;
+  font-size: 1.15rem;
+}
+
+.totem-print-datosFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.totem-print-datosFoot .totem-print-clienteOk {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+.totem-print-datosFoot__spacer {
+  flex: 1 1 auto;
+}
+
+.totem-print-datosFoot .totem-print-clearBtn {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.totem-print-clearBtn {
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: var(--totem-radius-md);
+  background: rgba(127, 29, 29, 0.25);
+  color: #fecaca;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.totem-print-clearBtn:hover {
+  background: rgba(153, 27, 27, 0.45);
+  border-color: rgba(252, 165, 165, 0.55);
+}
+
+.totem-print-clearBtn--block {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.totem-print-primary {
+  border: none;
+  border-radius: var(--totem-radius-lg);
+  background: linear-gradient(135deg, var(--totem-orange) 0%, var(--totem-orange-hot) 50%, var(--totem-orange-deep) 100%);
+  color: var(--totem-cta-text);
+  padding: 16px 24px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 64px;
+  font-size: 1.2rem;
+  box-shadow: 0 12px 36px rgba(74, 98, 184, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.totem-print-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(74, 98, 184, 0.4);
+}
+
+.totem-print-card--done {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: linear-gradient(165deg, rgba(52, 211, 153, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: 0 22px 60px rgba(16, 185, 129, 0.12);
+}
+
+.totem-print-success {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.totem-print-hint {
+  color: var(--totem-text-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .totem-print-header {
+    flex-wrap: wrap;
+  }
+
+  .totem-print-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .totem-print-origenTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .totem-print-body--split {
+    grid-template-columns: 1fr;
+  }
+
+  .totem-print-sideCol {
+    position: static;
+    order: -1;
+  }
+
+  .totem-print-grid {
+    grid-template-columns: 1fr;
+  }
+  .totem-print-span2 {
+    grid-column: auto;
+  }
+}
+
+.totem-print-page--tablet {
+  --totem-kiosk-fondo-velo: 0.52;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(74, 98, 184, 0.42), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(14, 165, 233, 0.38), transparent 52%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(168, 85, 247, 0.32), transparent 55%),
+    linear-gradient(
+      rgba(20, 16, 42, var(--totem-kiosk-fondo-velo)),
+      rgba(12, 18, 36, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+}
+
+.totem-print-page--tablet .totem-print-header {
+  background: linear-gradient(90deg, rgba(74, 98, 184, 0.22), rgba(14, 165, 233, 0.16), rgba(168, 85, 247, 0.2));
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.totem-print-page--tablet .totem-print-back {
+  background: linear-gradient(135deg, #7f94de, #4a62b8);
+  border: none;
+  color: #0a0d18;
+}
+
+.totem-print-step--datos.is-current {
+  border-color: #7f94de;
+  background: linear-gradient(135deg, #4a62b8, #30489e);
+  color: #f1f3fb;
+  box-shadow: 0 12px 28px rgba(74, 98, 184, 0.4);
+}
+
+.totem-print-step--archivo.is-current {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  color: #f0f9ff;
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.4);
+}
+
+.totem-print-step--opciones.is-current {
+  border-color: #34d399;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ecfdf5;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+}
+
+.totem-print-step--pay.is-current {
+  border-color: #f472b6;
+  background: linear-gradient(135deg, #d946ef, #7c3aed);
+  color: #fdf4ff;
+  box-shadow: 0 12px 28px rgba(168, 85, 247, 0.4);
+}
+
+.totem-print-step--datos.is-done:not(.is-current) { border-color: rgba(127, 148, 222, 0.45); color: #bbc6ed; }
+.totem-print-step--archivo.is-done:not(.is-current) { border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+.totem-print-step--opciones.is-done:not(.is-current) { border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+
+.totem-print-page--tablet .totem-print-card {
+  width: min(1280px, 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  background:
+    linear-gradient(160deg, rgba(74, 98, 184, 0.14), transparent 36%),
+    linear-gradient(320deg, rgba(14, 165, 233, 0.12), transparent 40%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.1) 0%, rgba(8, 10, 28, 0.55) 100%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+.totem-print-page--tablet .totem-print-guideAside {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.totem-print-stageLead--datos strong { color: #8fa1e2; }
+.totem-print-stageLead--archivo strong { color: #7dd3fc; }
+.totem-print-stageLead--opciones strong { color: #6ee7b7; }
+
+.totem-print-origenBlock--qrOnly {
+  padding: 6px 0 0;
+}
+
+.totem-print-origenPanel--qr {
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.28), transparent 42%),
+    radial-gradient(circle at 90% 80%, rgba(244, 114, 182, 0.22), transparent 46%),
+    linear-gradient(145deg, rgba(14, 165, 233, 0.16), rgba(8, 10, 20, 0.55));
+  padding: 22px;
+}
+
+.totem-print-qrBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe600, #7f94de);
+  color: #1c1200;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.totem-print-page--tablet .totem-print-qr {
+  width: min(280px, 42vw);
+  height: auto;
+  border: 6px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.45), 0 18px 40px rgba(14, 165, 233, 0.35);
+}
+
+.totem-print-page--tablet .totem-print-qrFallback {
+  width: 280px;
+  height: 280px;
+}
+
+.totem-print-page--tablet .totem-print-origenLead {
+  font-size: 1.12rem;
+  color: #f8fafc;
+}
+
+.totem-print-page--tablet .totem-print-fileOk {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #052e16;
+  font-weight: 800;
+}
+
+.totem-print-page--tablet .totem-print-priceTotal {
+  padding: 18px 20px;
+  font-size: 1.7rem;
+  border: none;
+  background: linear-gradient(135deg, #ffe600, #f59e0b);
+  color: #1c1400;
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.35);
+}
+
+.totem-print-page--tablet .totem-print-clienteOk {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(8, 10, 20, 0.35));
+}
+
+.totem-print-page--tablet .totem-print-grid input,
+.totem-print-page--tablet .totem-print-grid select,
+.totem-print-page--tablet .totem-print-grid textarea,
+.totem-print-page--tablet .totem-print-nombreWrap > input {
+  border-color: rgba(125, 211, 252, 0.35);
+  background: rgba(8, 16, 36, 0.78);
+}
+
+.totem-print-page--tablet .totem-print-datosPanel {
+  width: min(480px, 100%);
+  margin-top: 12px;
+}
+
+.totem-print-page--tablet .totem-print-datosPanel .totem-print-nombreWrap > input {
+  min-height: 56px;
+  font-size: 1.2rem;
+}
+
+.totem-print-page--tablet .totem-print-secondary {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  border: none;
+  color: #042f4a;
+}
+
+.totem-print-page--tablet .totem-print-primary {
+  background: linear-gradient(135deg, #ffe600, #4a62b8 55%, #4a62b8);
+  color: #0a0d18;
+  box-shadow: 0 14px 36px rgba(74, 98, 184, 0.45);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Pulido visual del tótem de impresión: mismo look, más fluido
+   (movimiento suave, botones táctiles, foco y feedback al tocar)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes tpp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tpp-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tpp-sheen {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.totem-print-card {
+  animation: tpp-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Al cambiar de paso, el contenido entra en cascada */
+.totem-print-grid > *,
+.totem-print-sideCol > * {
+  animation: tpp-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.totem-print-grid > *:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.totem-print-grid > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.totem-print-grid > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.totem-print-grid > *:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.totem-print-grid > *:nth-child(n + 6) {
+  animation-delay: 0.2s;
+}
+.totem-print-sideCol > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.totem-print-guideCase {
+  animation: tpp-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.totem-print-guideCase:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.totem-print-guideCase:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.totem-print-guideCase:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+/* Barra de pasos */
+.totem-print-step {
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.totem-print-step.is-current {
+  transform: translateY(-1px);
+}
+
+.totem-print-step.is-current .totem-print-step__n {
+  animation: tpp-pop 0.4s ease both;
+}
+
+/* Botones grandes y táctiles, con feedback al tocar */
+.totem-print-primary,
+.totem-print-secondary,
+.totem-print-back,
+.totem-print-addFileBtn,
+.totem-print-clearBtn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.totem-print-primary:active,
+.totem-print-secondary:active,
+.totem-print-back:active,
+.totem-print-addFileBtn:active,
+.totem-print-clearBtn:active {
+  transform: scale(0.97);
+}
+
+.totem-print-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.totem-print-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.totem-print-primary:hover::after,
+.totem-print-primary:focus-visible::after {
+  animation: tpp-sheen 0.9s ease;
+}
+
+.totem-print-primary:focus-visible,
+.totem-print-secondary:focus-visible,
+.totem-print-back:focus-visible,
+.totem-print-grid input:focus-visible,
+.totem-print-grid select:focus-visible,
+.totem-print-grid textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--totem-focus);
+}
+
+.totem-print-grid input,
+.totem-print-grid select,
+.totem-print-grid textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.totem-print-grid input:focus,
+.totem-print-grid select:focus,
+.totem-print-grid textarea:focus {
+  border-color: var(--totem-orange);
+}
+
+/* Precio y archivos recibidos */
+.totem-print-priceTotal {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.totem-print-priceLine {
+  padding-left: 2px;
+}
+
+.totem-print-fileList li {
+  animation: tpp-rise 0.35s ease both;
+}
+
+.totem-print-fileOk {
+  animation: tpp-pop 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .totem-print-card,
+  .totem-print-grid > *,
+  .totem-print-sideCol > *,
+  .totem-print-guideCase,
+  .totem-print-fileList li,
+  .totem-print-fileOk,
+  .totem-print-step.is-current .totem-print-step__n {
+    animation: none;
+  }
+  .totem-print-primary:hover::after,
+  .totem-print-primary:focus-visible::after {
+    animation: none;
+  }
+}
+
+/* La tarjeta crece con su contenido (en pantallas angostas el contenido desbordaba el fondo de la tarjeta) */
+.totem-print-main {
+  align-items: flex-start;
+}
+
+.totem-print-card {
+  min-height: 100%;
+  box-sizing: border-box;
+}

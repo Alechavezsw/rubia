@@ -1,0 +1,944 @@
+.facial-clock {
+  --fc-cyan: 34, 211, 238;
+  --fc-orange: #4a62b8;
+  --fc-ok: 52, 211, 153;
+  --fc-err: 251, 113, 133;
+  --fc-bg: #040711;
+  --fc-panel: #070c18;
+  --fc-border: rgba(34, 211, 238, 0.16);
+  --fc-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fc-display: 'Orbitron', system-ui, sans-serif;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--fc-panel);
+  border: 1px solid var(--fc-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 60px rgba(34, 211, 238, 0.07);
+}
+
+/* En vertical la columna "side" se disuelve: reloj/controles arriba, cámara al medio, resultado abajo. */
+.facial-clock-side {
+  display: contents;
+}
+
+.facial-clock-top {
+  order: 0;
+}
+
+.facial-clock-stage {
+  order: 1;
+}
+
+.facial-clock-result {
+  order: 2;
+}
+
+/* ───────── Controles ───────── */
+.facial-clock-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 8px;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05), transparent), #050914;
+  border-bottom: 1px solid var(--fc-border);
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.facial-clock-top .hud-clock.facial-clock-hud {
+  width: 100%;
+  --hud-hm: clamp(1.55rem, 5.2vw, 2.15rem);
+  --hud-ring: clamp(38px, 7vw, 48px);
+  padding: 6px 12px 7px;
+  border-radius: 12px;
+  gap: 0;
+}
+
+.facial-clock-top .facial-clock-hud .hud-clock__body {
+  gap: 2px;
+}
+
+.facial-clock-top .facial-clock-hud .hud-clock__top {
+  margin-bottom: 0;
+}
+
+.facial-clock-top .facial-clock-hud .hud-clock__label {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+}
+
+.facial-clock-top .facial-clock-hud .hud-clock__row {
+  gap: 10px;
+}
+
+.facial-clock-top .facial-clock-hud .hud-clock__date {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  padding-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.facial-clock-top__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.facial-clock-top__err {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.facial-clock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.facial-clock-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.facial-clock-btn--cam {
+  flex: 1 1 auto;
+  color: #cffafe;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 6px 10px;
+  font-family: var(--fc-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 9px;
+  min-height: 32px;
+}
+
+.facial-clock-btn--cam-ok {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
+}
+
+.facial-clock-chip {
+  flex: 1 1 170px;
+  order: 3;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--fc-border);
+  background: rgba(2, 6, 14, 0.6);
+  font-family: var(--fc-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.8);
+}
+
+.facial-clock-chip span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facial-clock-chip i {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+  animation: facial-clock-pulse 1.2s ease-in-out infinite;
+}
+
+.facial-clock-chip--ok i {
+  background: rgb(var(--fc-ok));
+  box-shadow: 0 0 8px rgb(var(--fc-ok));
+  animation: none;
+}
+
+.facial-clock-chip--err i {
+  background: rgb(var(--fc-err));
+  box-shadow: 0 0 8px rgb(var(--fc-err));
+  animation: none;
+}
+
+.facial-clock-icon-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--fc-border);
+  background: rgba(34, 211, 238, 0.05);
+  color: #7dd3fc;
+  padding: 5px;
+  border-radius: 9px;
+  cursor: pointer;
+  min-height: 32px;
+  min-width: 32px;
+}
+
+.facial-clock-icon-btn:hover {
+  background: rgba(34, 211, 238, 0.14);
+  color: #e0f7ff;
+}
+
+.facial-clock-btn--marcar {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--fc-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #4a62b8 0%, #4a62b8 45%, #4a62b8 100%);
+  box-shadow:
+    0 6px 16px rgba(74, 98, 184, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.facial-clock-btn--marcar:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Listo para marcar: halo que respira y un destello que cruza el botón. */
+.facial-clock-btn--ready {
+  animation: facial-clock-glow 2.2s ease-in-out infinite;
+}
+
+.facial-clock-btn--ready::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  left: -50%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-18deg);
+  animation: facial-clock-sheen 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .facial-clock-btn--marcar {
+    min-height: 38px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ───────── Cámara / visor ───────── */
+.facial-clock-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(34, 211, 238, 0.07), transparent 70%), var(--fc-bg);
+  position: relative;
+}
+
+.facial-clock-viewport {
+  --fc-accent: var(--fc-cyan);
+  position: relative;
+  /* Visor grande: llena el stage con tope amplio. */
+  height: 100%;
+  width: min(100%, calc(100% * 3 / 4));
+  max-width: min(100%, 760px);
+  max-height: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  contain: layout paint;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.35s ease;
+}
+
+.facial-clock-viewport--ok-fade {
+  --fc-accent: var(--fc-cyan);
+  border-color: rgba(var(--fc-cyan), 0.45);
+  box-shadow: 0 0 0 1px rgba(var(--fc-cyan), 0.12), 0 0 48px rgba(var(--fc-cyan), 0.16);
+}
+
+.facial-clock-viewport--live {
+  border-color: rgba(var(--fc-accent), 0.45);
+  box-shadow: 0 0 0 1px rgba(var(--fc-accent), 0.12), 0 0 48px rgba(var(--fc-accent), 0.16);
+}
+
+.facial-clock-viewport--scan {
+  border-color: rgba(var(--fc-accent), 0.85);
+  box-shadow: 0 0 0 1px rgba(var(--fc-accent), 0.3), 0 0 64px rgba(var(--fc-accent), 0.32);
+}
+
+.facial-clock-viewport--ok {
+  --fc-accent: var(--fc-ok);
+  border-color: rgba(var(--fc-accent), 0.7);
+  box-shadow: 0 0 0 1px rgba(var(--fc-accent), 0.25), 0 0 64px rgba(var(--fc-accent), 0.3);
+}
+
+.facial-clock-viewport--fail {
+  --fc-accent: var(--fc-err);
+  border-color: rgba(var(--fc-accent), 0.7);
+  box-shadow: 0 0 0 1px rgba(var(--fc-accent), 0.25), 0 0 64px rgba(var(--fc-accent), 0.28);
+}
+
+.facial-clock-viewport--err {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.facial-clock-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: #0f172a;
+}
+
+/* Rejilla tenue hacia los bordes: no tapa la cara. */
+.facial-clock-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(var(--fc-accent), 0.1) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgba(var(--fc-accent), 0.1) 1px, transparent 1px) 0 0 / 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 50%, transparent 55%, #000 100%);
+}
+
+.facial-clock-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 22%, transparent 72%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.facial-clock-reticle {
+  position: relative;
+  width: min(62%, 230px);
+  aspect-ratio: 3 / 4;
+}
+
+.facial-clock-oval {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(var(--fc-accent), 0.85);
+  box-shadow: 0 0 18px rgba(var(--fc-accent), 0.45), inset 0 0 30px rgba(var(--fc-accent), 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.facial-clock-viewport--scan .facial-clock-oval {
+  animation: facial-clock-breathe 0.9s ease-in-out infinite;
+}
+
+/* Haz de escaneo: barre el óvalo de arriba a abajo. */
+.facial-clock-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -38%;
+  height: 38%;
+  display: none;
+  background: linear-gradient(180deg, transparent, rgba(var(--fc-accent), 0.32));
+  border-bottom: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 14px rgba(var(--fc-accent), 0.95), 0 6px 28px rgba(var(--fc-accent), 0.55);
+}
+
+.facial-clock-viewport--live .facial-clock-scanline {
+  display: block;
+  animation: facial-clock-scan 3.8s ease-in-out infinite;
+}
+
+.facial-clock-viewport--scan .facial-clock-scanline {
+  display: block;
+  animation: facial-clock-scan 1s linear infinite;
+}
+
+.facial-clock-viewport--ok .facial-clock-scanline,
+.facial-clock-viewport--fail .facial-clock-scanline {
+  display: none;
+}
+
+/* Aros de puntos que "caminan" alrededor del óvalo. */
+.facial-clock-reticle__svg {
+  position: absolute;
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  overflow: visible;
+}
+
+.facial-clock-ring {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: rgba(var(--fc-accent), 0.6);
+  stroke-width: 1.5;
+}
+
+.facial-clock-ring--a {
+  stroke-dasharray: 10 8;
+  animation: facial-clock-march 2.4s linear infinite;
+}
+
+.facial-clock-ring--b {
+  stroke: rgba(var(--fc-accent), 0.28);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+  animation: facial-clock-march 3.2s linear infinite reverse;
+}
+
+.facial-clock-viewport--scan .facial-clock-ring--a {
+  animation-duration: 0.7s;
+}
+
+.facial-clock-tick {
+  position: absolute;
+  background: rgba(var(--fc-accent), 0.95);
+  box-shadow: 0 0 8px rgba(var(--fc-accent), 0.9);
+}
+
+.facial-clock-tick--t,
+.facial-clock-tick--b {
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  transform: translateX(-50%);
+}
+
+.facial-clock-tick--t {
+  top: -30px;
+}
+
+.facial-clock-tick--b {
+  bottom: -30px;
+}
+
+.facial-clock-tick--l,
+.facial-clock-tick--r {
+  top: 50%;
+  height: 2px;
+  width: 20px;
+  transform: translateY(-50%);
+}
+
+.facial-clock-tick--l {
+  left: -30px;
+}
+
+.facial-clock-tick--r {
+  right: -30px;
+}
+
+/* Sello de resultado en el centro del óvalo. */
+.facial-clock-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--fc-accent));
+  filter: drop-shadow(0 0 14px rgba(var(--fc-accent), 0.9));
+  animation: facial-clock-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.facial-clock-guide {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 56px);
+  font-family: var(--fc-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #d3f9ff;
+  background: rgba(3, 8, 18, 0.72);
+  border: 1px solid rgba(var(--fc-accent), 0.45);
+  box-shadow: 0 0 14px rgba(var(--fc-accent), 0.2);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Esquinas tipo mira en el visor. */
+.facial-clock-brackets {
+  --k: rgb(var(--fc-accent));
+  position: absolute;
+  inset: 10px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(var(--k), var(--k)) 0 0 / 24px 2px no-repeat,
+    linear-gradient(var(--k), var(--k)) 0 0 / 2px 24px no-repeat,
+    linear-gradient(var(--k), var(--k)) 100% 0 / 24px 2px no-repeat,
+    linear-gradient(var(--k), var(--k)) 100% 0 / 2px 24px no-repeat,
+    linear-gradient(var(--k), var(--k)) 0 100% / 24px 2px no-repeat,
+    linear-gradient(var(--k), var(--k)) 0 100% / 2px 24px no-repeat,
+    linear-gradient(var(--k), var(--k)) 100% 100% / 24px 2px no-repeat,
+    linear-gradient(var(--k), var(--k)) 100% 100% / 2px 24px no-repeat;
+  filter: drop-shadow(0 0 5px rgba(var(--fc-accent), 0.8));
+}
+
+.facial-clock-badges {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.facial-clock-badge {
+  font-family: var(--fc-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.facial-clock-badge--pause {
+  background: rgba(217, 119, 6, 0.92);
+}
+
+.facial-clock-badge--scan {
+  background: rgba(8, 145, 178, 0.92);
+  animation: facial-clock-pulse 1.2s ease-in-out infinite;
+}
+
+.facial-clock-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(3, 7, 16, 0.9);
+  color: #cffafe;
+  text-align: center;
+  padding: 16px;
+}
+
+.facial-clock-busy p {
+  margin: 0;
+  font-family: var(--fc-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.facial-clock-spin {
+  color: rgb(var(--fc-cyan));
+  animation: facial-clock-spin 0.9s linear infinite;
+}
+
+.facial-clock-empty {
+  width: min(420px, 100%);
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.facial-clock-empty--err {
+  background: rgba(127, 29, 29, 0.25);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.facial-clock-empty--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgba(8, 12, 24, 0.9);
+  pointer-events: none;
+}
+
+.facial-clock-empty h3 {
+  margin: 0;
+  font-family: var(--fc-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fecaca;
+}
+
+.facial-clock-empty p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.95;
+}
+
+/* ───────── Resultado ───────── */
+.facial-clock-result {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px 9px;
+  border-top: 1px solid var(--fc-border);
+  background: #050914;
+  overflow: hidden;
+  animation: facial-clock-rise 0.4s ease-out both;
+}
+
+.facial-clock-result::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgb(var(--fc-ok));
+  box-shadow: 0 0 14px rgb(var(--fc-ok));
+}
+
+.facial-clock-result--ok {
+  border-top-color: rgba(var(--fc-ok), 0.4);
+  background: radial-gradient(120% 180% at 0% 0%, rgba(var(--fc-ok), 0.16), transparent 62%), #050914;
+}
+
+.facial-clock-result--err {
+  border-top-color: rgba(var(--fc-err), 0.4);
+  background: radial-gradient(120% 180% at 0% 0%, rgba(var(--fc-err), 0.16), transparent 62%), #050914;
+}
+
+.facial-clock-result--err::before {
+  background: rgb(var(--fc-err));
+  box-shadow: 0 0 14px rgb(var(--fc-err));
+}
+
+.facial-clock-result-photo {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.facial-clock-result-photo img,
+.facial-clock-result-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid rgba(var(--fc-ok), 0.7);
+  box-shadow: 0 0 12px rgba(var(--fc-ok), 0.3);
+}
+
+.facial-clock-result-fallback {
+  display: grid;
+  place-items: center;
+  background: rgba(var(--fc-ok), 0.16);
+  color: rgb(var(--fc-ok));
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.facial-clock-result-check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 2px solid #050914;
+}
+
+.facial-clock-result-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: rgb(var(--fc-err));
+  background: rgba(var(--fc-err), 0.12);
+  border: 1px solid rgba(var(--fc-err), 0.3);
+  flex-shrink: 0;
+}
+
+.facial-clock-result-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.facial-clock-result-text h3 {
+  margin: 6px 0 3px;
+  font-family: var(--fc-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+}
+
+.facial-clock-result-text p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.facial-clock-pill {
+  display: inline-block;
+  font-family: var(--fc-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--fc-ok));
+  background: rgba(var(--fc-ok), 0.12);
+  border: 1px solid rgba(var(--fc-ok), 0.35);
+  border-radius: 8px;
+  padding: 2px 9px;
+}
+
+.facial-clock-pill--err {
+  color: rgb(var(--fc-err));
+  background: rgba(var(--fc-err), 0.12);
+  border-color: rgba(var(--fc-err), 0.35);
+}
+
+.facial-clock-late {
+  color: #fbbf24 !important;
+  font-weight: 700;
+  margin-top: 4px !important;
+}
+
+.facial-clock-msg {
+  margin-top: 4px !important;
+  color: #cbd5e1 !important;
+}
+
+/* Barra de confianza del reconocimiento. */
+.facial-clock-conf {
+  margin-top: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.facial-clock-conf span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(var(--fc-cyan)), rgb(var(--fc-ok)));
+  box-shadow: 0 0 10px rgba(var(--fc-ok), 0.8);
+  animation: facial-clock-fill 0.8s ease-out both;
+}
+
+/* ───────── Animaciones ───────── */
+@keyframes facial-clock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes facial-clock-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes facial-clock-scan {
+  from {
+    top: -38%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes facial-clock-march {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes facial-clock-breathe {
+  50% {
+    box-shadow: 0 0 34px rgba(var(--fc-accent), 0.85), inset 0 0 44px rgba(var(--fc-accent), 0.4);
+  }
+}
+
+@keyframes facial-clock-glow {
+  50% {
+    box-shadow:
+      0 8px 34px rgba(74, 98, 184, 0.7),
+      0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  }
+}
+
+@keyframes facial-clock-sheen {
+  0%,
+  55% {
+    left: -50%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes facial-clock-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes facial-clock-rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes facial-clock-fill {
+  from {
+    width: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facial-clock-ring,
+  .facial-clock-scanline,
+  .facial-clock-oval,
+  .facial-clock-btn--ready,
+  .facial-clock-btn--ready::after,
+  .facial-clock-stamp,
+  .facial-clock-result,
+  .facial-clock-conf span,
+  .facial-clock-chip i {
+    animation: none !important;
+  }
+}
+
+/* ───────── Tablet apaisada: columna de control a la izquierda, cámara grande a la derecha ───────── */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .facial-clock {
+    flex-direction: row;
+  }
+
+  .facial-clock-side {
+    display: flex;
+    flex-direction: column;
+    width: clamp(280px, 26vw, 340px);
+    flex-shrink: 0;
+    min-height: 0;
+    border-right: 1px solid var(--fc-border);
+    background: #050914;
+  }
+
+  .facial-clock-top {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 8px 8px;
+    border-bottom: none;
+  }
+
+  .facial-clock-top .hud-clock.facial-clock-hud {
+    --hud-hm: clamp(1.45rem, 2.4vw, 1.95rem);
+    --hud-ring: clamp(36px, 4.2vw, 46px);
+  }
+
+  .facial-clock-result {
+    border-top: 1px solid var(--fc-border);
+  }
+
+  .facial-clock-stage {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .facial-clock-viewport {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .facial-clock-stage {
+    min-height: 0;
+  }
+
+  .facial-clock-top {
+    padding: 10px 12px 10px;
+    gap: 8px;
+  }
+
+  .facial-clock-btn--marcar {
+    min-height: 36px;
+    font-size: 0.78rem;
+  }
+}

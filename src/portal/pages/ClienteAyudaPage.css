@@ -1,0 +1,77 @@
+.cliente-ayuda-section-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cliente-text);
+  text-align: center;
+}
+
+.cliente-ayuda-tools {
+  margin-bottom: 0.5rem;
+}
+
+.cliente-ayuda-lead {
+  margin: 0 0 1.75rem;
+  color: var(--cliente-muted);
+  line-height: 1.6;
+  font-size: 0.98rem;
+  text-align: center;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cliente-ayuda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.cliente-ayuda-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.35rem;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+.cliente-ayuda-card-icon {
+  margin-bottom: 0.35rem;
+}
+
+.cliente-ayuda-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--cliente-text);
+}
+
+.cliente-ayuda-external {
+  color: var(--cliente-muted);
+  flex-shrink: 0;
+}
+
+.cliente-ayuda-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cliente-muted);
+  line-height: 1.5;
+}
+
+.cliente-ayuda-card-hint {
+  font-size: 0.82rem !important;
+  font-style: italic;
+  color: var(--cliente-brand) !important;
+  opacity: 0.9;
+}
+
+.cliente-ayuda-card:hover h3 {
+  color: var(--cliente-brand);
+}

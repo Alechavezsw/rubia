@@ -1,0 +1,291 @@
+@import './totemAutogestionTheme.css';
+
+.totem-auto-page {
+  position: relative;
+  overflow-x: hidden;
+  color: var(--totem-text);
+  padding: clamp(20px, 4vw, 36px);
+  box-sizing: border-box;
+  --totem-kiosk-fondo-velo: 0.7;
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 0%, rgba(74, 98, 184, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(
+      rgba(31, 34, 51, var(--totem-kiosk-fondo-velo)),
+      rgba(22, 24, 38, var(--totem-kiosk-fondo-velo))
+    ),
+    url('/fondos/rubia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: scroll, scroll, scroll, fixed;
+}
+
+@media (max-width: 900px) {
+  .totem-auto-page {
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, 420px auto;
+    background-attachment: scroll;
+  }
+}
+
+.totem-auto-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  padding: clamp(16px, 2.5vw, 22px) clamp(18px, 3vw, 26px);
+  border-radius: var(--totem-radius-xl);
+  border: 1px solid var(--totem-line);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--totem-shadow-drop);
+}
+
+.totem-auto-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 22px);
+}
+
+.totem-auto-logo-ring {
+  flex-shrink: 0;
+  width: clamp(72px, 11vw, 88px);
+  height: clamp(72px, 11vw, 88px);
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--totem-line-bright);
+  box-shadow: 0 0 0 1px rgba(127, 148, 222, 0.12), 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.totem-auto-logo-ring img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+.totem-auto-kicker {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--totem-orange);
+}
+
+.totem-auto-brand h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(105deg, #fff 0%, rgba(226, 232, 240, 0.88) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.totem-auto-brand p {
+  margin: 10px 0 0;
+  color: var(--totem-text-soft);
+  font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+  line-height: 1.45;
+  max-width: 52ch;
+}
+
+.totem-auto-idle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: var(--totem-radius-pill);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(15, 23, 42, 0.65));
+  color: rgba(220, 252, 231, 0.95);
+  min-width: 188px;
+  text-align: right;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.totem-auto-main {
+  width: 100%;
+}
+
+.totem-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+/* El slot lo mueve motion (salto periódico); la tarjeta llena el hueco de la grilla. */
+.totem-auto-slot {
+  display: flex;
+  min-width: 0;
+}
+
+.totem-auto-tile {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--totem-radius-xl);
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  min-height: clamp(220px, 28vh, 280px);
+  border: 1px solid transparent;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.12) 100%)
+      padding-box,
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04)) border-box;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  /* transform lo anima motion: una transición CSS acá lo haría "arrastrar". */
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.totem-auto-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.08), transparent 55%);
+  pointer-events: none;
+}
+
+.totem-auto-tile:hover {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.totem-auto-tile:hover::after {
+  opacity: 1;
+}
+
+/* Flecha "entrar" en la esquina; la empuja motion hacia la derecha. */
+.totem-auto-go {
+  position: absolute;
+  right: clamp(18px, 2.4vw, 26px);
+  bottom: clamp(18px, 2.4vw, 26px);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.totem-auto-go svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Banda de brillo que cruza la tarjeta de tanto en tanto. */
+.totem-auto-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+}
+
+.totem-auto-ico {
+  display: inline-block;
+}
+
+.totem-auto-ico-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.totem-auto-ico-ring--blue {
+  background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.35), rgba(14, 116, 144, 0.15));
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.2);
+}
+
+.totem-auto-ico-ring--emerald {
+  background: radial-gradient(circle at 30% 25%, rgba(52, 211, 153, 0.35), rgba(5, 46, 22, 0.2));
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.18);
+}
+
+.totem-auto-ico-ring--pink {
+  background: radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.38), rgba(131, 24, 67, 0.18));
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.2);
+}
+
+.totem-auto-ico {
+  font-size: 1.85rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.totem-auto-title {
+  font-size: clamp(1.28rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.totem-auto-desc {
+  font-size: clamp(0.98rem, 1.5vw, 1.05rem);
+  line-height: 1.45;
+  color: var(--totem-text-soft);
+  max-width: 42ch;
+  /* deja libre la flecha de la esquina */
+  padding-right: 56px;
+}
+
+.totem-auto-tile--op {
+  box-shadow: 0 22px 60px rgba(14, 165, 233, 0.12), 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.totem-auto-tile--catalogo {
+  box-shadow: 0 22px 60px rgba(16, 185, 129, 0.1), 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.totem-auto-tile--print {
+  box-shadow: 0 22px 60px rgba(236, 72, 153, 0.1), 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.totem-auto-footer {
+  width: 100%;
+  margin-top: clamp(24px, 4vw, 36px);
+  padding: clamp(18px, 3vw, 26px) clamp(12px, 2vw, 8px) clamp(8px, 1.5vw, 12px);
+  box-sizing: border-box;
+  border-radius: var(--totem-radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(ellipse 90% 120% at 50% 100%, rgba(127, 148, 222, 0.09), transparent 55%),
+    radial-gradient(ellipse 70% 80% at 20% 0%, rgba(56, 189, 248, 0.06), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.12) 100%);
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 900px) {
+  .totem-auto-grid {
+    grid-template-columns: 1fr;
+  }
+  .totem-auto-idle {
+    display: none;
+  }
+  .totem-auto-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
