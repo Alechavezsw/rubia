@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import {
-  alertasVehiculo, diasEntre, ETIQUETA_ORIGEN, ETIQUETA_VEHICULO, filtrarVehiculos, formatoFecha, formatoMonto, hoy, margen,
-  nombreVehiculo, nuevoId, TIPOS_VEHICULO, totalGastos, vehiculoVacio, type FiltroVehiculos
+  alertasVehiculo, DIAS_STOCK_QUIETO, diasEnStock, diasEntre, ETIQUETA_ORIGEN, ETIQUETA_VEHICULO, filtrarVehiculos, formatoFecha,
+  formatoMonto, hoy, margen, nivelStock, nombreVehiculo, nuevoId, TIPOS_VEHICULO, totalGastos, vehiculoVacio, type FiltroVehiculos
 } from '../logica'
 import { puedeBorrar, puedeEscribir, puedeVerCostos } from '../permisos'
 import SelectorFotos from '../SelectorFotos'
@@ -19,6 +19,7 @@ export default function VehiculosPage() {
   const [params, setParams] = useSearchParams()
   const [filtro, setFiltro] = useState<FiltroVehiculos>({ condicion: 'usado' })
   const [conAvisos, setConAvisos] = useState(false)
+  const [soloQuietos, setSoloQuietos] = useState(false)
   const [cantidad, setCantidad] = useState(POR_PAGINA)
   const [editando, setEditando] = useState<Borrador | null>(null)
 
@@ -26,8 +27,9 @@ export default function VehiculosPage() {
   const avisos = useMemo(() => new Map(filas.filter((v) => v.estado !== 'vendido' && v.estado !== 'baja').map((v) => [v.id, alertasVehiculo(v)] as const).filter(([, a]) => a.length)), [filas])
   const lista = useMemo(() => {
     const l = filtrarVehiculos(filas, filtro)
-    return conAvisos ? l.filter((v) => avisos.has(v.id)) : l
-  }, [filas, filtro, conAvisos, avisos])
+    return l.filter((v) => (!conAvisos || avisos.has(v.id)) && (!soloQuietos || (diasEnStock(v) ?? 0) >= DIAS_STOCK_QUIETO))
+  }, [filas, filtro, conAvisos, soloQuietos, avisos])
+  const quietos = useMemo(() => filas.filter((v) => (diasEnStock(v) ?? 0) >= DIAS_STOCK_QUIETO).length, [filas])
   const cambiar = (f: FiltroVehiculos) => {
     setFiltro((x) => ({ ...x, ...f }))
     setCantidad(POR_PAGINA)
@@ -58,6 +60,10 @@ export default function VehiculosPage() {
         datos={[
           kpi('preparacion'), kpi('disponible'), kpi('reservado'), kpi('vendido'),
           { label: 'Para revisar', valor: avisos.size, nota: 'precio, km o fotos', activo: conAvisos, onClick: () => { setConAvisos(!conAvisos); cambiar({ condicion: '', estado: '' }) } },
+          {
+            label: `Más de ${DIAS_STOCK_QUIETO} días`, valor: quietos, nota: 'en el salón sin venderse', activo: soloQuietos,
+            onClick: () => { setSoloQuietos(!soloQuietos); cambiar({ condicion: '', estado: '', orden: soloQuietos ? 'recientes' : 'antiguedad' }) }
+          },
           { label: 'Stock en venta', valor: `$ ${Math.round(valor('ARS') / 1e6).toLocaleString('es-AR')} M`, nota: valor('USD') ? `más ${formatoMonto(valor('USD'), 'USD')}` : 'millones de pesos, a precio de lista' }
         ]}
       />
@@ -76,26 +82,38 @@ export default function VehiculosPage() {
           <option value="">Todos los estados</option>{aOpciones(ETIQUETA_VEHICULO).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>
         <select aria-label="Orden" value={filtro.orden ?? 'recientes'} onChange={(e) => cambiar({ orden: e.target.value as FiltroVehiculos['orden'] })}>
-          <option value="recientes">Más recientes</option><option value="precio_asc">Menor precio</option><option value="precio_desc">Mayor precio</option><option value="km_asc">Menos km</option>
+          <option value="recientes">Más recientes</option><option value="precio_asc">Menor precio</option><option value="precio_desc">Mayor precio</option><option value="km_asc">Menos km</option><option value="antiguedad">Más días en stock</option>
         </select>
       </div>
 
       {cargando ? <Vacio>Cargando el stock…</Vacio> : !lista.length ? <Vacio>Ningún vehículo con estos filtros.</Vacio> : (
         <div className="rm-grilla">
-          {lista.slice(0, cantidad).map((v) => (
-            <button key={v.id} type="button" className="rm-auto" onClick={() => abrir(v.id)}>
-              <span className="rm-foto">
-                {v.fotos[0] ? <img src={v.fotos[0]} alt="" loading="lazy" /> : <span className="rm-foto-vacia">Sin fotos</span>}
-                {v.origen !== 'catalogo' && <Chip tono={v.estado}>{ETIQUETA_VEHICULO[v.estado]}</Chip>}
-              </span>
-              <span className="rm-auto-datos">
-                <b>{v.marca} {v.modelo}</b>
-                <small>{[v.anio, v.km != null && `${v.km.toLocaleString('es-AR')} km`, v.dominio, v.origen !== 'propio' && ETIQUETA_ORIGEN[v.origen]].filter(Boolean).join(' · ')}</small>
-                {avisos.get(v.id)?.slice(0, 1).map((a) => <span key={a} className="rm-aviso">{a}</span>)}
-                <strong>{formatoMonto(v.precio, v.moneda)}</strong>
-              </span>
-            </button>
-          ))}
+          {lista.slice(0, cantidad).map((v) => {
+            const dias = diasEnStock(v)
+            const specs = [v.anio, v.km != null && `${v.km.toLocaleString('es-AR')} km`, v.transmision, v.combustible].filter(Boolean)
+            const extra = [v.dominio, v.origen !== 'propio' && ETIQUETA_ORIGEN[v.origen]].filter(Boolean)
+            return (
+              <button key={v.id} type="button" className="rm-auto" onClick={() => abrir(v.id)}>
+                <span className="rm-foto">
+                  {v.fotos[0] ? <img src={v.fotos[0]} alt="" loading="lazy" /> : <span className="rm-foto-vacia">Sin fotos</span>}
+                  {v.origen !== 'catalogo' && <Chip tono={v.estado}>{ETIQUETA_VEHICULO[v.estado]}</Chip>}
+                  {dias != null && (
+                    <span className="rm-dias" data-nivel={nivelStock(dias)} title={`Ingresó hace ${dias} días`}>
+                      {dias} {dias === 1 ? 'día' : 'días'}
+                    </span>
+                  )}
+                  {v.fotos.length > 1 && <span className="rm-cant-fotos">{v.fotos.length} fotos</span>}
+                </span>
+                <span className="rm-auto-datos">
+                  <b>{v.marca} {v.modelo}</b>
+                  {specs.length > 0 && <span className="rm-specs">{specs.map((x) => <i key={String(x)}>{x}</i>)}</span>}
+                  {extra.length > 0 && <small>{extra.join(' · ')}</small>}
+                  {avisos.get(v.id)?.slice(0, 1).map((a) => <span key={a} className="rm-aviso">{a}</span>)}
+                  <strong className="rm-auto-precio">{formatoMonto(v.precio, v.moneda)}</strong>
+                </span>
+              </button>
+            )
+          })}
         </div>
       )}
       {lista.length > cantidad && <button type="button" className="rm-btn rm-mas" onClick={() => setCantidad(cantidad + POR_PAGINA)}>Ver más ({lista.length - cantidad})</button>}
@@ -145,6 +163,9 @@ function Ficha({ v, onCerrar, onEditar }: { v: Vehiculo; onCerrar: () => void; o
               <button type="button" className="rm-btn rm-btn--pri" onClick={() => navigate(`/operaciones?vehiculo=${encodeURIComponent(v.id)}`)}>Nueva operación</button>
             )}
             <button type="button" className="rm-btn" onClick={() => navigate(`/agenda?vehiculo=${encodeURIComponent(v.id)}`)}>Agendar prueba</button>
+            {puedeEscribir('ordenes', sesion.rol) && v.origen !== 'catalogo' && v.estado !== 'vendido' && v.estado !== 'baja' && (
+              <button type="button" className="rm-btn" onClick={() => navigate(`/taller?vehiculo=${encodeURIComponent(v.id)}`)}>Mandar al taller</button>
+            )}
             {edita && <button type="button" className="rm-btn" onClick={onEditar}>Editar</button>}
             {edita && v.estado === 'preparacion' && (
               <button type="button" className="rm-btn" disabled={ocupado} onClick={() => correr(() => guardar('vehiculos', { id: v.id, version: v.version, estado: 'disponible' }, sesion))}>Pasar a disponible</button>

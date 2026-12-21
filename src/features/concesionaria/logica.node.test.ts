@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-  alertasVehiculo, aPublico, cuenta, cuotaFrancesa, diasEntre, estadoVehiculoPara, filtrarVehiculos, impedimento, linkWhatsApp,
+  alertasVehiculo, aPublico, cuenta, cuotaFrancesa, diasEnStock, diasEntre, nivelStock, estadoVehiculoPara, filtrarVehiculos, impedimento, linkWhatsApp,
   margen, resolverPaso, siguienteNumero, sumarDias, vehiculoDesdePermuta, vehiculoVacio
 } from './logica'
 import type { Operacion, Vehiculo } from './tipos'
@@ -129,6 +129,22 @@ describe('varios', () => {
 
 it('la copia del servidor es idéntica', async () => {
   const { readFileSync } = await import('node:fs')
-  for (const f of ['tipos', 'logica', 'permisos'])
+  for (const f of ['tipos', 'logica', 'permisos', 'taller'])
     assert.equal(readFileSync(`api/_lib/concesionaria/${f}.ts`, 'utf8'), readFileSync(`src/features/concesionaria/${f}.ts`, 'utf8'), f)
+})
+
+describe('días en stock', () => {
+  it('cuenta desde el ingreso solo las unidades físicas sin vender', () => {
+    assert.equal(diasEnStock(v({ fecha_ingreso: '2026-10-01' }), '2026-12-21'), 81)
+    assert.equal(diasEnStock(v({ fecha_ingreso: '2026-10-01', estado: 'vendido' }), '2026-12-21'), null)
+    assert.equal(diasEnStock(v({ fecha_ingreso: '2026-10-01', origen: 'catalogo' }), '2026-12-21'), null)
+    assert.equal(diasEnStock(v({ fecha_ingreso: null }), '2026-12-21'), null)
+  })
+  it('marca quieto desde 60 días y crítico desde 90', () => {
+    assert.deepEqual([nivelStock(null), nivelStock(59), nivelStock(60), nivelStock(89), nivelStock(90)], ['', '', 'quieto', 'quieto', 'critico'])
+  })
+  it('ordena por antigüedad con los que no tienen fecha al final', () => {
+    const l = [v({ id: 'a', fecha_ingreso: null }), v({ id: 'b', fecha_ingreso: '2026-11-01' }), v({ id: 'c', fecha_ingreso: '2026-09-01' })]
+    assert.deepEqual(filtrarVehiculos(l, { orden: 'antiguedad' }).map((x) => x.id), ['c', 'b', 'a'])
+  })
 })

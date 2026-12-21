@@ -657,6 +657,13 @@ button:not(:disabled):active {
   filter: brightness(1.12);
 }
 
+/* WhatsApp conserva su verde: el vidrio de .rm-btn lo dejaba blanco con texto blanco. */
+:root .rm-btn--wa {
+  border-color: #1b7f4b;
+  background: #1b7f4b;
+  color: #fff;
+}
+
 /* Indicadores: relojes del tablero. */
 :root .rm-kpi {
   position: relative;
@@ -1312,4 +1319,20 @@ button:not(:disabled):active {
   :root[data-tema] .ventas-page :is(.inicio__kpi, .inicio__panel, .ventas-pipeline__col, .btn-primary, .btn-secondary, .bandeja-ia__btn):hover {
     translate: none;
   }
+}
+
+/* Tarjeta del auto: precio con la tipografía del tema y etiquetas de vidrio. */
+:root .rm-auto-datos .rm-auto-precio {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+:root .rm-specs i {
+  border: 1px solid var(--rm-borde);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+:root .rm-auto:hover .rm-auto-precio {
+  color: var(--racing-red);
 }

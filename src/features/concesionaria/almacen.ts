@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { aPublico, esVisibleEnWeb, nombreVehiculo, nuevoId, resolverPaso, siguienteNumero, vehiculoVacio } from './logica'
 import { prepararGuardado, puedeBorrar, puedeVerCostos, sinCostos } from './permisos'
-import type { Coleccion, Colecciones, Consulta, EntregaPublica, EstadoOperacion, Operacion, Tasacion, Vehiculo, VehiculoPublico } from './tipos'
+import { aPublicoOrden, nuevoCodigo, ordenVacia, pasarOrden, responderPresupuesto, siguienteNumeroOrden } from './taller'
+import type {
+  Coleccion, Colecciones, Consulta, EntregaPublica, EstadoOperacion, EstadoOrden, Operacion, OrdenPublica, OrdenTaller, Tasacion, Vehiculo,
+  VehiculoPublico
+} from './tipos'
 
 /**
  * Datos de la concesionaria. Con Supabase configurado pasan por /api/concesionaria;
@@ -67,7 +71,7 @@ async function agregarDemo<C extends Coleccion>(col: C, fila: Colecciones[C]) {
 }
 
 export function borrarDemo() {
-  for (const c of ['vehiculos', 'operaciones', 'tramites', 'tasaciones', 'consultas', 'agenda'] as const) localStorage.removeItem(CLAVE(c))
+  for (const c of ['vehiculos', 'operaciones', 'tramites', 'tasaciones', 'consultas', 'agenda', 'ordenes'] as const) localStorage.removeItem(CLAVE(c))
   avisar()
 }
 
@@ -112,7 +116,10 @@ export async function guardar<C extends Coleccion>(
     const datos = prepararGuardado(col, anterior, fila, s)
     if (anterior) out = { ...anterior, ...datos, version: anterior.version + 1 }
     else {
-      const extra = col === 'operaciones' ? { estado: 'presupuesto', numero: siguienteNumero(filas as Operacion[]), historial: [], permuta_vehiculo_id: null, tramite_id: null, fecha_entrega: null } : {}
+      const extra =
+        col === 'operaciones' ? { estado: 'presupuesto', numero: siguienteNumero(filas as Operacion[]), historial: [], permuta_vehiculo_id: null, tramite_id: null, fecha_entrega: null }
+        : col === 'ordenes' ? { numero: siguienteNumeroOrden(filas as OrdenTaller[]), codigo: nuevoCodigo(), fecha_entrega: null }
+        : {}
       out = { ...datos, ...extra, id: nuevoId(), creado_en: new Date().toISOString(), version: 1 } as unknown as Colecciones[C]
     }
     escribirDemo(col, i < 0 ? [out, ...filas] : filas.map((x, j) => (j === i ? out : x)))
@@ -149,6 +156,21 @@ export async function avanzar(id: string, destino: EstadoOperacion, s: Sesion): 
     escribirDemo('vehiculos', paso.ingreso ? [paso.ingreso, ...cambiados] : cambiados)
     if (paso.tramite) await agregarDemo('tramites', paso.tramite)
     escribirDemo('operaciones', ops.map((x) => (x.id === id ? out : x)))
+  }
+  avisar()
+  return out
+}
+
+/** Cambio de estado de una orden de taller. */
+export async function pasar(id: string, destino: EstadoOrden, s: Sesion): Promise<OrdenTaller> {
+  let out: OrdenTaller
+  if (!MODO_DEMO) out = (await pedir<{ fila: OrdenTaller }>(API, { accion: 'pasar', id, destino })).fila
+  else {
+    const filas = await leerDemo('ordenes')
+    const o = filas.find((x) => x.id === id)
+    if (!o) throw new Error('Esa orden ya no existe.')
+    out = { ...pasarOrden(o, destino, s.quien), version: o.version + 1 }
+    escribirDemo('ordenes', filas.map((x) => (x.id === id ? out : x)))
   }
   avisar()
   return out
@@ -234,4 +256,40 @@ export async function enviarTasacion(t: TasacionWeb, sitio: string): Promise<voi
     ...t, id: nuevoId(), estado: 'nueva', origen: 'web', dominio: null, valor_toma: null, inspeccion: [], vehiculo_id: null,
     creado_en: new Date().toISOString(), version: 1
   })
+}
+
+// ---------- Taller: página pública ----------
+export async function leerSeguimiento(codigo: string): Promise<OrdenPublica> {
+  if (!MODO_DEMO) return (await pedir<{ orden: OrdenPublica }>(`${API_PUBLICA}?taller=${encodeURIComponent(codigo)}`)).orden
+  const o = (await leerDemo('ordenes')).find((x) => x.codigo === codigo.toLowerCase())
+  if (!o) throw new Error('No encontramos ese código.')
+  return aPublicoOrden(o)
+}
+
+export async function aprobarPresupuesto(codigo: string, aprobados: string[]): Promise<OrdenPublica> {
+  if (!MODO_DEMO) return (await pedir<{ orden: OrdenPublica }>(API_PUBLICA, { tipo: 'aprobar', codigo, aprobados })).orden
+  const filas = await leerDemo('ordenes')
+  const o = filas.find((x) => x.codigo === codigo.toLowerCase())
+  if (!o) throw new Error('No encontramos ese código.')
+  const nueva = { ...responderPresupuesto(o, aprobados), version: o.version + 1 }
+  escribirDemo('ordenes', filas.map((x) => (x.id === o.id ? nueva : x)))
+  avisar()
+  return aPublicoOrden(nueva)
+}
+
+export type TurnoWeb = Pick<OrdenTaller, 'marca' | 'modelo' | 'anio' | 'km' | 'dominio' | 'motivo'> & {
+  nombre: string; telefono: string; email: string | null; fecha: string | null
+}
+/** Pide turno de taller. Devuelve el código de seguimiento. */
+export async function pedirTurnoTaller(t: TurnoWeb, sitio: string): Promise<string> {
+  if (!MODO_DEMO) return (await pedir<{ codigo: string }>(API_PUBLICA, { tipo: 'turno_taller', ...t, sitio })).codigo
+  const filas = await leerDemo('ordenes')
+  const fila: OrdenTaller = {
+    ...ordenVacia(), id: nuevoId(), numero: siguienteNumeroOrden(filas), codigo: nuevoCodigo(), estado: 'turno',
+    marca: t.marca, modelo: t.modelo, anio: t.anio, km: t.km, dominio: t.dominio, motivo: t.motivo, cliente_nombre: t.nombre,
+    cliente_telefono: t.telefono, cliente_email: t.email, fecha_turno: t.fecha, creado_en: new Date().toISOString(), version: 1,
+    historial: [{ fecha: new Date().toISOString(), quien: 'Cliente (web)', texto: 'Pediste turno desde la web. Te confirmamos el día por WhatsApp.', publico: true }]
+  }
+  await agregarDemo('ordenes', fila)
+  return fila.codigo
 }

@@ -1,10 +1,12 @@
 import { cuenta, formatoMonto } from './logica'
-import type { Coleccion, Colecciones, Operacion, Vehiculo } from './tipos'
+import type { Coleccion, Colecciones, NovedadOrden, Operacion, OrdenTaller, Vehiculo } from './tipos'
 
 /** Quién puede qué. Lo aplica el servidor; la pantalla lo usa para no ofrecer lo que no se puede. */
 
 const VENTAS = ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia']
 const EXTERNOS = ['operario-diseno', 'operario-bolsa']
+/** Taller: recepción (ventas y caja) y los que trabajan en el auto. */
+const TALLER = [...VENTAS, 'instalaciones', 'metalurgica', 'compras']
 
 const LEEN: Record<Coleccion, string[] | 'todos'> = {
   vehiculos: 'todos',
@@ -12,7 +14,8 @@ const LEEN: Record<Coleccion, string[] | 'todos'> = {
   operaciones: [...VENTAS, 'instalaciones'],
   tramites: [...VENTAS, 'instalaciones'],
   tasaciones: VENTAS,
-  consultas: VENTAS
+  consultas: VENTAS,
+  ordenes: TALLER
 }
 const ESCRIBEN: Record<Coleccion, string[] | 'todos'> = {
   vehiculos: [...VENTAS, 'compras', 'diseno', 'metalurgica'],
@@ -20,7 +23,8 @@ const ESCRIBEN: Record<Coleccion, string[] | 'todos'> = {
   operaciones: VENTAS,
   tramites: ['instalaciones', 'administracion', 'gerencia', 'presupuestos'],
   tasaciones: VENTAS,
-  consultas: VENTAS
+  consultas: VENTAS,
+  ordenes: TALLER
 }
 
 const tiene = (lista: string[] | 'todos', rol: string) => !EXTERNOS.includes(rol) && (lista === 'todos' || lista.includes(rol))
@@ -54,7 +58,11 @@ const COLUMNAS: { [C in Coleccion]: ReadonlyArray<keyof Colecciones[C]> } = {
   consultas: [
     'estado', 'canal', 'nombre', 'telefono', 'email', 'mensaje', 'vehiculo_id', 'vehiculo_desc', 'vendedor', 'proximo_contacto', 'notas'
   ],
-  agenda: ['tipo', 'estado', 'fecha', 'hora', 'vehiculo_id', 'vehiculo_desc', 'cliente', 'telefono', 'responsable', 'notas']
+  agenda: ['tipo', 'estado', 'fecha', 'hora', 'vehiculo_id', 'vehiculo_desc', 'cliente', 'telefono', 'responsable', 'notas'],
+  ordenes: [
+    'estado', 'tipo', 'vehiculo_id', 'marca', 'modelo', 'anio', 'dominio', 'km', 'cliente_nombre', 'cliente_telefono', 'cliente_email',
+    'motivo', 'diagnostico', 'mecanico', 'fecha_turno', 'fecha_prometida', 'recepcion', 'fotos', 'moneda', 'items', 'pagos', 'notas'
+  ]
 }
 
 const OBLIGATORIOS: Record<Coleccion, Array<[string, string]>> = {
@@ -63,7 +71,8 @@ const OBLIGATORIOS: Record<Coleccion, Array<[string, string]>> = {
   tramites: [['vehiculo_desc', 'el vehículo']],
   tasaciones: [['nombre', 'el nombre'], ['telefono', 'el teléfono'], ['marca', 'la marca'], ['modelo', 'el modelo']],
   consultas: [['nombre', 'el nombre'], ['telefono', 'el teléfono']],
-  agenda: [['fecha', 'la fecha'], ['cliente', 'el cliente']]
+  agenda: [['fecha', 'la fecha'], ['cliente', 'el cliente']],
+  ordenes: [['marca', 'la marca'], ['modelo', 'el modelo'], ['cliente_nombre', 'el cliente'], ['motivo', 'qué hay que hacer']]
 }
 
 const ESTADOS_MANUALES = ['preparacion', 'disponible', 'baja']
@@ -119,5 +128,43 @@ export function prepararGuardado<C extends Coleccion>(
         ]
     }
   }
+  if (col === 'ordenes') prepararOrden(anterior as OrdenTaller | null, nuevo as Partial<OrdenTaller> & { novedad?: unknown }, out, ctx)
   return out as Partial<Colecciones[C]>
+}
+
+/**
+ * Taller: el estado cambia solo con pasarOrden (deja la novedad para el cliente). Al crear, empieza como turno o recibido.
+ * `novedad` no es columna: es un mensaje que se suma al historial, público o interno.
+ */
+function prepararOrden(
+  anterior: OrdenTaller | null,
+  nuevo: Partial<OrdenTaller> & { novedad?: unknown },
+  out: Record<string, unknown>,
+  ctx: { quien: string; ahora?: Date }
+) {
+  const fecha = (ctx.ahora ?? new Date()).toISOString()
+  const historial: NovedadOrden[] = [...(anterior?.historial ?? [])]
+  if (anterior) {
+    delete out.estado
+    if (!['turno', 'recibido', 'diagnostico', 'presupuesto', 'reparacion', 'repuestos', 'control', 'listo'].includes(anterior.estado))
+      for (const k of Object.keys(out)) if (!['notas', 'fotos'].includes(k)) delete out[k]
+    if (anterior.estado !== 'presupuesto' && anterior.estado !== 'diagnostico' && out.items) {
+      // Lo que el cliente ya aprobó o rechazó no cambia de respuesta por una edición.
+      const previos = new Map(anterior.items.map((i) => [i.id, i.aprobado]))
+      out.items = (out.items as OrdenTaller['items']).map((i) => (previos.has(i.id) ? { ...i, aprobado: previos.get(i.id)! } : i))
+    }
+    if (out.pagos) {
+      const suma = (p: OrdenTaller['pagos']) => (p ?? []).reduce((s, x) => s + (Number(x.monto) || 0), 0)
+      const antes = suma(anterior.pagos)
+      const ahora = suma(out.pagos as OrdenTaller['pagos'])
+      if (antes !== ahora) historial.push({ fecha, quien: ctx.quien, texto: `Cobrado: ${formatoMonto(antes, anterior.moneda)} → ${formatoMonto(ahora, anterior.moneda)}`, publico: false })
+    }
+  } else {
+    out.estado = out.estado === 'turno' ? 'turno' : 'recibido'
+    historial.push({ fecha, quien: ctx.quien, texto: out.estado === 'turno' ? 'Turno agendado.' : 'Recibimos tu vehículo y está en la fila del taller.', publico: true })
+  }
+  const n = nuevo.novedad as { texto?: unknown; publico?: unknown } | undefined
+  if (n && typeof n.texto === 'string' && n.texto.trim())
+    historial.push({ fecha, quien: ctx.quien, texto: n.texto.trim().slice(0, 1000), publico: n.publico === true })
+  if (historial.length !== (anterior?.historial ?? []).length) out.historial = historial
 }

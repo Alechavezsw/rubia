@@ -11,6 +11,7 @@ const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
   { ruta: '/operaciones', label: 'Operaciones', col: 'operaciones' },
   { ruta: '/consultas', label: 'Consultas', col: 'consultas' },
   { ruta: '/tasaciones', label: 'Tasaciones', col: 'tasaciones' },
+  { ruta: '/taller', label: 'Taller', col: 'ordenes' },
   { ruta: '/gestoria', label: 'Gestoría', col: 'tramites' },
   { ruta: '/agenda', label: 'Agenda', col: 'agenda' },
   // La calculadora no guarda nada: la ve quien puede ver las operaciones.

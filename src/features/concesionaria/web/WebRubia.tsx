@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, usePa
 import { enviarConsulta, enviarTasacion, leerWeb } from '../almacen'
 import { filtrarVehiculos, formatoFecha, formatoMonto, linkWhatsApp, nombreVehiculo, type FiltroVehiculos } from '../logica'
 import type { EntregaPublica, Moneda, VehiculoPublico } from '../tipos'
+import { TallerInicio, TallerSeguimiento } from './TallerWeb'
 import './web.css'
 
 const TELEFONO = '+54 9 264 548-8440'
@@ -73,6 +74,7 @@ export default function WebRubia() {
           <NavLink to="/web/stock">Vehículos en stock</NavLink>
           <NavLink to="/web/0km">Catálogo de 0 km</NavLink>
           {d.entregas.length > 0 && <NavLink to="/web/entregas">Entregas</NavLink>}
+          <NavLink to="/web/taller">Taller</NavLink>
           <NavLink to="/web/contacto">Contacto</NavLink>
           <NavLink to="/web/favoritos">Favoritos{vivos > 0 && ` (${vivos})`}</NavLink>
         </nav>
@@ -93,6 +95,8 @@ export default function WebRubia() {
           <Route path="contacto" element={<Contacto />} />
           <Route path="vende" element={<Vende />} />
           <Route path="vehiculo/:id" element={<Ficha d={d} />} />
+          <Route path="taller" element={<TallerInicio />} />
+          <Route path="taller/:codigo" element={<TallerSeguimiento />} />
           <Route path="*" element={<Navigate to="/web" replace />} />
         </Routes>
       </main>

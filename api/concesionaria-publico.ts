@@ -1,11 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { getAgentSupabase } from './_lib/claude/supabase'
+import { aPublicoOrden, CODIGO_VALIDO, responderPresupuesto } from './_lib/concesionaria/taller'
+import type { OrdenTaller } from './_lib/concesionaria/tipos'
 import { beginCorsRequest } from './_lib/security'
 
 /**
  * Web pública (/web). Sin sesión:
  * - GET  vehículos publicados y entregas con foto. Solo columnas públicas: nunca dominio, costos ni dueño.
  * - POST { tipo: consulta | tasacion, ... } deja un registro para que lo atienda el equipo.
+ * Taller:
+ * - GET  ?taller=CODIGO  la orden como la ve el cliente (sin teléfono, notas ni novedades internas).
+ * - POST { tipo: aprobar, codigo, aprobados: [ids] }  respuesta del cliente al presupuesto.
+ * - POST { tipo: turno_taller, ... }  pide turno; devuelve el código de seguimiento.
  */
 
 const COLUMNAS =
@@ -22,6 +28,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (beginCorsRequest(req, res)) return
   try {
     const sb = getAgentSupabase()
+    if (req.method === 'GET' && req.query.taller !== undefined) {
+      const codigo = String(req.query.taller).toLowerCase()
+      res.setHeader('Cache-Control', 'no-store')
+      if (!CODIGO_VALIDO.test(codigo)) return res.status(404).json({ error: 'No encontramos ese código.' })
+      const { data, error } = await sb.from('rm_ordenes_taller').select('*').eq('codigo', codigo).maybeSingle()
+      if (error) throw new Error(error.message)
+      if (!data) return res.status(404).json({ error: 'No encontramos ese código.' })
+      return res.status(200).json({ orden: aPublicoOrden(data as OrdenTaller) })
+    }
     if (req.method === 'GET') {
       const [v, e] = await Promise.all([
         sb.from('rm_vehiculos').select(COLUMNAS).eq('publicado', true).in('estado', ['disponible', 'reservado']).order('creado_en', { ascending: false }).limit(1000),
@@ -37,6 +52,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' })
 
     const b = (req.body ?? {}) as Record<string, unknown>
+    if (b.tipo === 'aprobar') {
+      const codigo = String(b.codigo ?? '').toLowerCase()
+      const aprobados = Array.isArray(b.aprobados) ? b.aprobados.filter((x): x is string => typeof x === 'string').slice(0, 200) : []
+      if (!CODIGO_VALIDO.test(codigo)) return res.status(404).json({ error: 'No encontramos ese código.' })
+      const { data, error } = await sb.from('rm_ordenes_taller').select('*').eq('codigo', codigo).maybeSingle()
+      if (error) throw new Error(error.message)
+      if (!data) return res.status(404).json({ error: 'No encontramos ese código.' })
+      const o = data as OrdenTaller
+      let nueva: OrdenTaller
+      try {
+        nueva = responderPresupuesto(o, aprobados)
+      } catch (e) {
+        return res.status(409).json({ error: (e as Error).message })
+      }
+      const { data: guardada, error: e2 } = await sb
+        .from('rm_ordenes_taller')
+        .update({ estado: nueva.estado, items: nueva.items, historial: nueva.historial, version: o.version + 1 })
+        .eq('id', o.id)
+        .eq('version', o.version)
+        .select('*')
+        .maybeSingle()
+      if (e2) throw new Error(e2.message)
+      if (!guardada) return res.status(409).json({ error: 'La orden cambió recién. Actualizá la página.' })
+      return res.status(200).json({ orden: aPublicoOrden(guardada as OrdenTaller) })
+    }
     // Campo oculto del formulario: una persona nunca lo completa.
     if (b.sitio) return res.status(200).json({ ok: true })
     const nombre = texto(b.nombre, 80)
@@ -46,13 +86,35 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (telefono.replace(/\D/g, '').length < 8) return res.status(400).json({ error: 'Revisá el teléfono: faltan números.' })
 
     const esTasacion = b.tipo === 'tasacion'
-    const tabla = esTasacion ? 'rm_tasaciones' : 'rm_consultas'
+    const esTurno = b.tipo === 'turno_taller'
+    const tabla = esTurno ? 'rm_ordenes_taller' : esTasacion ? 'rm_tasaciones' : 'rm_consultas'
+    const columnaTelefono = esTurno ? 'cliente_telefono' : 'telefono'
     const haceUnaHora = new Date(Date.now() - 3_600_000).toISOString()
-    const { count, error: eCuenta } = await sb.from(tabla).select('id', { count: 'exact', head: true }).eq('telefono', telefono).gte('creado_en', haceUnaHora)
+    const { count, error: eCuenta } = await sb.from(tabla).select('id', { count: 'exact', head: true }).eq(columnaTelefono, telefono).gte('creado_en', haceUnaHora)
     if (eCuenta) throw new Error(eCuenta.message)
     if ((count ?? 0) >= MAX_POR_HORA) return res.status(429).json({ error: 'Ya recibimos tus mensajes. Te contactamos a la brevedad.' })
 
     let fila: Record<string, unknown>
+    if (esTurno) {
+      const marca = texto(b.marca, 40).toUpperCase()
+      const modelo = texto(b.modelo, 80).toUpperCase()
+      const motivo = texto(b.motivo, 1500)
+      if (!marca || !modelo) return res.status(400).json({ error: 'Completá marca y modelo.' })
+      if (motivo.length < 3) return res.status(400).json({ error: 'Contanos qué necesita tu vehículo.' })
+      const fecha = typeof b.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(b.fecha) && b.fecha >= new Date().toISOString().slice(0, 10) ? b.fecha : null
+      const { data, error } = await sb
+        .from('rm_ordenes_taller')
+        .insert({
+          estado: 'turno', tipo: 'cliente', marca, modelo, anio: entero(b.anio, 2100), km: entero(b.km, 5_000_000),
+          dominio: texto(b.dominio, 12).toUpperCase() || null, cliente_nombre: nombre, cliente_telefono: telefono, cliente_email: email,
+          motivo, fecha_turno: fecha,
+          historial: [{ fecha: new Date().toISOString(), quien: 'Cliente (web)', texto: 'Pediste turno desde la web. Te confirmamos el día por WhatsApp.', publico: true }]
+        })
+        .select('codigo')
+        .single()
+      if (error) throw new Error(error.message)
+      return res.status(200).json({ ok: true, codigo: data.codigo })
+    }
     if (esTasacion) {
       const marca = texto(b.marca, 40).toUpperCase()
       const modelo = texto(b.modelo, 80).toUpperCase()

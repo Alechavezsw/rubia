@@ -1,8 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { getAgentSupabase } from './_lib/claude/supabase'
 import { resolverPaso } from './_lib/concesionaria/logica'
+import { pasarOrden } from './_lib/concesionaria/taller'
 import { prepararGuardado, puedeBorrar, puedeEscribir, puedeLeer, puedeVerCostos, sinCostos } from './_lib/concesionaria/permisos'
-import type { Coleccion, EstadoOperacion, Operacion, Vehiculo } from './_lib/concesionaria/tipos'
+import type { Coleccion, EstadoOperacion, EstadoOrden, Operacion, OrdenTaller, Vehiculo } from './_lib/concesionaria/tipos'
 import { beginCorsRequest } from './_lib/security'
 import { requireStaffSession } from './_lib/staffAuth'
 
@@ -11,6 +12,7 @@ import { requireStaffSession } from './_lib/staffAuth'
  * solo las toca este endpoint con service role, después de validar rol, columnas y versión.
  * - GET  ?col=vehiculos
  * - POST { accion: guardar, col, fila } | { accion: borrar, col, id } | { accion: avanzar, id, destino } | { accion: foto, dato }
+ *        | { accion: pasar, id, destino } (estado de una orden de taller)
  */
 
 const TABLAS: Record<Coleccion, string> = {
@@ -19,7 +21,8 @@ const TABLAS: Record<Coleccion, string> = {
   tramites: 'rm_tramites',
   tasaciones: 'rm_tasaciones',
   consultas: 'rm_consultas',
-  agenda: 'rm_agenda'
+  agenda: 'rm_agenda',
+  ordenes: 'rm_ordenes_taller'
 }
 const PAGINA = 1000
 const BUCKET = 'vehiculos'
@@ -142,6 +145,28 @@ async function avanzar(id: unknown, destino: EstadoOperacion, quien: string): Pr
   }
 }
 
+/** Estado de una orden de taller: valida el paso y deja la novedad para el cliente. */
+async function pasar(id: unknown, destino: EstadoOrden, quien: string): Promise<OrdenTaller> {
+  const o = await unaFila<OrdenTaller>('ordenes', id)
+  let nueva: OrdenTaller
+  try {
+    nueva = pasarOrden(o, destino, quien)
+  } catch (e) {
+    throw new Rechazo((e as Error).message, 409)
+  }
+  const { estado, items, historial, fecha_entrega } = nueva
+  const { data, error } = await getAgentSupabase()
+    .from(TABLAS.ordenes)
+    .update({ estado, items, historial, fecha_entrega, version: o.version + 1 })
+    .eq('id', o.id)
+    .eq('version', o.version)
+    .select('*')
+    .maybeSingle()
+  revisar(error)
+  if (!data) throw CAMBIADO()
+  return data as OrdenTaller
+}
+
 async function subirFoto(dato: unknown): Promise<string> {
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(typeof dato === 'string' ? dato : '')
   if (!m) throw new Rechazo('La foto no es válida.')
@@ -180,13 +205,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       case 'avanzar':
         if (!puedeEscribir('operaciones', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
         return res.status(200).json({ fila: await avanzar(cuerpo.id, cuerpo.destino as EstadoOperacion, ctx.quien) })
+      case 'pasar':
+        if (!puedeEscribir('ordenes', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
+        return res.status(200).json({ fila: await pasar(cuerpo.id, cuerpo.destino as EstadoOrden, ctx.quien) })
       case 'foto':
-        if (!puedeEscribir('vehiculos', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
+        if (!puedeEscribir('vehiculos', ctx.rol) && !puedeEscribir('ordenes', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
         return res.status(200).json({ url: await subirFoto(cuerpo.dato) })
       case 'borrar': {
         if (!conocida || !puedeBorrar(ctx.rol)) throw new Rechazo('Solo administración o gerencia pueden borrar.', 403)
         if (col === 'operaciones' && (await unaFila<Operacion>('operaciones', cuerpo.id)).estado !== 'presupuesto')
           throw new Rechazo('Una operación con movimientos no se borra: marcala como caída.', 409)
+        if (col === 'ordenes' && !['turno', 'recibido'].includes((await unaFila<OrdenTaller>('ordenes', cuerpo.id)).estado))
+          throw new Rechazo('Una orden con trabajo hecho no se borra: cancelala.', 409)
         revisar((await getAgentSupabase().from(TABLAS[col]).delete().eq('id', String(cuerpo.id))).error)
         return res.status(200).json({ ok: true })
       }

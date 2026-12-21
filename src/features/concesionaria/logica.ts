@@ -250,6 +250,22 @@ export function alertasVehiculo(v: Vehiculo, hoyISO = hoy()): string[] {
   return out
 }
 
+/** Días que lleva en el salón una unidad física sin vender. null = vendida, de catálogo o sin fecha de ingreso. */
+export function diasEnStock(
+  v: Pick<Vehiculo, 'origen' | 'estado' | 'fecha_ingreso'>,
+  hoyISO = hoy()
+): number | null {
+  if (v.origen === 'catalogo' || v.estado === 'vendido' || v.estado === 'baja' || !v.fecha_ingreso) return null
+  return Math.max(0, diasEntre(v.fecha_ingreso, hoyISO))
+}
+
+/** A partir de acá una unidad se considera «quieta»: conviene revisar precio o publicación. */
+export const DIAS_STOCK_QUIETO = 60
+export const DIAS_STOCK_CRITICO = 90
+
+export const nivelStock = (dias: number | null): '' | 'quieto' | 'critico' =>
+  dias == null || dias < DIAS_STOCK_QUIETO ? '' : dias < DIAS_STOCK_CRITICO ? 'quieto' : 'critico'
+
 export type FiltroVehiculos = {
   texto?: string
   marca?: string
@@ -261,7 +277,7 @@ export type FiltroVehiculos = {
   kmHasta?: number | null
   moneda?: string
   precioHasta?: number | null
-  orden?: 'recientes' | 'precio_asc' | 'precio_desc' | 'km_asc'
+  orden?: 'recientes' | 'precio_asc' | 'precio_desc' | 'km_asc' | 'antiguedad'
 }
 
 const sinAcentos = (s: string) =>
@@ -289,6 +305,11 @@ export function filtrarVehiculos<T extends Filtrable>(lista: T[], f: FiltroVehic
     return true
   })
   if (!f.orden || f.orden === 'recientes') return out
+  if (f.orden === 'antiguedad') {
+    // Primero lo que más tiempo lleva en el salón; sin fecha de ingreso, al final.
+    const fecha = (v: T) => (v as Partial<Pick<Vehiculo, 'fecha_ingreso'>>).fecha_ingreso ?? '9999'
+    return [...out].sort((a, b) => fecha(a).localeCompare(fecha(b)))
+  }
   // Pesos y dólares no se comparan sin cotización: van en bloques, primero los pesos.
   const bloque = (v: T) => (v.moneda === 'USD' ? 1 : 0)
   const km = f.orden === 'km_asc'

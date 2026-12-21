@@ -172,6 +172,17 @@ const MODULOS: AdminModuleDef[] = [
     featured: true
   },
   {
+    id: 'taller',
+    title: 'Taller',
+    description: 'Órdenes de trabajo, presupuestos que aprueba el cliente y seguimiento online',
+    icon: '🔧',
+    path: '/taller',
+    category: 'concesionaria',
+    roles: ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia', 'instalaciones', 'metalurgica', 'compras'],
+    accent: '#c2410c',
+    featured: true
+  },
+  {
     id: 'gestoria',
     title: 'Gestoría',
     description: 'Transferencias, informes, verificación y prendas',

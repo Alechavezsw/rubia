@@ -178,6 +178,73 @@ export type EventoAgenda = {
   version: number
 }
 
+// ---------- Taller ----------
+/**
+ * turno: pedido de turno (web o salón), todavía sin el auto. presupuesto: esperando que el cliente apruebe.
+ * repuestos: frenada esperando piezas. control: prueba final antes de avisar.
+ */
+export type EstadoOrden =
+  | 'turno' | 'recibido' | 'diagnostico' | 'presupuesto' | 'reparacion' | 'repuestos' | 'control' | 'listo' | 'entregado' | 'cancelado'
+/** cliente: trabajo para afuera. stock: reacondicionamiento de una unidad propia antes de venderla. */
+export type TipoOrden = 'cliente' | 'stock'
+/** null = el cliente todavía no decidió. */
+export type ItemOrden = { id: string; tipo: 'mano_obra' | 'repuesto'; descripcion: string; cantidad: number; precio: number; aprobado: boolean | null }
+export type NovedadOrden = { fecha: string; quien: string; texto: string; publico: boolean }
+export type Recepcion = { combustible: number | null; danios: string; objetos: string }
+
+export type OrdenTaller = {
+  id: string
+  numero: string
+  /** Código de la página pública de seguimiento: quien lo tiene ve la orden. */
+  codigo: string
+  estado: EstadoOrden
+  tipo: TipoOrden
+  vehiculo_id: string | null
+  marca: string
+  modelo: string
+  anio: number | null
+  dominio: string | null
+  km: number | null
+  cliente_nombre: string
+  cliente_telefono: string | null
+  cliente_email: string | null
+  /** Lo que pide el cliente, con sus palabras. */
+  motivo: string
+  diagnostico: string | null
+  mecanico: string | null
+  fecha_turno: string | null
+  fecha_prometida: string | null
+  recepcion: Recepcion
+  fotos: string[]
+  moneda: Moneda
+  items: ItemOrden[]
+  pagos: Pago[]
+  historial: NovedadOrden[]
+  notas: string | null
+  fecha_entrega: string | null
+  creado_en: string
+  /** Sube en cada guardado: si no coincide, otra persona lo cambió antes. */
+  version: number
+}
+
+/** Lo que ve el cliente con el código: sin teléfono, notas internas, mecánico ni novedades internas. */
+export type OrdenPublica = {
+  numero: string
+  estado: EstadoOrden
+  vehiculo: string
+  dominio: string | null
+  cliente: string
+  motivo: string
+  diagnostico: string | null
+  fecha_prometida: string | null
+  moneda: Moneda
+  items: ItemOrden[]
+  cobrado: number
+  fotos: string[]
+  novedades: Array<{ fecha: string; texto: string }>
+  creado_en: string
+}
+
 export type Colecciones = {
   vehiculos: Vehiculo
   operaciones: Operacion
@@ -185,6 +252,7 @@ export type Colecciones = {
   tasaciones: Tasacion
   consultas: Consulta
   agenda: EventoAgenda
+  ordenes: OrdenTaller
 }
 export type Coleccion = keyof Colecciones
 
