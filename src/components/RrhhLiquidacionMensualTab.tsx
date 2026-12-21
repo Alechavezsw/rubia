@@ -78,6 +78,7 @@ import { filtrarUsuariosLiquidacionMensual } from '../utils/rrhhUsuariosExcluido
 import { feriadosEntre } from '../utils/feriadosArgentina'
 import './RrhhLiquidacionMensualTab.css'
 import RrhhRevisionLiquidacion from './RrhhRevisionLiquidacion'
+import { EnlacePrivado } from './ArchivoPrivado'
 
 function leerPrecioDefault(): number {
   try {
@@ -2096,9 +2097,9 @@ export default function RrhhLiquidacionMensualTab({
                                             </span>
                                             <span className="liq-pagos-acciones">
                                               {p.url_recibo ? (
-                                                <a href={p.url_recibo} target="_blank" rel="noopener noreferrer">
+                                                <EnlacePrivado href={p.url_recibo} target="_blank" rel="noopener noreferrer">
                                                   Recibo
-                                                </a>
+                                                </EnlacePrivado>
                                               ) : null}
                                               <button type="button" onClick={() => void eliminarPago(p)}>
                                                 Eliminar

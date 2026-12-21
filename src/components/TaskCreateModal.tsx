@@ -4,6 +4,7 @@ import type { ClienteRecord, MaterialRecord, SectorRecord, PedidoClienteRecord }
 import { uploadAttachmentAndGetUrl } from '../utils/storage'
 import { useAuth } from '../hooks/useAuth'
 import apiService from '../services/api'
+import { supabase } from '../services/supabaseClient'
 import { improveOpDescriptionWithPlotAI } from '../utils/improveOpDescriptionPlotAI'
 import OpFichaGuiaModal from './OpFichaGuiaModal'
 import BriefMockupCard from './BriefMockupCard'
@@ -900,14 +901,8 @@ const TaskCreateModal = ({
           const ordenId = opResponse.data.id
           // Actualizar el pedido para asociarlo con la OP usando apiService
           // Primero actualizar el pedido
-          const { createClient } = await import('@supabase/supabase-js')
-          const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-          const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-          
-          if (supabaseUrl && supabaseAnonKey) {
-            const supabaseClient = createClient(supabaseUrl, supabaseAnonKey)
-            
-            await supabaseClient
+          if (supabase) {
+            await supabase
               .from('pedidos_clientes')
               .update({
                 id_op_asociada: ordenId,
@@ -917,7 +912,7 @@ const TaskCreateModal = ({
               .eq('id', pedidoWebSeleccionado.id)
 
             // También actualizar la OP para asociarla con el pedido
-            await supabaseClient
+            await supabase
               .from('ordenes_trabajo')
               .update({
                 id_pedido_cliente: pedidoWebSeleccionado.id,

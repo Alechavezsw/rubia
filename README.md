@@ -37,12 +37,32 @@ El código está en `src/features/concesionaria/`. Las reglas (`tipos.ts`, `logi
 
 ## Conectar la base de datos
 
-1. Crear un proyecto de Supabase propio de Rubia Motors.
-2. Cargar la estructura base del ERP. **No está en este repositorio**: se exporta del sistema de origen, solo la estructura y sin datos.
-3. Ejecutar `supabase/001_concesionaria.sql`.
-4. Completar las variables de `.env.example` en `.env.local` y en Vercel. Quitar `VITE_DEV_MOCK_AUTH`.
+La base se arma con tres archivos de `supabase/`, en este orden:
 
-Los módulos contra una base real todavía no se probaron.
+| Archivo | Qué tiene |
+| --- | --- |
+| `000_base_erp.sql` | Estructura del ERP: tablas, funciones, permisos y reglas de acceso. Sin datos. |
+| `001_concesionaria.sql` | Tablas de la concesionaria y el bucket de fotos de vehículos. |
+| `002_datos_iniciales.sql` | Configuración: sectores, plan de cuentas, cajas, condiciones de venta y buckets. |
+
+Para cargarlos en un proyecto de Supabase **vacío**:
+
+1. En Supabase, copiar la conexión de **Connect → Session pooler** y ponerla en `.env.local` como `SUPABASE_DB_URL`.
+2. Correr `npm run db:aplicar`. Pide el email y la contraseña del primer usuario, con rol gerencia.
+3. Completar el resto de las variables de `.env.example` en `.env.local` y en Vercel. Quitar `VITE_DEV_MOCK_AUTH`.
+
+El script no toca una base que ya tenga el sistema cargado.
+
+Para crear un usuario de gerencia más tarde, desde el editor SQL de Supabase:
+
+```sql
+insert into public.usuarios (nombre, password_hash, rol)
+values ('EMAIL', extensions.crypt('CONTRASEÑA', extensions.gen_salt('bf')), 'gerencia');
+```
+
+Los sectores internos conservan los nombres del sistema de origen (por ejemplo, "Diseño Gráfico"). La app los muestra con los nombres de la concesionaria, así que no hay que renombrarlos.
+
+La base se probó completa en un Postgres local. Todavía no se probó en Supabase.
 
 ## Comprobaciones
 

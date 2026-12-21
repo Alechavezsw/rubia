@@ -146,6 +146,8 @@ async function llamar<T>(path: string, init?: RequestInit): Promise<T> {
     /* respuesta no JSON */
   }
   if (!resp.ok) throw new Error((json as { error?: string } | null)?.error || raw.slice(0, 200) || `Error ${resp.status}`)
+  // Un 200 sin JSON es que el servidor no atendió la ruta (por ejemplo, devolvió una página).
+  if (json == null || typeof json !== 'object') throw new Error('El servidor del CRM no respondió. Probá de nuevo en un momento.')
   return json as T
 }
 

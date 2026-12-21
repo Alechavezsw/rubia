@@ -1,4 +1,5 @@
 import { plotLabApiUrl } from '../utils/plotLabApiOrigin'
+import { staffAuthHeaders } from './staffSession'
 
 const LIVE_CONFIG_PATH = '/api/plotai/live-voice'
 
@@ -13,7 +14,7 @@ export async function fetchGeminiLiveApiKey(): Promise<string> {
     if (fromEnv) return fromEnv
   }
 
-  const res = await fetch(plotLabApiUrl(LIVE_CONFIG_PATH))
+  const res = await fetch(plotLabApiUrl(LIVE_CONFIG_PATH), { headers: staffAuthHeaders() })
   const data = (await res.json().catch(() => ({}))) as { apiKey?: string; error?: string }
   if (!res.ok || !data.apiKey) {
     throw new Error(

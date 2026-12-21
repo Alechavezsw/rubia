@@ -8,15 +8,9 @@ import { isProduction } from '../_lib/security'
 
 // Crear cliente de Supabase para Vercel (usa process.env en lugar de import.meta.env)
 const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || ''
-const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || ''
+// Clave del servidor: con la pública la base no responde (supabase/006_cierre_publico.sql).
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
-
-/** Service role: recomendado para /agenda (RPC sin sesión de usuario). Si no hay, se usa el mismo cliente anon. */
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-const supabaseForAgenda =
-  supabaseUrl && supabaseServiceKey
-    ? createClient(supabaseUrl, supabaseServiceKey)
-    : supabase
 
 /**
  * Un solo DT: TELEGRAM_DT_UN_SOLO_USUARIO=chatTelegram:idAsesorPlotlab (ej. 123456789:8)
@@ -66,7 +60,7 @@ function normalizeTelegramCommand(text: string | undefined): string | null {
 const TZ_AR = 'America/Argentina/Buenos_Aires'
 
 async function loadAgendaTextoParaAsesor(asesorId: number): Promise<string> {
-  const client = supabaseForAgenda
+  const client = supabase
   if (!client) {
     return '⚠️ Supabase no está configurado en el servidor (URL / key).'
   }

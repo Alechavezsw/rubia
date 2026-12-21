@@ -23,6 +23,7 @@ import {
 import { loginPlotPhiFromNombre, PLOT_PHI_DOMAIN } from './workPoolCredenciales'
 import { OPERARIO_EXTERNO_LOGIN } from './workPoolOperarioExterno'
 import { apiService } from '../../services/api'
+import { ImagenPrivada } from '../../components/ArchivoPrivado'
 
 type Props = {
   f: WorkPoolFreelancerResumen
@@ -358,7 +359,7 @@ export default function WorkPoolFreelancerFicha({
         onClick={() => setOpen((v) => !v)}
       >
         {fotoUrl || f.foto_url ? (
-          <img src={fotoUrl || f.foto_url || ''} alt="" className="work-pool-admin__avatar work-pool-admin__avatar--photo" />
+          <ImagenPrivada src={fotoUrl || f.foto_url || ''} alt="" className="work-pool-admin__avatar work-pool-admin__avatar--photo" />
         ) : (
           <span className="work-pool-admin__avatar" aria-hidden>
             {initials(open ? nombre || f.nombre : f.nombre)}

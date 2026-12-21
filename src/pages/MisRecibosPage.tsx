@@ -7,6 +7,7 @@ import type { RrhhDocItem } from '../types/api'
 import { tituloReciboPeriodo } from '../utils/rrhhLibroSueldos'
 import './rrhhExtendido.css'
 import './MisRecibosPage.css'
+import { EnlacePrivado } from '../components/ArchivoPrivado'
 
 function tituloRecibo(item: RrhhDocItem): string {
   if (item.archivo_nombre && /recibo de sueldo ·/i.test(item.archivo_nombre)) {
@@ -215,14 +216,14 @@ const MisRecibosPage = () => {
                   </div>
                 </div>
                 <div className="mis-recibos-item-actions">
-                  <a
+                  <EnlacePrivado
                     className="rrhh-ext-btn ghost"
                     href={i.archivo_url}
                     target="_blank"
                     rel="noreferrer"
                   >
                     Ver PDF
-                  </a>
+                  </EnlacePrivado>
                   {pendiente ? (
                     <button
                       type="button"
@@ -265,14 +266,14 @@ const MisRecibosPage = () => {
             </header>
 
             <div className="mis-recibos-modal-body">
-              <a
+              <EnlacePrivado
                 className="mis-recibos-pdf-link"
                 href={selected.archivo_url}
                 target="_blank"
                 rel="noreferrer"
               >
                 ↗ Abrir PDF del recibo
-              </a>
+              </EnlacePrivado>
 
               <label className="mis-recibos-firma-label">Tu firma</label>
               <p className="mis-recibos-firma-hint">

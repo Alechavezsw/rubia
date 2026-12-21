@@ -11,6 +11,7 @@ import {
 import type { RrhhPuesto } from '../types/api'
 import './rrhhExtendido.css'
 import './RecursosHumanosOrganigramaPage.css'
+import { ImagenPrivada } from '../components/ArchivoPrivado'
 
 type LegajoOrg = {
   id_usuario: number
@@ -33,7 +34,7 @@ function PersonAvatar({
   if (person.foto_url) {
     return (
       <span className={`org-avatar org-avatar--photo ${className || ''}`} title={label}>
-        <img src={person.foto_url} alt={label} loading="lazy" />
+        <ImagenPrivada src={person.foto_url} alt={label} loading="lazy" />
       </span>
     )
   }

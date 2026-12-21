@@ -20,6 +20,7 @@ import LegajoEmpleadoModal from '../components/LegajoEmpleadoModal'
 import VerLegajoModal from '../components/VerLegajoModal'
 import DarDeBajaEmpleadoModal from '../components/DarDeBajaEmpleadoModal'
 import './RecursosHumanosUsuariosPage.css'
+import { EnlacePrivado } from '../components/ArchivoPrivado'
 
 type VistaLegajos = 'activo' | 'baja'
 
@@ -767,7 +768,7 @@ const RecursosHumanosUsuariosPage = () => {
                           <ul className="rrhh-baja-docs-list">
                             {b.adjuntos.map((a, i) => (
                               <li key={`${b.id}-${i}-${a.url}`}>
-                                <a
+                                <EnlacePrivado
                                   href={a.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
@@ -776,7 +777,7 @@ const RecursosHumanosUsuariosPage = () => {
                                   className="rrhh-baja-doc-link"
                                 >
                                   ⬇ {a.nombre || `Doc ${i + 1}`}
-                                </a>
+                                </EnlacePrivado>
                               </li>
                             ))}
                           </ul>

@@ -8,6 +8,7 @@ import { initPlotlabVentaCajaBridge } from './features/control-cajas/plotlabVent
 import { aplicarTemaParaRuta } from './utils/tema'
 import './style.css'
 import './tema-dia.css'
+import './tema-autos.css'
 
 // Antes de montar React para que no haya parpadeo de tema.
 aplicarTemaParaRuta(window.location.pathname)

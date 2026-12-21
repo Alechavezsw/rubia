@@ -3007,7 +3007,7 @@ const CRMVentasPage = () => {
         <div className="crm-header__hero">
           <div className="crm-header__brand">
             <span className="crm-header__icon" aria-hidden>
-              <HeaderNavGlyph id="receipt" size={22} />
+              <HeaderNavGlyph id="key" size={22} />
             </span>
             <div>
               <p className="crm-header__kicker">Rubia Motors</p>

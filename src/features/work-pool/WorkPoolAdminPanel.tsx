@@ -58,6 +58,7 @@ import { etiquetaTipoDesvinculacion } from '../../utils/rrhhBajaCatalog'
 import { fallbackNombreSinEmail } from '../../utils/usuarioDisplayName'
 import './WorkPoolModule.css'
 import './WorkPoolAdminPanel.css'
+import { ImagenPrivada } from '../../components/ArchivoPrivado'
 
 type Props = { product: WorkPoolProduct }
 
@@ -1218,7 +1219,7 @@ function FreelancerCard({
         onClick={() => setOpen((v) => !v)}
       >
         {f.foto_url ? (
-          <img
+          <ImagenPrivada
             src={f.foto_url}
             alt=""
             className="work-pool-admin__avatar work-pool-admin__avatar--photo"

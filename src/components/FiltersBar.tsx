@@ -250,7 +250,7 @@ const FiltersBar = ({
                     title="Registrar una venta sin salir del tablero"
                   >
                     <span className="btn-ico" aria-hidden>
-                      💰
+                      <HeaderNavGlyph id="key" size={14} />
                     </span>
                     Venta
                     <Atajo teclas="v" />
@@ -263,6 +263,9 @@ const FiltersBar = ({
                     onClick={() => navigate(CLIENTES_CUENTA_CORRIENTE)}
                     title="Cuenta corriente de clientes"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="receipt" size={14} />
+                    </span>
                     CC
                     <Atajo teclas="u" />
                   </button>
@@ -274,6 +277,9 @@ const FiltersBar = ({
                     onClick={() => navigate(CLIENTES_DASHBOARD)}
                     title="Buscar y editar clientes"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="users" size={14} />
+                    </span>
                     Clientes
                     <Atajo teclas="e" />
                   </button>
@@ -285,6 +291,9 @@ const FiltersBar = ({
                     onClick={() => navigate('/erp/facturas/nueva')}
                     title="Emitir factura electrónica AFIP"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="file" size={14} />
+                    </span>
                     Facturar
                     <Atajo teclas="f" />
                   </button>
@@ -296,6 +305,9 @@ const FiltersBar = ({
                     onClick={() => navigate('/ventas?tab=presupuestos')}
                     title="Ver y crear presupuestos de venta"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="note" size={14} />
+                    </span>
                     Presupuesto
                     <Atajo teclas="p" />
                   </button>
@@ -307,6 +319,9 @@ const FiltersBar = ({
                     onClick={() => navigate(VENTAS)}
                     title="Pipeline y listado de ventas"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="flag" size={14} />
+                    </span>
                     Ventas
                   </button>
                 )}
@@ -317,6 +332,9 @@ const FiltersBar = ({
                     onClick={() => navigate('/compras/dashboard')}
                     title="Pedidos y gestión de compras"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="cart" size={14} />
+                    </span>
                     Compras
                   </button>
                 )}
@@ -327,6 +345,9 @@ const FiltersBar = ({
                     onClick={() => navigate(isAdmin ? '/caja/dashboard/admin' : '/caja/dashboard/caja')}
                     title="Dashboard de caja"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="vault" size={14} />
+                    </span>
                     Caja
                     <Atajo teclas="j" />
                   </button>
@@ -338,6 +359,9 @@ const FiltersBar = ({
                     onClick={() => navigate('/erp')}
                     title="Panel ERP"
                   >
+                    <span className="btn-ico" aria-hidden>
+                      <HeaderNavGlyph id="steering" size={14} />
+                    </span>
                     ERP
                   </button>
                 )}
@@ -361,7 +385,7 @@ const FiltersBar = ({
               {onAddNewOrder && (
                 <button type="button" className="brand-button" onClick={onAddNewOrder} title="Agregar Ficha">
                   <span className="btn-ico" aria-hidden>
-                    +
+                    <HeaderNavGlyph id="sportsCar" size={15} />
                   </span>
                   Ficha
                   <Atajo teclas="c" />
@@ -375,7 +399,7 @@ const FiltersBar = ({
                   title="Bibliotecas de OPs"
                 >
                   <span className="btn-ico" aria-hidden>
-                    🔍
+                    <HeaderNavGlyph id="search" size={14} />
                   </span>
                   Bibliotecas
                   <Atajo teclas="b" />
@@ -392,7 +416,7 @@ const FiltersBar = ({
                   {copiandoBrief ? '…' : (
                     <>
                       <span className="btn-ico" aria-hidden>
-                        📋
+                        <HeaderNavGlyph id="file" size={14} />
                       </span>
                       Brief
                     </>

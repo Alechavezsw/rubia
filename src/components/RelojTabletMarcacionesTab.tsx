@@ -3,6 +3,7 @@ import { plotLabFetch } from '../utils/plotLabApiOrigin'
 import { getStaffAuthToken } from '../services/staffSession'
 import RelojTabletTarjetasQr from './RelojTabletTarjetasQr'
 import './RelojTabletMarcacionesTab.css'
+import { ImagenPrivada } from './ArchivoPrivado'
 
 type MarcacionRow = {
   id: number
@@ -116,7 +117,7 @@ export default function RelojTabletMarcacionesTab() {
                   <td>
                     <div className="reloj-tablet-audit-empleado">
                       {r.legajo_foto_url ? (
-                        <img src={r.legajo_foto_url} alt="" className="reloj-tablet-audit-foto" />
+                        <ImagenPrivada src={r.legajo_foto_url} alt="" className="reloj-tablet-audit-foto" />
                       ) : (
                         <span className="reloj-tablet-audit-foto reloj-tablet-audit-foto--empty">?</span>
                       )}

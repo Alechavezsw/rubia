@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { beginPlotAiRequest } from './plotaiHttp'
+import { requireStaffSession } from '../_lib/staffAuth'
 
 type Body = { text?: string }
 
@@ -82,6 +83,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.status(405).json({ error: 'Method not allowed', fallback: true })
     return
   }
+  // Gasta crédito: solo personal que ingresó.
+  if (!requireStaffSession(req, res)) return
 
   const apiKey = (process.env.ELEVENLABS_API_KEY || '').trim()
   if (!apiKey) {

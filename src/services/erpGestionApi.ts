@@ -244,7 +244,7 @@ export function contactosClientes(ids: number[]) {
     const unicos = [...new Set(ids)]
     for (let i = 0; i < unicos.length; i += 300) {
       const { data, error } = await cliente()
-        .from('clientes')
+        .from('clientes_publico')
         .select('id,nombre,apellido,empresa,telefono,email')
         .in('id', unicos.slice(i, i + 300))
       if (error) throw new Error(error.message)

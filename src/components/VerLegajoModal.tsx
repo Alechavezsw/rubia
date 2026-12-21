@@ -37,6 +37,7 @@ import {
 import { calcularSaldoVacaciones } from '../utils/rrhhVacacionesSaldo'
 import { rrhhOnboardingResumenUsuario, rrhhMedicinaListar } from '../services/rrhhExtendidoService'
 import './VerLegajoModal.css'
+import { ImagenPrivada } from './ArchivoPrivado'
 
 type VerLegajoModalProps = {
   usuario: UsuarioRecord
@@ -1117,7 +1118,7 @@ const VerLegajoModal = ({
             {/* Foto del empleado */}
             {legajo.foto_url && (
               <div className="ver-legajo-photo-section">
-                <img 
+                <ImagenPrivada 
                   src={legajo.foto_url} 
                   alt={`Foto de ${legajo.nombre || empleadoNombre}`}
                   className="ver-legajo-photo"

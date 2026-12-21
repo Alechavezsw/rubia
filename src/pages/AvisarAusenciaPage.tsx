@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import apiService from '../services/api'
 import type { SolicitudPermiso } from '../types/api'
 import './AvisarAusenciaPage.css'
+import { EnlacePrivado } from '../components/ArchivoPrivado'
 
 const MOTIVOS = [
   'Enfermedad / consulta médica',
@@ -525,9 +526,9 @@ export default function AvisarAusenciaPage() {
                   {s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ` → ${s.fecha_fin}` : ''}
                 </p>
                 {s.archivo_adjunto_url ? (
-                  <a href={s.archivo_adjunto_url} target="_blank" rel="noreferrer">
+                  <EnlacePrivado href={s.archivo_adjunto_url} target="_blank" rel="noreferrer">
                     Ver adjunto enviado a RRHH
-                  </a>
+                  </EnlacePrivado>
                 ) : (
                   <label className="avisar-ausencia-adjuntar">
                     {uploadingAdjuntoId === s.id ? 'Subiendo…' : '📎 Subir certificado a RRHH'}

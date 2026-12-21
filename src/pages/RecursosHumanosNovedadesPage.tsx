@@ -68,6 +68,7 @@ import {
   TARDANZAS_POR_DIA_DESCUENTO
 } from '../utils/liquidacionMensual'
 import './RecursosHumanosNovedadesPage.css'
+import { EnlacePrivado } from '../components/ArchivoPrivado'
 
 type GrupoCounts = Partial<Record<RrhhNovedadGrupo, number>>
 
@@ -1628,9 +1629,9 @@ const RecursosHumanosNovedadesPage = () => {
                 <ul className="rrhh-novedades-adj-list">
                   {adjuntos.map((a, i) => (
                     <li key={a.url + i}>
-                      <a href={a.url} target="_blank" rel="noreferrer">
+                      <EnlacePrivado href={a.url} target="_blank" rel="noreferrer">
                         {a.nombre}
-                      </a>{' '}
+                      </EnlacePrivado>{' '}
                       <button
                         type="button"
                         className="linklike danger"

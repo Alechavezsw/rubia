@@ -1,4 +1,5 @@
 import type { EmpleadoRelojTablet } from './relojTabletApi'
+import { enlaceVisible, rutaPrivada } from '../../utils/archivoPrivado'
 
 const MODEL_URI = '/models/face-api'
 /**
@@ -90,7 +91,8 @@ export function legajoImageUrlForFace(url: string): string {
   } catch {
     u = fotoKeyFromUrl(u)
   }
-  if (u.includes('/storage/v1/object/public/')) {
+  // Las fotos del bucket privado se abren con un enlace temporal, sin achicar.
+  if (u.includes('/storage/v1/object/public/') && !rutaPrivada(u)) {
     const rendered = u.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/')
     const sep = rendered.includes('?') ? '&' : '?'
     return `${rendered}${sep}width=448&height=448&resize=contain&quality=85`
@@ -223,7 +225,7 @@ async function descriptorFromFotoUrl(fotoUrl: string): Promise<Float32Array | nu
   const api = await loadFaceApi()
   for (const u of candidates) {
     try {
-      const img = await loadImageElement(u)
+      const img = await loadImageElement(await enlaceVisible(u))
       const desc = await descriptorFromImageSource(api, img)
       if (desc) {
         descriptorCache.set(key, desc)

@@ -54,6 +54,7 @@ const Login = ({ onLogin }: LoginProps) => {
 
         persistStaffSession(usuarioData, {
           token: response.data.token,
+          paseBase: response.data.paseBase,
           loginName: response.data.loginName ?? usuario.trim()
         })
         flushSync(() => onLogin(usuarioData))

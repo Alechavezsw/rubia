@@ -1,0 +1,1315 @@
+/*
+ * Temática automotriz de Rubia Motors.
+ * Capa global encima de style.css y tema-dia.css: tipografía, fondo de ruta
+ * nocturna, paneles de vidrio, franja de carrera, bandera a cuadros, botones
+ * con librea y el cargador con forma de llanta.
+ * Los colores de marca (azul marino del logo) no cambian: se suma un rojo de
+ * competición solo como acento.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap');
+
+:root {
+  --racing-red: #e03131;
+  --racing-red-strong: #c92a2a;
+  --racing-white: #f8f9fb;
+  --font-display: 'Saira', 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Barlow', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --checker: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* Números que cambian (reloj, contadores, importes) sin saltos de ancho. */
+.header-status-card,
+[class*='count'],
+[class*='badge'],
+[class*='contador'],
+[class*='importe'],
+[class*='precio'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Cabecera: franja de carrera roja y blanca arriba ---- */
+
+:root .tp-header {
+  position: relative;
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 6px 0 var(--racing-white),
+    inset 0 9px 0 var(--racing-red),
+    0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-tema='dia'] .tp-header {
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 6px 0 var(--racing-white),
+    inset 0 9px 0 #243064,
+    0 14px 36px rgba(15, 23, 42, 0.12);
+}
+
+/* Bandera a cuadros que se desvanece en la esquina derecha. */
+:root .tp-header::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 0;
+  width: 220px;
+  height: 64px;
+  color: rgba(255, 255, 255, 0.14);
+  background: var(--checker) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 85%),
+    linear-gradient(to bottom, #000 0%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 0%, transparent 85%),
+    linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-composite: intersect;
+  border-top-right-radius: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-tema='dia'] .tp-header::after {
+  color: rgba(36, 48, 100, 0.12);
+}
+
+/* ---- Tablero: columnas como carriles ---- */
+
+:root .board-panel {
+  position: relative;
+}
+
+/* Línea de carril discontinua arriba del tablero. */
+:root .board-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--racing-red) 0 28px,
+    transparent 28px 44px
+  );
+  border-radius: 0 0 3px 3px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ---- Cargador: llanta que gira ---- */
+
+.loading-container .spinner {
+  width: 56px;
+  height: 56px;
+  border: 6px solid #1d2130;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #e9ecef 0 5px, #868e96 6px 8px, transparent 9px),
+    repeating-conic-gradient(from 0deg, #ced4da 0 10deg, transparent 10deg 72deg),
+    radial-gradient(circle, transparent 0 17px, #adb5bd 18px 20px, transparent 21px),
+    #343a40;
+  box-shadow:
+    0 0 0 2px var(--racing-red),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+  animation: spin 0.9s linear infinite;
+}
+
+/* ---- Botones: respuesta al apretar ---- */
+
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+/* ---- Foco visible con acento de competición ---- */
+
+:focus-visible {
+  outline-color: var(--racing-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-container .spinner {
+    animation-duration: 3s;
+  }
+
+  button:not(:disabled):active {
+    scale: none;
+  }
+}
+
+/* ---- Botones de acción rápida: librea de competición ---- */
+
+:root .library-button-container .library-button-group > button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9px 9px 9px 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Doble franja diagonal, como la de un auto de carrera. */
+:root .library-button-container .library-button-group > button::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 1px;
+  width: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.28) 0 3px,
+    transparent 3px 6px,
+    rgba(255, 255, 255, 0.28) 6px 9px
+  );
+  transform: skewX(-24deg);
+  pointer-events: none;
+  z-index: -1;
+  transition: translate 0.25s ease, opacity 0.25s ease;
+  opacity: 0.8;
+}
+
+:root .library-button-container .library-button-group > button:hover::after {
+  translate: 3px 0;
+  opacity: 1;
+}
+
+:root[data-tema='dia'] .library-button-container .library-button-group > button::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45) 0 3px,
+    transparent 3px 6px,
+    rgba(255, 255, 255, 0.45) 6px 9px
+  );
+}
+
+:root .library-button-container .btn-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---- Botones redondos de la cabecera: anillo de arranque ---- */
+
+:root .insights-toggle-btn:hover,
+:root .insights-toggle-btn[aria-expanded='true'] {
+  box-shadow:
+    0 0 0 2px rgba(224, 49, 49, 0.55),
+    0 0 12px rgba(224, 49, 49, 0.35);
+}
+
+/* ---- Barras de desplazamiento con dibujo de cubierta ---- */
+
+:root ::-webkit-scrollbar-thumb {
+  background-color: #3a4366;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.12) 0 3px,
+    transparent 3px 7px
+  );
+  border-radius: 999px;
+}
+
+:root[data-tema='dia'] ::-webkit-scrollbar-thumb {
+  background-color: #8a93b2;
+}
+
+/* ---- Fondo de la app: la ruta de noche detrás de todo ---- */
+
+:root body {
+  background:
+    linear-gradient(rgba(8, 10, 26, 0.15), rgba(8, 10, 26, 0.5)),
+    url('/fondos/rubia.svg') center / cover no-repeat fixed,
+    #0b1030;
+}
+
+:root[data-tema='dia'] body {
+  background:
+    linear-gradient(rgba(244, 246, 251, 0.62), rgba(236, 240, 248, 0.8)),
+    url('/fondos/rubia.svg') center / cover no-repeat fixed,
+    #eef1f8;
+}
+
+/* El contenedor del tablero deja ver el fondo del body. */
+:root .trello-plot-app,
+:root[data-tema='dia'] .trello-plot-app {
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  :root body,
+  :root[data-tema='dia'] body {
+    background-attachment: scroll;
+  }
+}
+
+/* ---- Paneles de vidrio esmerilado ---- */
+
+:root .tp-header,
+:root .filters-bar,
+:root .board-panel {
+  position: relative;
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgba(224, 49, 49, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(127, 148, 222, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(24, 31, 68, 0.74), rgba(9, 12, 30, 0.84));
+  background-size: auto;
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+:root .filters-bar,
+:root .board-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 28px rgba(3, 5, 18, 0.38),
+    0 32px 64px rgba(3, 5, 18, 0.28);
+}
+
+:root .tp-header {
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 6px 0 var(--racing-white),
+    inset 0 9px 0 var(--racing-red),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 28px rgba(3, 5, 18, 0.4),
+    0 32px 64px rgba(3, 5, 18, 0.3);
+}
+
+:root[data-tema='dia'] .tp-header,
+:root[data-tema='dia'] .filters-bar,
+:root[data-tema='dia'] .board-panel {
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgba(224, 49, 49, 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(74, 98, 184, 0.14), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(240, 243, 250, 0.74));
+  border-color: rgba(36, 48, 100, 0.14);
+}
+
+:root[data-tema='dia'] .filters-bar,
+:root[data-tema='dia'] .board-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    0 28px 56px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-tema='dia'] .tp-header {
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 6px 0 var(--racing-white),
+    inset 0 9px 0 #243064,
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 10px 24px rgba(15, 23, 42, 0.1),
+    0 28px 56px rgba(15, 23, 42, 0.08);
+}
+
+/* El desenfoque va en una capa aparte para no alterar modales ni menús. */
+:root .tp-header::before,
+:root .filters-bar::before,
+:root .board-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---- Cabecera: logo con brillo ---- */
+
+:root .header-logo {
+  filter: drop-shadow(0 2px 10px rgba(127, 148, 222, 0.45));
+  transition: filter 0.25s ease;
+}
+
+:root .header-brand:hover .header-logo {
+  filter: drop-shadow(0 2px 14px rgba(224, 49, 49, 0.55));
+}
+
+:root[data-tema='dia'] .header-logo {
+  filter: drop-shadow(0 2px 6px rgba(36, 48, 100, 0.2));
+}
+
+/* ---- Columnas: boxes del taller ---- */
+
+:root .board-column {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--column-accent) 24%, rgba(18, 22, 48, 0.8)) 0%,
+    color-mix(in srgb, var(--column-accent) 5%, rgba(11, 14, 32, 0.72)) 55%
+  );
+  border-color: color-mix(in srgb, var(--column-accent) 38%, rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 3px 0 var(--column-accent),
+    inset 0 4px 0 rgba(255, 255, 255, 0.12),
+    0 10px 24px rgba(3, 5, 18, 0.35);
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+:root .board-column:hover {
+  translate: 0 -3px;
+  border-color: color-mix(in srgb, var(--column-accent) 60%, rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 3px 0 var(--column-accent),
+    inset 0 4px 0 rgba(255, 255, 255, 0.12),
+    0 16px 34px rgba(3, 5, 18, 0.45),
+    0 0 28px color-mix(in srgb, var(--column-accent) 28%, transparent);
+}
+
+:root[data-tema='dia'] .board-column {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--column-accent) 24%, rgba(255, 255, 255, 0.94)) 0%,
+    color-mix(in srgb, var(--column-accent) 6%, rgba(255, 255, 255, 0.86)) 55%
+  );
+  box-shadow:
+    inset 0 3px 0 var(--column-accent),
+    0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-tema='dia'] .board-column:hover {
+  box-shadow:
+    inset 0 3px 0 var(--column-accent),
+    0 16px 32px rgba(15, 23, 42, 0.12),
+    0 0 26px color-mix(in srgb, var(--column-accent) 22%, transparent);
+}
+
+:root .column-eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+}
+
+/* Contador de la columna: número de auto en su círculo. */
+:root .column-pill {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 0 4px color-mix(in srgb, var(--column-accent) 55%, transparent),
+    0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Columna vacía: box libre con marcas de piso. */
+:root .column-empty {
+  border-color: color-mix(in srgb, var(--column-accent) 40%, transparent);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--column-accent) 9%, transparent) 0 10px,
+    transparent 10px 20px
+  );
+  border-radius: 12px;
+}
+
+/* ---- Chips de etapas ---- */
+
+:root .chip {
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    translate 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:root .chip:hover {
+  translate: 0 -1px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 14px rgba(3, 5, 18, 0.3);
+}
+
+:root[data-tema='dia'] .chip {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+:root[data-tema='dia'] .chip:hover {
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* ---- Campos de búsqueda: foco con luz de freno ---- */
+
+:root .filters-bar input:focus,
+:root .filters-bar input:focus-visible {
+  outline: none;
+  border-color: var(--racing-red);
+  box-shadow:
+    0 0 0 3px rgba(224, 49, 49, 0.2),
+    0 0 18px rgba(224, 49, 49, 0.18);
+}
+
+/* ---- Flechas del carril ---- */
+
+:root .board-rail-arrow {
+  transition:
+    scale 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:root .board-rail-arrow:hover {
+  scale: 1.08;
+  box-shadow:
+    0 0 0 2px rgba(224, 49, 49, 0.6),
+    0 8px 20px rgba(3, 5, 18, 0.4);
+}
+
+/* ---- Entrada en escena: los paneles llegan de a uno ---- */
+
+@keyframes rubia-llegada {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+:root .tp-header,
+:root .filters-bar,
+:root .board-panel,
+:root .board-column {
+  animation: rubia-llegada 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+:root .filters-bar {
+  animation-delay: 0.08s;
+}
+
+:root .board-panel {
+  animation-delay: 0.16s;
+}
+
+:root .board-column:nth-child(1) { animation-delay: 0.22s; }
+:root .board-column:nth-child(2) { animation-delay: 0.28s; }
+:root .board-column:nth-child(3) { animation-delay: 0.34s; }
+:root .board-column:nth-child(4) { animation-delay: 0.4s; }
+:root .board-column:nth-child(5) { animation-delay: 0.46s; }
+:root .board-column:nth-child(n + 6) { animation-delay: 0.52s; }
+
+@media (max-width: 900px) {
+  :root .tp-header::before,
+  :root .filters-bar::before,
+  :root .board-panel::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .tp-header,
+  :root .filters-bar,
+  :root .board-panel,
+  :root .board-column {
+    animation: none;
+  }
+
+  :root .board-column:hover,
+  :root .chip:hover {
+    translate: none;
+  }
+
+  :root .board-rail-arrow:hover {
+    scale: none;
+  }
+}
+
+/* ==== Pantallas de la concesionaria (Vehículos, Operaciones, Consultas…) ==== */
+
+:root .rm-pagina {
+  --rm-vidrio: rgba(22, 28, 62, 0.72);
+  --rm-vidrio-fuerte: rgba(18, 23, 52, 0.86);
+  --rm-borde: rgba(255, 255, 255, 0.1);
+  --rm-sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(3, 5, 18, 0.32);
+  background: transparent;
+}
+
+:root[data-tema='dia'] .rm-pagina {
+  --rm-vidrio: rgba(255, 255, 255, 0.8);
+  --rm-vidrio-fuerte: rgba(255, 255, 255, 0.94);
+  --rm-borde: rgba(36, 48, 100, 0.14);
+  --rm-sombra: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Navegación: barra de vidrio con franja de carrera. */
+:root .rm-nav {
+  position: relative;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--rm-borde);
+  border-radius: 16px;
+  background: var(--rm-vidrio);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 5px 0 var(--racing-white),
+    var(--rm-sombra);
+}
+
+:root .rm-nav-item,
+:root .rm-nav-inicio {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:root .rm-nav-item.active {
+  background: linear-gradient(135deg, #33468f, #243064);
+  box-shadow:
+    inset 0 -3px 0 var(--racing-red),
+    0 6px 14px rgba(36, 48, 100, 0.35);
+}
+
+/* Título con marca de salida. */
+:root .rm-cabecera h1 {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+:root .rm-cabecera h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 8px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--racing-red) 0 3px,
+    transparent 3px 5px,
+    var(--racing-red) 5px 8px
+  );
+  transform: skewX(-14deg);
+}
+
+/* Botones. */
+:root .rm-btn {
+  background: var(--rm-vidrio-fuerte);
+  border-color: var(--rm-borde);
+  transition:
+    translate 0.14s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    filter 0.16s ease;
+}
+
+:root .rm-btn:hover:not(:disabled) {
+  translate: 0 -1px;
+  box-shadow: 0 8px 18px rgba(3, 5, 18, 0.25);
+}
+
+:root .rm-btn--pri {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, #3a4f9f, #243064 60%, #1a2450);
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 18px rgba(36, 48, 100, 0.35);
+}
+
+:root .rm-btn--pri::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 2px;
+  width: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--racing-red) 0 3px,
+    transparent 3px 6px,
+    rgba(255, 255, 255, 0.7) 6px 9px
+  );
+  transform: skewX(-24deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+:root .rm-btn--pri:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+/* Indicadores: relojes del tablero. */
+:root .rm-kpi {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--rm-borde);
+  background: var(--rm-vidrio);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: var(--rm-sombra);
+  transition:
+    translate 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+/* Arco de velocímetro en la esquina. */
+:root .rm-kpi::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  bottom: -40px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 6px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  border-top-color: var(--racing-red);
+  border-right-color: color-mix(in srgb, var(--racing-red) 45%, transparent);
+  opacity: 0.55;
+  rotate: -30deg;
+  transition: rotate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+:root button.rm-kpi:hover,
+:root .rm-kpi[aria-pressed='true'] {
+  translate: 0 -2px;
+  border-color: var(--racing-red);
+}
+
+:root button.rm-kpi:hover::after,
+:root .rm-kpi[aria-pressed='true']::after {
+  rotate: 25deg;
+  opacity: 0.9;
+}
+
+:root .rm-kpi[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1px var(--racing-red),
+    0 10px 24px rgba(224, 49, 49, 0.2);
+}
+
+:root .rm-kpi span {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11.5px;
+}
+
+:root .rm-kpi strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+/* Filtros y campos. */
+:root .rm-filtros input,
+:root .rm-filtros select {
+  background-color: var(--rm-vidrio-fuerte);
+  border-color: var(--rm-borde);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+:root .rm-filtros input:focus,
+:root .rm-filtros select:focus,
+:root .rm-campo :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--racing-red);
+  box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.2);
+}
+
+/* Fichas de autos, filas y tarjetas. */
+:root .rm-auto,
+:root .rm-fila,
+:root .rm-tarjeta {
+  border-color: var(--rm-borde);
+  background: var(--rm-vidrio-fuerte);
+  box-shadow: var(--rm-sombra);
+  transition:
+    translate 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+:root .rm-auto:hover,
+:root .rm-fila:hover,
+:root .rm-tarjeta:hover {
+  translate: 0 -3px;
+  border-color: var(--racing-red);
+  box-shadow:
+    0 16px 32px rgba(3, 5, 18, 0.3),
+    0 0 22px rgba(224, 49, 49, 0.16);
+}
+
+:root .rm-foto img {
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root .rm-auto:hover .rm-foto img {
+  scale: 1.05;
+}
+
+:root .rm-foto {
+  overflow: hidden;
+  box-shadow: inset 0 -3px 0 var(--racing-red);
+}
+
+:root .rm-foto-vacia {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--brand) 10%, transparent) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+:root .rm-precio {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+:root .rm-chip {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+/* Lista vacía: box libre. */
+:root .rm-vacio {
+  border-color: var(--rm-borde);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--brand) 8%, transparent) 0 12px,
+      transparent 12px 24px
+    ),
+    var(--rm-vidrio);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+:root .rm-error {
+  background: color-mix(in srgb, var(--danger) 12%, var(--rm-vidrio-fuerte));
+}
+
+/* Tablero de etapas de los módulos. */
+:root .rm-columna {
+  border: 1px solid var(--rm-borde);
+  background: var(--rm-vidrio);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 3px 0 var(--brand), var(--rm-sombra);
+}
+
+:root .rm-columna h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Llegada escalonada. */
+:root .rm-nav,
+:root .rm-cabecera,
+:root .rm-kpi,
+:root .rm-filtros,
+:root .rm-auto,
+:root .rm-fila,
+:root .rm-columna {
+  animation: rubia-llegada 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+:root .rm-cabecera { animation-delay: 0.05s; }
+:root .rm-kpi:nth-child(1) { animation-delay: 0.1s; }
+:root .rm-kpi:nth-child(2) { animation-delay: 0.14s; }
+:root .rm-kpi:nth-child(3) { animation-delay: 0.18s; }
+:root .rm-kpi:nth-child(4) { animation-delay: 0.22s; }
+:root .rm-kpi:nth-child(5) { animation-delay: 0.26s; }
+:root .rm-kpi:nth-child(n + 6) { animation-delay: 0.3s; }
+:root .rm-filtros { animation-delay: 0.32s; }
+:root :is(.rm-auto, .rm-fila, .rm-columna) { animation-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.rm-nav, .rm-cabecera, .rm-kpi, .rm-filtros, .rm-auto, .rm-fila, .rm-columna) {
+    animation: none;
+  }
+
+  :root :is(.rm-auto, .rm-fila, .rm-tarjeta, .rm-btn, .rm-kpi):hover {
+    translate: none;
+  }
+}
+
+/* El modo día se genera aclarando los colores oscuros: estos dos conservan el azul del logo. */
+:root[data-tema='dia'] .rm-pagina .rm-nav-item.active {
+  background: linear-gradient(135deg, #33468f, #243064);
+  color: #fff;
+}
+
+:root[data-tema='dia'] .rm-pagina .rm-btn--pri {
+  background: linear-gradient(135deg, #3a4f9f, #243064 60%, #1a2450);
+  color: #fff;
+  border-color: rgba(36, 48, 100, 0.4);
+}
+
+/* ==== CRM de Ventas: sala de ventas de la concesionaria ==== */
+
+/* Colores por tema. Van con data-tema en el selector para que el generador
+   del modo día no los toque. */
+:root:not([data-tema='dia']) .ventas-page {
+  --ra-vidrio: rgba(22, 28, 62, 0.74);
+  --ra-vidrio-fuerte: rgba(13, 17, 42, 0.88);
+  --ra-vidrio-suave: rgba(255, 255, 255, 0.05);
+  --ra-linea: rgba(255, 255, 255, 0.11);
+  --ra-sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(3, 5, 18, 0.36);
+  --ra-sombra-alta: 0 18px 38px rgba(3, 5, 18, 0.48);
+  --ra-raya: rgba(255, 255, 255, 0.06);
+  --ra-cuadro: rgba(255, 255, 255, 0.1);
+  --ra-titulo: #ffffff;
+}
+
+:root[data-tema='dia'] .ventas-page {
+  --ra-vidrio: rgba(255, 255, 255, 0.8);
+  --ra-vidrio-fuerte: rgba(255, 255, 255, 0.94);
+  --ra-vidrio-suave: rgba(36, 48, 100, 0.05);
+  --ra-linea: rgba(36, 48, 100, 0.15);
+  --ra-sombra: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.09);
+  --ra-sombra-alta: 0 18px 38px rgba(15, 23, 42, 0.16);
+  --ra-raya: rgba(36, 48, 100, 0.06);
+  --ra-cuadro: rgba(36, 48, 100, 0.1);
+  --ra-titulo: #172048;
+}
+
+:root[data-tema] .ventas-page {
+  --ra-azul: linear-gradient(135deg, #3a4f9f, #243064 58%, #1a2450);
+  --ra-turbo: linear-gradient(135deg, #243064 0%, #33468f 45%, #e03131 130%);
+  --inicio-acento: linear-gradient(180deg, #ff5a5a, #c92a2a);
+  background: transparent;
+}
+
+/* ---- Cabecera ---- */
+
+:root[data-tema] .ventas-page .crm-header {
+  position: relative;
+  background: var(--ra-vidrio);
+  border: 1px solid var(--ra-linea);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    inset 0 6px 0 var(--racing-white),
+    inset 0 9px 0 #243064,
+    var(--ra-sombra);
+  animation: rubia-llegada 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Bandera a cuadros en la esquina. */
+:root[data-tema] .ventas-page .crm-header::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 0;
+  width: 260px;
+  height: 70px;
+  color: var(--ra-cuadro);
+  background: var(--checker) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 85%);
+  mask-image: linear-gradient(to left, #000, transparent 85%);
+  border-top-right-radius: 14px;
+  pointer-events: none;
+}
+
+:root[data-tema] .ventas-page .crm-header__hero,
+:root[data-tema] .ventas-page .crm-tabs {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-tema] .ventas-page .crm-header__icon {
+  background: var(--ra-azul);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow:
+    inset 0 -3px 0 var(--racing-red),
+    0 8px 20px rgba(36, 48, 100, 0.4);
+}
+
+:root[data-tema] .ventas-page .crm-header__kicker {
+  font-family: var(--font-display);
+  color: var(--racing-red);
+  letter-spacing: 0.2em;
+}
+
+:root[data-tema] .ventas-page .crm-header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ra-titulo);
+}
+
+/* ---- Botones ---- */
+
+:root[data-tema] .ventas-page .btn-primary,
+:root[data-tema] .ventas-page .bandeja-ia__btn.is-primario {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ra-turbo);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 18px rgba(36, 48, 100, 0.35);
+  transition:
+    translate 0.14s ease,
+    filter 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+/* Destello que cruza el botón al pasar el mouse. */
+:root[data-tema] .ventas-page .btn-primary::after,
+:root[data-tema] .ventas-page .bandeja-ia__btn.is-primario::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-24deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+:root[data-tema] .ventas-page .btn-primary:hover:not(:disabled),
+:root[data-tema] .ventas-page .bandeja-ia__btn.is-primario:hover:not(:disabled) {
+  translate: 0 -1px;
+  filter: brightness(1.1);
+  background: var(--ra-turbo);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 24px rgba(224, 49, 49, 0.3);
+}
+
+:root[data-tema] .ventas-page .btn-primary:hover:not(:disabled)::after,
+:root[data-tema] .ventas-page .bandeja-ia__btn.is-primario:hover:not(:disabled)::after {
+  left: 120%;
+}
+
+:root[data-tema] .ventas-page .btn-secondary,
+:root[data-tema] .ventas-page .bandeja-ia__btn:not(.is-primario) {
+  background: var(--ra-vidrio-fuerte);
+  border-color: var(--ra-linea);
+  transition:
+    translate 0.14s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:root[data-tema] .ventas-page .btn-secondary:hover:not(:disabled),
+:root[data-tema] .ventas-page .bandeja-ia__btn:not(.is-primario):hover:not(:disabled) {
+  translate: 0 -1px;
+  border-color: var(--racing-red);
+  box-shadow: 0 8px 18px rgba(3, 5, 18, 0.2);
+}
+
+/* ---- Pestañas: selector de marchas ---- */
+
+:root[data-tema] .ventas-page .crm-tabs {
+  background: var(--ra-vidrio-suave);
+  border-color: var(--ra-linea);
+}
+
+:root[data-tema] .ventas-page .tab-button {
+  position: relative;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+:root[data-tema] .ventas-page .tab-button:not(.active):hover {
+  background: var(--ra-vidrio-suave);
+  box-shadow: inset 0 -2px 0 var(--racing-red);
+}
+
+:root[data-tema] .ventas-page .tab-button.active {
+  background: var(--ra-azul);
+  color: #fff;
+  box-shadow:
+    inset 0 -3px 0 var(--racing-red),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 18px rgba(36, 48, 100, 0.4);
+}
+
+:root[data-tema] .ventas-page .tab-button.active .crm-tab-count {
+  background: var(--racing-red);
+  color: #fff;
+}
+
+:root[data-tema] .ventas-page .crm-tab-count {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Inicio: bienvenida tipo línea de largada ---- */
+
+:root[data-tema] .ventas-page .inicio__hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 140% at 0% 0%, rgba(224, 49, 49, 0.16), transparent 55%),
+    radial-gradient(80% 120% at 100% 100%, rgba(74, 98, 184, 0.24), transparent 60%),
+    var(--ra-vidrio);
+  border: 1px solid var(--ra-linea);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--ra-sombra);
+  animation: rubia-llegada 0.45s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Franja de largada a cuadros en el borde izquierdo. */
+:root[data-tema] .ventas-page .inicio__hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  color: var(--ra-titulo);
+  opacity: 0.55;
+  background: var(--checker) 0 0 / 14px 14px;
+  pointer-events: none;
+}
+
+/* Líneas de velocidad. */
+:root[data-tema] .ventas-page .inicio__hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--ra-raya) 60%, transparent) 30% 28% / 46% 2px no-repeat,
+    linear-gradient(90deg, transparent, var(--ra-raya) 60%, transparent) 60% 52% / 38% 2px no-repeat,
+    linear-gradient(90deg, transparent, var(--ra-raya) 60%, transparent) 45% 76% / 52% 2px no-repeat;
+  pointer-events: none;
+}
+
+:root[data-tema] .ventas-page .inicio__hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-tema] .ventas-page .inicio__hero > div:first-child {
+  padding-left: 14px;
+}
+
+:root[data-tema] .ventas-page .inicio__hero h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ra-titulo);
+}
+
+:root[data-tema] .ventas-page .inicio__fecha {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--racing-red);
+}
+
+/* ---- Indicadores: relojes del tablero ---- */
+
+:root[data-tema] .ventas-page :is(.inicio__kpi, .rend__kpi-meta) {
+  position: relative;
+  overflow: hidden;
+  background: var(--ra-vidrio);
+  border: 1px solid var(--ra-linea);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: var(--ra-sombra);
+  transition:
+    translate 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+  animation: rubia-llegada 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+:root[data-tema] .ventas-page .inicio__kpi::after {
+  content: '';
+  position: absolute;
+  right: -28px;
+  bottom: -44px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 7px solid var(--ra-cuadro);
+  border-top-color: var(--racing-red);
+  border-right-color: color-mix(in srgb, var(--racing-red) 45%, transparent);
+  rotate: -35deg;
+  opacity: 0.7;
+  transition: rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+:root[data-tema] .ventas-page .inicio__kpi:hover {
+  translate: 0 -3px;
+  border-color: var(--racing-red);
+  box-shadow: var(--ra-sombra-alta);
+}
+
+:root[data-tema] .ventas-page .inicio__kpi:hover::after {
+  rotate: 40deg;
+  opacity: 1;
+}
+
+:root[data-tema] .ventas-page .inicio__kpi > span {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+}
+
+:root[data-tema] .ventas-page .inicio__kpi > strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ra-titulo);
+}
+
+:root[data-tema] .ventas-page .inicio__kpi:nth-child(1) { animation-delay: 0.1s; }
+:root[data-tema] .ventas-page .inicio__kpi:nth-child(2) { animation-delay: 0.14s; }
+:root[data-tema] .ventas-page .inicio__kpi:nth-child(3) { animation-delay: 0.18s; }
+:root[data-tema] .ventas-page .inicio__kpi:nth-child(4) { animation-delay: 0.22s; }
+:root[data-tema] .ventas-page .inicio__kpi:nth-child(n + 5) { animation-delay: 0.26s; }
+
+/* ---- Paneles ---- */
+
+:root[data-tema] .ventas-page :is(
+  .inicio__panel,
+  .filtros-section,
+  .ventas-pipeline__col,
+  .ventas-presupuestos-intro,
+  .bandeja-ia,
+  .camp,
+  .crm-chat-leads,
+  .crm-oportunidades-legado,
+  .rend,
+  .vap-card,
+  .vlp-catalogo,
+  .vlp-carrito
+) {
+  background: var(--ra-vidrio);
+  border: 1px solid var(--ra-linea);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--ra-sombra);
+}
+
+:root[data-tema] .ventas-page :is(.inicio__panel, .ventas-pipeline__col) {
+  position: relative;
+  box-shadow:
+    inset 0 3px 0 #33468f,
+    var(--ra-sombra);
+  transition: box-shadow 0.2s ease, translate 0.2s ease;
+  animation: rubia-llegada 0.45s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+:root[data-tema] .ventas-page :is(.inicio__panel, .ventas-pipeline__col):hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 3px 0 var(--racing-red),
+    var(--ra-sombra-alta);
+}
+
+:root[data-tema] .ventas-page :is(.inicio__panel, .ventas-pipeline__col, .bandeja-ia, .camp, .rend) :is(h2, h3) {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ra-titulo);
+}
+
+/* Barras del gráfico: luces de freno. */
+:root[data-tema] .ventas-page .inicio__barra-col i {
+  background: var(--inicio-acento);
+  box-shadow: 0 0 10px rgba(224, 49, 49, 0.35);
+}
+
+:root[data-tema] .ventas-page .inicio__barra.is-hover i {
+  background: linear-gradient(180deg, #ffd43b, #ff5a5a);
+}
+
+:root[data-tema] .ventas-page .inicio__embudo-barra {
+  background: var(--ra-vidrio-suave);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+:root[data-tema] .ventas-page .inicio__embudo-barra > * {
+  background: linear-gradient(90deg, #33468f, #e03131);
+  border-radius: 999px;
+}
+
+/* Estados vacíos: box libre. */
+:root[data-tema] .ventas-page :is(.empty-state, .inicio__vacio) {
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ra-raya) 0 12px,
+    transparent 12px 24px
+  );
+}
+
+:root[data-tema] .ventas-page .empty-state {
+  border: 1px dashed var(--ra-linea);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+:root[data-tema] .ventas-page .inicio__vacio {
+  padding: 14px;
+}
+
+/* Campos. */
+:root[data-tema] .ventas-page :is(.filtro-select, .filtro-input, .vlp-input, .vlp-select) {
+  background-color: var(--ra-vidrio-fuerte);
+  border-color: var(--ra-linea);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+:root[data-tema] .ventas-page :is(.filtro-select, .filtro-input, .vlp-input, .vlp-select):focus {
+  outline: none;
+  border-color: var(--racing-red);
+  box-shadow: 0 0 0 3px rgba(224, 49, 49, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tema] .ventas-page :is(.crm-header, .inicio__hero, .inicio__kpi, .rend__kpi-meta, .inicio__panel, .ventas-pipeline__col) {
+    animation: none;
+  }
+
+  :root[data-tema] .ventas-page :is(.inicio__kpi, .inicio__panel, .ventas-pipeline__col, .btn-primary, .btn-secondary, .bandeja-ia__btn):hover {
+    translate: none;
+  }
+}

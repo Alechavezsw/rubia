@@ -12,7 +12,9 @@ const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
   { ruta: '/consultas', label: 'Consultas', col: 'consultas' },
   { ruta: '/tasaciones', label: 'Tasaciones', col: 'tasaciones' },
   { ruta: '/gestoria', label: 'Gestoría', col: 'tramites' },
-  { ruta: '/agenda', label: 'Agenda', col: 'agenda' }
+  { ruta: '/agenda', label: 'Agenda', col: 'agenda' },
+  // La calculadora no guarda nada: la ve quien puede ver las operaciones.
+  { ruta: '/financiacion', label: 'Financiación', col: 'operaciones' }
 ]
 
 export function Pagina({ titulo, acciones, error, children }: { titulo: string; acciones?: ReactNode; error?: string; children: ReactNode }) {

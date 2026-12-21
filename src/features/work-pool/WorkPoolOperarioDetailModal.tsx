@@ -4,6 +4,7 @@ import type { WorkPoolSector } from '../../types/workPool'
 import { WORK_POOL_ESTADO_LABELS } from '../../types/workPool'
 import type { WorkPoolOperarioRecommendation } from './workPoolOperarioRecommendations'
 import { loadOperarioWorkPoolDetail, type WorkPoolOperarioDetail } from './workPoolRepository'
+import { ImagenPrivada } from '../../components/ArchivoPrivado'
 
 const RANK_MEDAL = ['🥇', '🥈', '🥉']
 
@@ -85,7 +86,7 @@ export default function WorkPoolOperarioDetailModal({
         <header className="work-pool-op-modal__hero">
           <div className="work-pool-op-modal__avatar-wrap">
             {detail?.foto_url ? (
-              <img src={detail.foto_url} alt="" className="work-pool-op-modal__avatar" />
+              <ImagenPrivada src={detail.foto_url} alt="" className="work-pool-op-modal__avatar" />
             ) : (
               <span className="work-pool-op-modal__avatar work-pool-op-modal__avatar--fallback">{initials}</span>
             )}

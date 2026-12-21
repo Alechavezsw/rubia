@@ -7,6 +7,7 @@ import {
   type TipoDesvinculacionRrhh
 } from '../utils/rrhhBajaCatalog'
 import './DarDeBajaEmpleadoModal.css'
+import { EnlacePrivado } from './ArchivoPrivado'
 
 type DarDeBajaEmpleadoModalProps = {
   usuario: UsuarioRecord
@@ -190,9 +191,9 @@ const DarDeBajaEmpleadoModal = ({
               <ul className="dar-baja-adj-list">
                 {adjuntos.map((a, i) => (
                   <li key={a.url + i}>
-                    <a href={a.url} target="_blank" rel="noreferrer">
+                    <EnlacePrivado href={a.url} target="_blank" rel="noreferrer">
                       {a.nombre}
-                    </a>{' '}
+                    </EnlacePrivado>{' '}
                     <button
                       type="button"
                       className="dar-baja-adj-remove"

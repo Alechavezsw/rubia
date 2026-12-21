@@ -17,6 +17,7 @@ import {
   readStaffUsuario
 } from './utils/plotlabSession'
 import { esUsuarioSoloCafes } from './features/cafes/soloCafes'
+import { accesoPantalla } from './routes/accesoPantallas'
 import { operarioExternoHomeRoute } from './features/work-pool/workPoolOperarioExterno'
 import './app.css'
 import './plotlab-mobile.css'
@@ -166,6 +167,16 @@ function SoloCafesGate({ children }: { children: ReactNode }) {
   return limitado ? <Navigate to="/cafes" replace /> : children
 }
 
+/** La única parte pública es /web: el resto pide ingreso o está fuera de servicio. */
+function PantallasGate({ children }: { children: ReactNode }) {
+  const { pathname, search } = useLocation()
+  const acceso = accesoPantalla(pathname)
+  if (acceso === 'apagada') return <Navigate to={isStaffSession() ? '/' : '/web'} replace />
+  if (acceso === 'equipo' && !isStaffSession())
+    return <Navigate to={`/login?next=${encodeURIComponent(pathname + search)}`} replace />
+  return children
+}
+
 function App() {
   return (
     <PwaUpdateProvider>
@@ -207,6 +218,7 @@ function AppInner() {
           <EnvDebugGate />
           <TemaRuta mostrarBoton={isStaffAuthenticated} />
           <SoloCafesGate>
+          <PantallasGate>
           <Routes>
           <Route
             path="/embed/chat"
@@ -676,6 +688,7 @@ function AppInner() {
             }
           />
           </Routes>
+          </PantallasGate>
           </SoloCafesGate>
         </MensajeriaVoiceCallProvider>
       </BrowserRouter>

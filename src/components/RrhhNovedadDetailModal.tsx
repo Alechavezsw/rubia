@@ -7,6 +7,7 @@ import { downloadRrhhNovedadNotificacionPdf } from '../utils/rrhhNovedadNotifica
 import { useSignatureCanvas } from '../hooks/useSignatureCanvas'
 import apiService from '../services/api'
 import '../pages/RecursosHumanosNovedadesPage.css'
+import { EnlacePrivado, ImagenPrivada } from './ArchivoPrivado'
 
 type Props = {
   novedad: RrhhNovedad
@@ -226,22 +227,22 @@ const RrhhNovedadDetailModal = ({
                 {novedad.adjuntos.map((a, i) => (
                   <li key={a.url + i}>
                     {a.mime.startsWith('image/') ? (
-                      <a
+                      <EnlacePrivado
                         href={a.url}
                         target="_blank"
                         rel="noreferrer"
                         className="rrhh-novedades-detail-thumb-wrap"
                       >
-                        <img
+                        <ImagenPrivada
                           src={a.url}
                           alt={a.nombre}
                           className="rrhh-novedades-detail-thumb"
                           loading="lazy"
                         />
                         <span className="rrhh-novedades-detail-file-name">{a.nombre}</span>
-                      </a>
+                      </EnlacePrivado>
                     ) : (
-                      <a
+                      <EnlacePrivado
                         href={a.url}
                         target="_blank"
                         rel="noreferrer"
@@ -251,7 +252,7 @@ const RrhhNovedadDetailModal = ({
                           📄
                         </span>
                         {a.nombre}
-                      </a>
+                      </EnlacePrivado>
                     )}
                   </li>
                 ))}

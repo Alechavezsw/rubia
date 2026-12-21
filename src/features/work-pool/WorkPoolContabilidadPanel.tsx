@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Banknote, CheckCircle2, Wallet } from 'lucide-react'
 import type { WorkPoolFreelancerResumen, WorkPoolProduct } from '../../types/workPool'
 import { WORK_POOL_SECTOR_LABELS } from '../../types/workPool'
+import { ImagenPrivada } from '../../components/ArchivoPrivado'
 
 type Props = {
   product: WorkPoolProduct
@@ -147,7 +148,7 @@ export default function WorkPoolContabilidadPanel({
                   <td>
                     <div className="work-pool-conta-person">
                       {f.foto_url ? (
-                        <img
+                        <ImagenPrivada
                           src={f.foto_url}
                           alt=""
                           className="work-pool-conta-person__avatar work-pool-conta-person__avatar--photo"

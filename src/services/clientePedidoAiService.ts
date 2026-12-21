@@ -1,4 +1,5 @@
 import { plotLabFetch } from '../utils/plotLabApiOrigin'
+import { staffAuthHeaders } from './staffSession'
 
 export type PedidoEspecificacionIaResult = {
   descripcion_articulo: string
@@ -32,7 +33,7 @@ export async function generarPedidoDesdeEspecificacion(input: {
 export async function generarMockupImagenIa(prompt: string): Promise<string> {
   const resp = await plotLabFetch('/api/plotai/generate-image', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
     body: JSON.stringify({ prompt, aspectRatio: '16:9' })
   })
   const json = (await resp.json().catch(() => ({}))) as {

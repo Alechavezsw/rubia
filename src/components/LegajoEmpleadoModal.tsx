@@ -12,6 +12,7 @@ import type {
 import { CCTS_PLOT, cctEnConvenio } from '../utils/rrhhLibroSueldos'
 import { isoToArgentinaDateKey } from '../utils/dateUtils'
 import './LegajoEmpleadoModal.css'
+import { ImagenPrivada } from './ArchivoPrivado'
 
 const TIPOS_SERVICIO = [
   'Jornada completa',
@@ -327,7 +328,7 @@ const LegajoEmpleadoModal = ({ usuario, isOpen, onClose, onSave, onDarDeBaja }: 
               <label className="legajo-label">Foto del Empleado</label>
               <div className="legajo-foto-container">
                 {fotoPreview ? (
-                  <img src={fotoPreview} alt="Foto empleado" className="legajo-foto-preview" />
+                  <ImagenPrivada src={fotoPreview} alt="Foto empleado" className="legajo-foto-preview" />
                 ) : (
                   <div className="legajo-foto-placeholder">
                     <span>📷</span>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué le falta al sistema</title>
+<meta name="claude:search" content="Formulario para que una concesionaria de autos revise su nuevo sistema de gestión. Por cada módulo marca si está bien, si falta algo o si no lo usa, y escribe qué cambiaría. Al final arma un resumen para enviar por WhatsApp o copiar. Cuestionario de relevamiento, checklist de requisitos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1226);--ink:light-dark(#0b1a3a,#e9edf7);--mut:light-dark(#4a5677,#a9b3cc);--navy:#0b1f4d;--red:#e03131;--line:light-dark(#d6dcf3,#25335a);--card:light-dark(#f4f6fc,#101b36);--ok:#1b7f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,'Segoe UI',sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:900px;margin:0 auto}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:0;top:0;bottom:0;width:min(28vw,220px);background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/28px 28px;opacity:.09}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800;max-width:16ch}
+header p{max-width:62ch;color:#cfd8f0;margin:14px 0 0}
+.stripe{height:8px;background:var(--red)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:22px;max-width:520px}
+.bar{flex:1;height:10px;background:#ffffff26;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.prog span{font-weight:600;white-space:nowrap}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+section h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+section>.in>p{color:var(--mut);max-width:64ch}
+.item{border-top:1px solid var(--line);padding:22px 0}
+.item h3{font-size:21px;font-weight:600}
+.item .d{color:var(--mut);margin:6px 0 12px;max-width:66ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;background:var(--card)}
+.opts input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.opts label:has(input:checked){border-color:var(--red);color:var(--ink);background:light-dark(#fdecec,#3a1420)}
+.opts label:has(input[value=ok]:checked){border-color:var(--ok);background:light-dark(#e6f4ec,#0f2e20)}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.q label.t{display:block;font-weight:600;font-size:19px}
+.q .d{margin-bottom:0}
+.end{background:var(--navy);color:#fff}
+.end h2{font-size:clamp(28px,5vw,40px)}
+.end p{color:#cfd8f0;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button,.btn{font:600 17px Barlow,sans-serif;min-height:48px;padding:0 22px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pri{background:var(--red);color:#fff}
+.sec{background:#ffffff1f;color:#fff}
+pre{white-space:pre-wrap;background:#ffffff12;color:#e9edf7;padding:16px;border-radius:10px;font:15px/1.5 Barlow,sans-serif;max-height:340px;overflow:auto;margin-top:16px}
+#msg{min-height:1.5em;font-weight:600;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <h1>Qué le falta al sistema nuevo</h1>
+  <p>Armamos el sistema de gestión tomando lo que hoy usan en el sistema de gestión y en la app de presupuestos semanales. En cada punto marquen si está bien, si falta o hay que cambiar algo, o si no lo usan, y cuéntennos el detalle. Lo que completen queda guardado en este navegador hasta que lo envíen.</p>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="pnum">0 de 0</span></div>
+</div></header>
+<div class="stripe"></div>
+<nav><div class="in"><a href="#hecho">Ya está hecho</a><a href="#falta">Usan hoy y no está</a><a href="#preguntas">Preguntas</a><a href="#enviar">Enviar</a></div></nav>
+
+<form id="f">
+<section class="band" id="hecho"><div class="in">
+  <h2>Esto ya está en el sistema nuevo</h2>
+  <p>Confirmen que funciona como lo trabajan. Si algo no cierra, marquen «Falta o cambiar» y expliquen.</p>
+  <div id="lh"></div>
+</div></section>
+
+<section class="band" id="falta" style="background:var(--card)"><div class="in">
+  <h2>Lo usan hoy y todavía no está</h2>
+  <p>Lo vimos en sus sistemas actuales. Díganos cuáles necesitan sí o sí para arrancar, cuáles pueden esperar y cuáles no usan.</p>
+  <div id="lf"></div>
+</div></section>
+
+<section class="band" id="preguntas"><div class="in">
+  <h2>Preguntas para terminar de cerrarlo</h2>
+  <div id="lq"></div>
+</div></section>
+</form>
+
+<section class="band end" id="enviar"><div class="in">
+  <h2>Enviar respuestas</h2>
+  <p>Al tocar «Armar resumen» juntamos todo en un texto. Envíenlo por WhatsApp o cópienlo y mándenlo por mail.</p>
+  <div class="btns">
+    <button type="button" class="pri" id="armar">Armar resumen</button>
+    <a class="btn sec" id="wa" href="#enviar" hidden>Enviar por WhatsApp</a>
+    <button type="button" class="sec" id="copiar" hidden>Copiar texto</button>
+    <button type="button" class="sec" id="borrar">Empezar de nuevo</button>
+  </div>
+  <div id="msg" role="status"></div>
+  <pre id="res" hidden></pre>
+</div></section>
+
+<script>
+{
+const WHATSAPP = '' // número de destino con código de país, sin + ni espacios (ej. 5492640000000). Vacío: WhatsApp deja elegir el contacto.
+
+const HECHO = [
+ ['stock','Stock de vehículos','Usados, consignación y 0 km, con fotos, gastos, costo, precio de venta y margen. Estados: en preparación, disponible, reservado, vendido y baja.'],
+ ['operaciones','Operaciones de venta','Presupuesto, reserva, documentación, factura y entrega. Permuta, financiación, pagos (efectivo, transferencia, tarjeta, cheque, Mercado Pago) e impresión en PDF.'],
+ ['consultas','Consultas de interesados','Llegan desde la web, WhatsApp, salón, Instagram y teléfono, con su estado y el vendedor asignado.'],
+ ['tasaciones','Tasaciones de usados','Autos que les ofrecen, con revisión por puntos. Al aceptarlos entran solos al stock.'],
+ ['gestoria','Gestoría','Transferencias, patentamientos, prendas e informes, con pasos a tildar y vencimientos.'],
+ ['agenda','Agenda','Pruebas de manejo, entregas, turnos de registro y visitas.'],
+ ['financiacion','Calculadora de financiación','0 km Volkswagen, Renault y Ford, usados y leasing para empresas. Gastos de patentamiento automáticos según el valor y cuota por coeficiente.'],
+ ['web','Página web pública','Catálogo con fotos, favoritos, botón de consulta, «Vendé tu auto» y fotos de entregas.'],
+ ['datos','Datos pasados del sistema anterior','Vehículos, catálogo 0 km, clientes, proveedores, ventas y permutas, y presupuestos. Revisen si falta alguno o si hay datos que no quieren traer.'],
+ ['permisos','Usuarios y permisos','Cada persona entra con su usuario y ve solo lo de su rol (vendedor, gestoría, administración, gerencia).']
+]
+const FALTA = [
+ ['boletos','Boletos y contratos impresos','Boleto de compra, de venta y de permuta, contrato de consignación y acta de retiro. Si lo necesitan, mándennos los modelos que usan hoy.'],
+ ['cuotas','Planes de crédito propios y comprobantes de cuota','Planes con su lista de cuotas e impresión del comprobante de cada cuota.'],
+ ['tiposop','Compras y consignación externa como operación','Registrar cuando compran un auto o lo publican en consignación externa, no solo las ventas.'],
+ ['inversor','Titular y cliente o inversor por vehículo','Saber de quién es cada unidad y a qué inversor corresponde.'],
+ ['ubicaciones','Agencias y ubicaciones','Las sucursales y los lugares donde está cada auto (salón, taller de terceros, en preparación, etc.).'],
+ ['proveedores','Cuenta de proveedores','Comprobantes por proveedor, vencimientos y total a pagar.'],
+ ['precios','Actualización de precios del 0 km','Cambiar de una vez los precios de costo y venta del catálogo.'],
+ ['seguimiento','Seguimiento por vendedor','Entradas diarias por vendedor, gestiones pendientes y «siguiente paso».'],
+ ['portales','Publicación en portales','En qué portal está cada auto, texto listo para publicar y aviso para bajar la publicación cuando se vende.'],
+ ['busqueda','Búsqueda activa','Clientes que buscan un auto y aviso cuando entra uno parecido o lo ofrecen en permuta.'],
+ ['estadisticas','Estadísticas comerciales','Presupuestos y ventas por semana y por mes, por vendedor, por marca y autos más consultados.'],
+ ['motos','Motos eléctricas y lista de 0 km «precio fino»','Listas aparte que usan en la app de presupuestos.'],
+ ['asistente','Asistente con chat','El asistente de la pantalla de inicio que responde sobre stock y clientes.'],
+ ['parametros','Tablas de configuración','Tipos de cliente, estado civil, marcas, modelos, versiones, colores y tipos de vehículo.']
+]
+const PREG = [
+ ['p_circular','Circulares de financiación','La última que tenemos es la 70-26 de VWFS, vencida el 30/11. ¿Quién nos pasa las nuevas de cada marca y cada cuánto cambian?'],
+ ['p_factura','Facturación electrónica','¿Quieren facturar desde el sistema? ¿Con qué CUIT y puntos de venta? ¿Hoy facturan los autos, las comisiones o las dos cosas?'],
+ ['p_usuarios','Quiénes lo van a usar','Nombre y tarea de cada persona (vendedor, gestoría, administración, gerencia).'],
+ ['p_erp','Caja, contabilidad y personal','El sistema también trae caja, cuentas corrientes, contabilidad y recursos humanos. ¿Cuáles van a usar?'],
+ ['p_dolar','Cotización del dólar','¿Qué dólar usan para los precios en USD y quién lo actualiza?'],
+ ['p_comision','Comisiones de vendedores','¿Cómo se calculan? ¿Porcentaje fijo, por tipo de operación, por unidad?'],
+ ['p_fecha','Fecha para dejar el sistema anterior','¿Desde cuándo les gustaría trabajar solo con el nuevo?','date'],
+ ['p_otro','Algo más que falte','Cualquier cosa que hagan a diario y no hayamos nombrado.'],
+ ['p_nombre','Quién responde','Nombre y teléfono, por si tenemos que consultarles algo.','text']
+]
+
+const E = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const opts = (id, list) => `<div class="opts" role="radiogroup" aria-label="Respuesta">${list.map(([v,t]) => `<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}">${t}</label>`).join('')}</div>`
+const OH = [['ok','Está bien'],['cambiar','Falta o cambiar'],['nousa','No lo usamos']]
+const OF = [['ya','Lo necesitamos para arrancar'],['despues','Puede esperar'],['nousa','No lo usamos']]
+const item = (o) => ([id,t,d]) => `<div class="item"><h3>${E(t)}</h3><p class="d">${E(d)}</p>${opts(id,o)}<textarea id="${id}-n" placeholder="Comentarios (opcional)" aria-label="Comentarios sobre ${E(t)}"></textarea></div>`
+document.getElementById('lh').innerHTML = HECHO.map(item(OH)).join('')
+document.getElementById('lf').innerHTML = FALTA.map(item(OF)).join('')
+document.getElementById('lq').innerHTML = PREG.map(([id,t,d,k]) => `<div class="item q"><label class="t" for="${id}">${E(t)}</label><p class="d">${E(d)}</p>${k ? `<input type="${k}" id="${id}">` : `<textarea id="${id}"></textarea>`}</div>`).join('')
+
+const f = document.getElementById('f'), KEY = 'rubia-form-faltantes-v1'
+const fields = () => [...f.querySelectorAll('input,textarea')]
+const save = () => { const s = {}; for (const e of fields()) { if (e.type === 'radio') { if (e.checked) s[e.name] = e.value } else if (e.value) s[e.id] = e.value } try { localStorage.setItem(KEY, JSON.stringify(s)) } catch {} ; prog() }
+const load = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}') } catch {} ; for (const e of fields()) { if (e.type === 'radio') e.checked = s[e.name] === e.value; else if (s[e.id] != null) e.value = s[e.id] } }
+const total = HECHO.length + FALTA.length
+const prog = () => { const n = [...HECHO, ...FALTA].filter(([id]) => f.querySelector(`input[name="${id}"]:checked`)).length; document.getElementById('pbar').style.width = (n / total * 100) + '%'; document.getElementById('pnum').textContent = `${n} de ${total} puntos` }
+f.addEventListener('input', save); f.addEventListener('change', save)
+f.addEventListener('submit', e => e.preventDefault())
+
+const val = id => document.getElementById(id)?.value.trim() || ''
+const pick = (id, o) => { const c = f.querySelector(`input[name="${id}"]:checked`); return c ? o.find(x => x[0] === c.value)[1] : 'Sin responder' }
+const resumen = () => {
+  const L = ['*Rubia Motors · Qué le falta al sistema*', '']
+  const bloque = (titulo, list, o) => { L.push('*' + titulo + '*'); for (const [id,t] of list) { L.push(`• ${t}: ${pick(id,o)}`); const n = val(id + '-n'); if (n) L.push('   ' + n) } L.push('') }
+  bloque('Ya está hecho', HECHO, OH)
+  bloque('Usan hoy y no está', FALTA, OF)
+  L.push('*Preguntas*'); for (const [id,t] of PREG) { const v = val(id); if (v) L.push(`• ${t}: ${v}`) }
+  return L.join('\n')
+}
+const msg = t => document.getElementById('msg').textContent = t
+let texto = ''
+document.getElementById('armar').addEventListener('click', () => {
+  texto = resumen()
+  const pre = document.getElementById('res'), wa = document.getElementById('wa')
+  pre.textContent = texto; pre.hidden = false
+  wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`; wa.hidden = false
+  document.getElementById('copiar').hidden = false
+  msg('Resumen listo. Revísenlo y envíenlo.')
+})
+document.getElementById('copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(texto); msg('Texto copiado.') } catch { msg('No se pudo copiar: seleccionen el texto de abajo y cópienlo.') }
+})
+let armado = false
+document.getElementById('borrar').addEventListener('click', e => {
+  if (!armado) { armado = true; e.target.textContent = 'Tocá otra vez para borrar todo'; setTimeout(() => { armado = false; e.target.textContent = 'Empezar de nuevo' }, 4000); return }
+  try { localStorage.removeItem(KEY) } catch {}
+  f.reset(); prog(); armado = false; e.target.textContent = 'Empezar de nuevo'
+  document.getElementById('res').hidden = true; document.getElementById('wa').hidden = true; document.getElementById('copiar').hidden = true; msg('Formulario vacío.')
+})
+load(); prog()
+}
+</script>
+</body>
+</html>

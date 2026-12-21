@@ -98,9 +98,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        admin: resolve(__dirname, 'admin.html'),
-        'tablet-firma': resolve(__dirname, 'tablet-firma.html'),
-        'tablet-reloj': resolve(__dirname, 'tablet-reloj.html')
+        // tablet-firma.html y tablet-reloj.html están fuera de servicio (src/routes/accesoPantallas.ts).
+        admin: resolve(__dirname, 'admin.html')
       },
       output: {
         entryFileNames: 'assets/[name].[hash].js',

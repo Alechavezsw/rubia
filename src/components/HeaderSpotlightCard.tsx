@@ -12,6 +12,7 @@ import {
 import { fraseMotivacionalDelDia } from '../utils/fraseMotivacionalDia'
 import AtendidosStatsModal from './AtendidosStatsModal'
 import './HeaderSpotlightCard.css'
+import { ImagenPrivada } from './ArchivoPrivado'
 
 type Props = { userId: number | null | undefined; compact?: boolean }
 
@@ -75,7 +76,7 @@ function EquipoLegajoAvatar({
   const showImg = Boolean(trimmed) && !imgErr
 
   const inner = showImg ? (
-    <img
+    <ImagenPrivada
       src={trimmed}
       alt=""
       className="header-spotlight-equipo-avatar-img"
@@ -398,7 +399,7 @@ export default function HeaderSpotlightCard({ userId, compact = false }: Props) 
                           })
                         }
                       >
-                        <img
+                        <ImagenPrivada
                           src={miFotoLegajoUrl}
                           alt=""
                           className="header-spotlight-celebrate-img"
@@ -524,7 +525,7 @@ export default function HeaderSpotlightCard({ userId, compact = false }: Props) 
               >
                 ×
               </button>
-              <img src={fotoZoom.src} alt={fotoZoom.label} className="header-spotlight-foto-modal-img" />
+              <ImagenPrivada src={fotoZoom.src} alt={fotoZoom.label} className="header-spotlight-foto-modal-img" />
               <p className="header-spotlight-foto-modal-caption">{fotoZoom.label}</p>
             </div>
           </div>,

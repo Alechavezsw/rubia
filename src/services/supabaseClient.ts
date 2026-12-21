@@ -7,6 +7,9 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const stockUrl = import.meta.env.VITE_STOCK_SUPABASE_URL
 const stockAnonKey = import.meta.env.VITE_STOCK_SUPABASE_ANON_KEY
 
+/** Pase del equipo que entrega el servidor al ingresar. Sin pase, la base responde como a un visitante. */
+export const PASE_BASE_KEY = 'rubia_pase_base'
+
 let supabase: SupabaseClient | null = null
 let stockSupabase: SupabaseClient | null = null
 
@@ -23,16 +26,27 @@ const isValidUrl = (urlString: string | undefined): boolean => {
   }
 }
 
+/**
+ * Los avisos en vivo son solo para el equipo: todo canal se abre privado y la base decide quién
+ * escucha y quién avisa (supabase/007_avisos_en_vivo.sql). El pase se toma al abrir cada canal,
+ * porque al ingresar la página no se recarga.
+ */
+function soloCanalesPrivados(cliente: SupabaseClient) {
+  const abrir = cliente.channel.bind(cliente)
+  cliente.channel = (nombre, opciones) => {
+    const pase = localStorage.getItem(PASE_BASE_KEY)
+    if (pase) void cliente.realtime.setAuth(pase)
+    return abrir(nombre, { config: { ...opciones?.config, private: true } })
+  }
+}
+
 // Cliente principal de Supabase
 if (url && anonKey && isValidUrl(url)) {
   try {
     supabase = createClient(url, anonKey, {
-      auth: {
-        autoRefreshToken: true,
-        persistSession: true,
-        detectSessionInUrl: true
-      }
+      accessToken: async () => localStorage.getItem(PASE_BASE_KEY)
     })
+    soloCanalesPrivados(supabase)
     console.log('✅ Cliente de Supabase inicializado correctamente')
   } catch (error) {
     console.error('❌ Error al inicializar Supabase:', error)

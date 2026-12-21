@@ -137,6 +137,8 @@ import type {
 } from '../types/pedidos'
 import type { ConciliacionMpAiRun, ConciliacionMpSession } from '../types/conciliacionMp'
 import { supabase, stockSupabase } from './supabaseClient'
+import { BUCKET_PRIVADO } from '../utils/archivoPrivado'
+import { staffAuthHeaders } from './staffSession'
 import {
   aplicarStockDesdePedidoCliente,
   COLUMNA_VISIBILIDAD_POR_CANAL,
@@ -805,22 +807,11 @@ class ApiService {
         return sorted[0] ?? null
       }
 
-      // Crear cliente sin autenticación para acceso público (página QR cliente / tablet firma)
-      const { createClient } = await import('@supabase/supabase-js')
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-      const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-      if (!supabaseUrl || !supabaseAnonKey) {
-        return { success: false, error: 'Configuración de Supabase no encontrada' }
-      }
-
-      const publicClient = createClient(supabaseUrl, supabaseAnonKey)
-
       let data: OrdenTrabajo | null = null
       let error: { message: string } | null = null
 
       for (const num of candidates) {
-        const { data: rows, error: err } = await publicClient
+        const { data: rows, error: err } = await supabase
           .from('ordenes_trabajo')
           .select('*')
           .eq('numero_op', num)
@@ -1833,7 +1824,7 @@ class ApiService {
     if (!ordenActualizada.email_cliente?.trim()) return
     fetch(plotLabApiUrl('/api/notify-orden-lista'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
       body: JSON.stringify({ ordenId })
     }).catch(() => {})
   }
@@ -4997,7 +4988,7 @@ class ApiService {
       .slice(0, 80)
     const path = `rrhh-bajas/${idUsuarioEmpleado}/${Date.now()}_${safeBase}.${ext}`
     try {
-      const { error: uploadError } = await supabase.storage.from('archivos').upload(path, file, {
+      const { error: uploadError } = await supabase.storage.from(BUCKET_PRIVADO).upload(path, file, {
         cacheControl: '3600',
         upsert: false,
         contentType: file.type || `application/${ext === 'pdf' ? 'pdf' : 'octet-stream'}`
@@ -5005,7 +4996,7 @@ class ApiService {
       if (uploadError) {
         return { success: false, error: uploadError.message }
       }
-      const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(path)
+      const { data: urlData } = supabase.storage.from(BUCKET_PRIVADO).getPublicUrl(path)
       const publicUrl = urlData?.publicUrl
       if (!publicUrl) {
         return { success: false, error: 'No se pudo obtener la URL del archivo' }
@@ -17911,15 +17902,15 @@ class ApiService {
       const contentType =
         file.type ||
         (ext === 'pdf' ? 'application/pdf' : ext === 'png' ? 'image/png' : 'image/jpeg')
-      const { error: uploadError } = await supabase.storage.from('archivos').upload(path, file, {
+      const { error: uploadError } = await supabase.storage.from(BUCKET_PRIVADO).upload(path, file, {
         cacheControl: '3600',
-        upsert: true,
+        upsert: false,
         contentType
       })
       if (uploadError) {
         return { success: false, error: uploadError.message }
       }
-      const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(path)
+      const { data: urlData } = supabase.storage.from(BUCKET_PRIVADO).getPublicUrl(path)
       const publicUrl = urlData?.publicUrl
       if (!publicUrl) {
         return { success: false, error: 'No se pudo obtener la URL del archivo' }
@@ -18586,13 +18577,13 @@ class ApiService {
     if (!supabase) return { success: false, error: 'Supabase no inicializado' }
     try {
       const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '')
-      const path = `rrhh-liquidacion/${opts.periodo}/u${opts.idUsuario}-${Date.now()}.${ext || 'bin'}`
-      const { error: uploadError } = await supabase.storage.from('archivos').upload(path, file, {
+      const path = `rrhh-liquidacion/${opts.idUsuario}/${opts.periodo}-${Date.now()}.${ext || 'bin'}`
+      const { error: uploadError } = await supabase.storage.from(BUCKET_PRIVADO).upload(path, file, {
         cacheControl: '3600',
         upsert: false
       })
       if (uploadError) throw uploadError
-      const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(path)
+      const { data: urlData } = supabase.storage.from(BUCKET_PRIVADO).getPublicUrl(path)
       return { success: true, data: { url: urlData.publicUrl } }
     } catch (e) {
       return {
@@ -19178,7 +19169,7 @@ class ApiService {
       .slice(0, 80)
     const path = `rrhh-novedades/${idUsuarioEmpleado}/${Date.now()}_${safeBase}.${ext}`
     try {
-      const { error: uploadError } = await supabase.storage.from('archivos').upload(path, file, {
+      const { error: uploadError } = await supabase.storage.from(BUCKET_PRIVADO).upload(path, file, {
         cacheControl: '3600',
         upsert: false,
         contentType: file.type || `application/${ext === 'pdf' ? 'pdf' : 'octet-stream'}`
@@ -19186,7 +19177,7 @@ class ApiService {
       if (uploadError) {
         return { success: false, error: uploadError.message }
       }
-      const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(path)
+      const { data: urlData } = supabase.storage.from(BUCKET_PRIVADO).getPublicUrl(path)
       const publicUrl = urlData?.publicUrl
       if (!publicUrl) {
         return { success: false, error: 'No se pudo obtener la URL del archivo' }
@@ -26007,10 +25998,7 @@ class ApiService {
   ): Promise<ApiResponse<CitaAsesorTecnico>> {
     if (supabase) {
       try {
-        const { data: userData } = await supabase.auth.getUser()
-        const uid = userData.user?.id
-        const createdBy =
-          uid && /^\d+$/.test(uid) ? parseInt(uid, 10) : null
+        const createdBy = Number(localStorage.getItem('usuario_id')) || null
 
         const { data, error } = await supabase.rpc('crear_cita_asesor', {
           p_id_asesor: idAsesor,

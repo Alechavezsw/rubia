@@ -1,0 +1,17 @@
+# Endpoints de las pantallas apagadas (src/routes/accesoPantallas.ts): no se publican.
+api/totem
+api/portal
+api/plotai/chat-public.ts
+api/plotai/embed-availability.ts
+api/plotai/conversation-respuestas.ts
+api/plotai/brief-completo.ts
+api/plotai/pedido-especificacion.ts
+api/plotai/totem-live-context.ts
+api/plotai/reloj-tablet-*.ts
+api/plotai/relojTablet*.ts
+api/rrhh/submit-cv.ts
+api/rrhh/submit-formulario-externo.ts
+
+# Datos y claves locales
+datos-locales
+.env.local

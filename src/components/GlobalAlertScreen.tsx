@@ -1,15 +1,20 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../services/supabaseClient'
+import { useAuth } from '../hooks/useAuth'
+import { isStaffSession } from '../utils/plotlabSession'
 import './GlobalAlertScreen.css'
 
 const GlobalAlertScreen = () => {
+  const { usuario } = useAuth()
+  const usuarioId = usuario?.id
   const [isVisible, setIsVisible] = useState(false)
   const [alertMessage, setAlertMessage] = useState('ALERTA')
   const [sentBy, setSentBy] = useState<string | null>(null)
   const [timestamp, setTimestamp] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!supabase) return
+    // Las alertas son para el equipo: sin ingresar no se abre el canal.
+    if (!supabase || !usuarioId || !isStaffSession()) return
 
     // Suscribirse a alertas globales
     const channel = supabase
@@ -50,7 +55,7 @@ const GlobalAlertScreen = () => {
         supabase.removeChannel(channel)
       }
     }
-  }, [])
+  }, [usuarioId])
 
   const playAlertSound = () => {
     try {

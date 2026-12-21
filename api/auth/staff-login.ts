@@ -8,7 +8,8 @@ import {
   isProduction,
   setCorsRestricted
 } from '../_lib/security'
-import { isStaffJwtConfigured, signStaffJwt } from '../_lib/staffJwt'
+import { isStaffJwtConfigured, signStaffJwt, verifyStaffJwt } from '../_lib/staffJwt'
+import { firmarPaseSupabase } from '../_lib/supabasePase'
 
 type LoginRow = { id: number; nombre: string; rol: string }
 
@@ -63,15 +64,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const row = (Array.isArray(data) ? data[0] : data) as LoginRow | null
   if (!row?.id) {
-    res.status(401).json({ error: 'Usuario o contraseña incorrectos' })
+    const { data: deBaja } = await supabase.rpc('usuario_inactivo_login_hint', { p_usuario: usuario })
+    res.status(401).json({
+      error:
+        deBaja === true
+          ? 'Tu usuario fue dado de baja. Contactá a Recursos Humanos si necesitás acceso.'
+          : 'Usuario o contraseña incorrectos'
+    })
     return
   }
 
+  const { error: errorSync } = await supabase.rpc('sync_usuario_notificacion', {
+    p_id: row.id,
+    p_nombre: row.nombre,
+    p_rol: row.rol
+  })
+  if (errorSync) console.error('sync_usuario_notificacion:', errorSync.message)
+
   try {
     const token = signStaffJwt({ id: row.id, nombre: row.nombre, rol: row.rol })
+    const paseBase = firmarPaseSupabase(row.id, verifyStaffJwt(token)!.exp)
     res.status(200).json({
       success: true,
       token,
+      paseBase,
       usuario: { id: row.id, nombre: row.nombre, rol: row.rol }
     })
   } catch (e) {

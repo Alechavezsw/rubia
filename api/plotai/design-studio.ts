@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { GoogleGenAI, Modality } from '@google/genai'
 import { beginPlotAiRequest, getGeminiServerKey } from './plotaiHttp'
+import { requireStaffSession } from '../_lib/staffAuth'
 
 const DESIGN_STUDIO_SYSTEM = `Eres RubiaAI Studio, asistente creativo del equipo de marketing de Rubia Motors (San Juan, Argentina).
 Ayudás con ideas, copy, briefs, estrategias de redes, publicaciones de vehículos, fichas técnicas y atención al cliente.
@@ -51,6 +52,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.status(405).json({ error: 'Method not allowed' })
     return
   }
+  // Gasta crédito: solo personal que ingresó.
+  if (!requireStaffSession(req, res)) return
 
   const apiKey = getGeminiServerKey()
   if (!apiKey) {

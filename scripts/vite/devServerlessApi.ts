@@ -16,7 +16,8 @@ const LOCAL_ROUTES: Record<string, string> = {
   '/api/portal/accion': '/api/portal/accion.ts',
   '/api/cafes': '/api/cafes.ts',
   '/api/concesionaria': '/api/concesionaria.ts',
-  '/api/concesionaria-publico': '/api/concesionaria-publico.ts'
+  '/api/concesionaria-publico': '/api/concesionaria-publico.ts',
+  '/api/ventas/crm': '/api/ventas/crm.ts'
 }
 
 const LOCAL_AI_ROUTES: Record<string, string> = {

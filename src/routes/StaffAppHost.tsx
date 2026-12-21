@@ -106,6 +106,7 @@ const ConsultasPage = lazy(() => import('../features/concesionaria/paginas/Consu
 const TasacionesPage = lazy(() => import('../features/concesionaria/paginas/TasacionesPage'))
 const GestoriaPage = lazy(() => import('../features/concesionaria/paginas/GestoriaPage'))
 const AgendaPage = lazy(() => import('../features/concesionaria/paginas/AgendaPage'))
+const FinanciacionPage = lazy(() => import('../features/concesionaria/paginas/FinanciacionPage'))
 const FlotaPage = lazy(() => import('../pages/FlotaPage'))
 const FlotaAdminDashboard = lazy(() => import('../pages/FlotaAdminDashboard'))
 const ERPDashboardPage = lazy(() => import('../pages/ERPDashboardPage'))
@@ -565,7 +566,7 @@ export default function StaffAppHost() {
             attachLineasM2: false,
             soloActivasEnTablero: true
           })
-          if (ordenesResp.success && ordenesResp.data && ordenesResp.data.length > 0) {
+          if (ordenesResp.success && ordenesResp.data) {
             const fp = ordenesTableroFingerprint(ordenesResp.data)
             if (fp !== lastOrdenesFingerprintRef.current) {
               lastOrdenesFingerprintRef.current = fp
@@ -601,7 +602,7 @@ export default function StaffAppHost() {
         api.getSectores()
       ])
 
-      if (ordenesResp.success && ordenesResp.data && ordenesResp.data.length > 0) {
+      if (ordenesResp.success && ordenesResp.data) {
         const fp = ordenesTableroFingerprint(ordenesResp.data)
         if (fp !== lastOrdenesFingerprintRef.current) {
           lastOrdenesFingerprintRef.current = fp
@@ -1655,6 +1656,7 @@ function AppRoutes({
       <Route path="/tasaciones" element={<TasacionesPage />} />
       <Route path="/gestoria" element={<GestoriaPage />} />
       <Route path="/agenda" element={<AgendaPage />} />
+      <Route path="/financiacion" element={<FinanciacionPage />} />
       {/* Rutas de Gestión de Flota */}
       <Route
         path="/flota"

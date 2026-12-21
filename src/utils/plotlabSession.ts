@@ -11,6 +11,8 @@ export const PLOTLAB_SESSION_KIND_STORAGE_KEY = PLOTLAB_SESSION_KIND_KEY
 const USUARIO_KEY = PLOTLAB_USUARIO_STORAGE_KEY
 const USUARIO_ID_KEY = 'usuario_id'
 const AUTH_TOKEN_KEY = 'auth_token'
+/** Igual que PASE_BASE_KEY de services/supabaseClient. */
+const PASE_BASE_KEY = 'rubia_pase_base'
 const LOGIN_USER_KEY = 'plotlab_login_usuario'
 const STAFF_JWT_STATUS_CACHE_KEY = 'plotlab_staff_jwt_enabled'
 
@@ -34,9 +36,16 @@ export function getSessionKind(): PlotlabSessionKind | null {
   return isOperarioExternoRol(usuario.rol) ? 'operario_externo' : 'staff'
 }
 
+/** Guarda el pase para la base; sin pase, borra el anterior. */
+export function guardarPaseBase(pase?: string | null): void {
+  if (pase) localStorage.setItem(PASE_BASE_KEY, pase)
+  else localStorage.removeItem(PASE_BASE_KEY)
+}
+
 export function clearAllPlotlabSessions(): void {
   if (typeof window === 'undefined') return
   localStorage.removeItem(AUTH_TOKEN_KEY)
+  localStorage.removeItem(PASE_BASE_KEY)
   localStorage.removeItem(USUARIO_KEY)
   localStorage.removeItem(USUARIO_ID_KEY)
   localStorage.removeItem(LOGIN_USER_KEY)
@@ -56,9 +65,10 @@ export function clearPlotlabAuthStorage(): void {
 
 export function persistStaffSession(
   usuario: Usuario,
-  opts?: { token?: string; loginName?: string }
+  opts?: { token?: string; paseBase?: string | null; loginName?: string }
 ): void {
   clearPlotlabAuthStorage()
+  guardarPaseBase(opts?.paseBase)
   localStorage.setItem(PLOTLAB_SESSION_KIND_KEY, 'staff')
   localStorage.setItem(USUARIO_KEY, JSON.stringify(usuario))
   localStorage.setItem(USUARIO_ID_KEY, String(usuario.id))

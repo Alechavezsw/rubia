@@ -1,5 +1,6 @@
 import { plotLabFetch } from '../utils/plotLabApiOrigin'
 import { dataUrlToCanvas, downscaleCanvas } from '../utils/totemPhotoEdit'
+import { staffAuthHeaders } from './staffSession'
 
 /**
  * Mejora de fotos con RubiaAI para el tótem.
@@ -92,7 +93,7 @@ export async function mejorarFotoConPlotAI(
   try {
     const resp = await plotLabFetch('/api/plotai/design-studio', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
       body: JSON.stringify({
         action: 'image-edit',
         prompt: PLOTAI_ENHANCE_PROMPT,

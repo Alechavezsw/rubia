@@ -1,5 +1,5 @@
 import { plotLabFetch } from '../utils/plotLabApiOrigin'
-import { clearPlotlabAuthStorage } from '../utils/plotlabSession'
+import { clearPlotlabAuthStorage, guardarPaseBase } from '../utils/plotlabSession'
 
 const AUTH_TOKEN_KEY = 'auth_token'
 const USUARIO_KEY = 'usuario'
@@ -65,7 +65,9 @@ export async function verifyStaffSession(): Promise<{
     if (!resp.ok) return { ok: false }
     const json = (await resp.json()) as {
       usuario?: { id: number; nombre: string; rol: string }
+      paseBase?: string | null
     }
+    guardarPaseBase(json.paseBase)
     if (json.usuario) {
       const kind = localStorage.getItem('plotlab_session_kind')
       localStorage.setItem(USUARIO_KEY, JSON.stringify(json.usuario))

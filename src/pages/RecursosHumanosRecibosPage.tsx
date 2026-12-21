@@ -16,6 +16,7 @@ import type { RrhhDocItem, RrhhDocLote } from '../types/api'
 import { labelPeriodoMes, tituloReciboPeriodo } from '../utils/rrhhLibroSueldos'
 import './rrhhExtendido.css'
 import './RecursosHumanosRecibosPage.css'
+import { EnlacePrivado } from '../components/ArchivoPrivado'
 
 function badgeEstado(estado: RrhhDocLote['estado'] | RrhhDocItem['estado']): string {
   if (estado === 'enviado' || estado === 'firmado') return 'ok'
@@ -438,14 +439,14 @@ const RecursosHumanosRecibosPage = () => {
                         </div>
                       </div>
                       <div className="rrhh-recibos-item-actions">
-                        <a
+                        <EnlacePrivado
                           className="rrhh-ext-btn ghost"
                           href={i.archivo_url}
                           target="_blank"
                           rel="noreferrer"
                         >
                           Ver PDF
-                        </a>
+                        </EnlacePrivado>
                         {i.firma_data_url ? (
                           <img
                             className="rrhh-recibos-firma"

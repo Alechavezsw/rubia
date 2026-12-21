@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { getPlotLabAllowedOrigins } from './plotLabOrigins'
+import { verifyStaffJwt } from './staffJwt'
 
 /** Producción Vercel o NODE_ENV=production */
 export function isProduction(): boolean {
@@ -97,15 +98,11 @@ export function isPlotLabSameOrigin(req: VercelRequest): boolean {
   return false
 }
 
-/** Auth para notify-orden-lista: Bearer secret (webhooks) o mismo origen Rubia Motors en producción. */
+/** Auth para notify-orden-lista (manda un mail a un cliente): clave de los webhooks o sesión del equipo. */
 export function authorizeNotifyOrdenLista(req: VercelRequest, res: VercelResponse): boolean {
   const expected = (process.env.NOTIFY_ORDEN_WEBHOOK_SECRET || '').trim()
-  if (expected) {
-    const got = getBearerToken(req)
-    if (got && got === expected) return true
-  }
-  if (!isProduction()) return true
-  if (isPlotLabSameOrigin(req)) return true
+  const got = getBearerToken(req)
+  if (got && ((expected && got === expected) || verifyStaffJwt(got))) return true
   res.status(401).json({ error: 'Unauthorized' })
   return false
 }

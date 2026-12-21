@@ -6,6 +6,7 @@ import type { SolicitudPermiso } from '../types/api'
 import SolicitudPermisoModal from '../components/SolicitudPermisoModal'
 import { formatArgentinaDate } from '../utils/dateUtils'
 import './RecursosHumanosPermisosPage.css'
+import { EnlacePrivado, ImagenPrivada } from '../components/ArchivoPrivado'
 
 const RecursosHumanosPermisosPage = () => {
   const navigate = useNavigate()
@@ -340,28 +341,28 @@ const RecursosHumanosPermisosPage = () => {
                       <div className="rrhh-solicitud-adjunto">
                         <strong>📎 Certificado / adjunto</strong>
                         <div className="rrhh-solicitud-adjunto-actions">
-                          <a
+                          <EnlacePrivado
                             className="btn-adjunto"
                             href={solicitud.archivo_adjunto_url}
                             target="_blank"
                             rel="noreferrer"
                           >
                             Abrir PDF / foto
-                          </a>
+                          </EnlacePrivado>
                           {/\.(png|jpe?g|webp|gif|heic)(\?|$)/i.test(solicitud.archivo_adjunto_url) ||
                           /image/i.test(solicitud.archivo_adjunto_url) ? (
-                            <a
+                            <EnlacePrivado
                               href={solicitud.archivo_adjunto_url}
                               target="_blank"
                               rel="noreferrer"
                               className="rrhh-solicitud-adjunto-preview-link"
                             >
-                              <img
+                              <ImagenPrivada
                                 src={solicitud.archivo_adjunto_url}
                                 alt="Certificado adjunto"
                                 className="rrhh-solicitud-adjunto-preview"
                               />
-                            </a>
+                            </EnlacePrivado>
                           ) : null}
                         </div>
                       </div>

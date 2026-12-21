@@ -7,6 +7,7 @@
  */
 
 import { plotLabFetch } from '../utils/plotLabApiOrigin'
+import { staffAuthHeaders } from './staffSession'
 
 export interface ImageGenerationOptions {
   prompt: string
@@ -41,7 +42,8 @@ export async function generateImage(options: ImageGenerationOptions): Promise<Ge
     const response = await plotLabFetch('/api/plotai/generate-image', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        ...staffAuthHeaders()
       },
       body: JSON.stringify(options)
     })
@@ -74,7 +76,8 @@ export async function generateVideo(options: VideoGenerationOptions): Promise<Ge
     const response = await plotLabFetch('/api/plotai/generate-video', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        ...staffAuthHeaders()
       },
       body: JSON.stringify(options)
     })

@@ -5,7 +5,6 @@
     { "path": "/api/cron/ventas-bandeja", "schedule": "0 10 * * 1-6" }
   ],
   "functions": {
-    "api/plotai/chat-public.ts": { "maxDuration": 60 },
     "api/agents/chat.ts": { "maxDuration": 300 },
     "api/agents/confirm.ts": { "maxDuration": 30 },
     "api/cron/resumen-diario.ts": { "maxDuration": 300 },
@@ -15,19 +14,11 @@
     "api/erp/extract-ticket.ts": { "maxDuration": 60 },
     "api/rrhh/extract-cv.ts": { "maxDuration": 60 },
     "api/rrhh/extract-certificado.ts": { "maxDuration": 60 },
-    "api/rrhh/submit-cv.ts": { "maxDuration": 60 },
     "api/rrhh/filter-postulaciones.ts": { "maxDuration": 60 },
     "api/telegram/webhook.ts": { "maxDuration": 300 },
     "api/plotai/design-studio.ts": { "maxDuration": 120 },
     "api/plotai/generate-image.ts": { "maxDuration": 120 },
     "api/plotai/generate-video.ts": { "maxDuration": 300 },
-    "api/plotai/reloj-tablet-identificar.ts": { "maxDuration": 60 },
-    "api/plotai/reloj-tablet-precalentar.ts": { "maxDuration": 60 },
-    "api/plotai/reloj-tablet-marcar-auto.ts": { "maxDuration": 60 },
-    "api/plotai/reloj-tablet-marcar.ts": { "maxDuration": 30 },
-    "api/plotai/reloj-tablet-empleados.ts": { "maxDuration": 15 },
-    "api/plotai/reloj-tablet-verificar.ts": { "maxDuration": 30 },
-    "api/plotai/reloj-tablet-detectar.ts": { "maxDuration": 25 },
     "api/rrhh/reloj-tablet-marcaciones.ts": { "maxDuration": 20 },
     "api/erp/afip-autorizar.ts": { "maxDuration": 60 },
     "api/erp/afip-pdf.ts": { "maxDuration": 30 },
@@ -50,22 +41,6 @@
     {
       "source": "/admin/(.*)",
       "destination": "/admin.html"
-    },
-    {
-      "source": "/tablet-firma",
-      "destination": "/tablet-firma.html"
-    },
-    {
-      "source": "/tablet-firma/(.*)",
-      "destination": "/tablet-firma.html"
-    },
-    {
-      "source": "/tablet-reloj",
-      "destination": "/tablet-reloj.html"
-    },
-    {
-      "source": "/tablet-reloj/(.*)",
-      "destination": "/tablet-reloj.html"
     },
     {
       "source": "/lector-afip",

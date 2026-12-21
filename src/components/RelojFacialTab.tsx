@@ -10,6 +10,7 @@ import {
 } from '../tablet-reloj/services/faceLocalMatch'
 import type { EmpleadoRelojTablet } from '../tablet-reloj/services/relojTabletApi'
 import './RelojFacialTab.css'
+import { ImagenPrivada } from './ArchivoPrivado'
 
 const MAX_EXTRA = 5
 
@@ -450,7 +451,7 @@ export default function RelojFacialTab({ onVerAuditoria, onIrAHorarios }: RelojF
               <li key={e.id_usuario} className="reloj-facial-enrol__row">
                 <div className="reloj-facial-enrol__person">
                   {e.foto_url ? (
-                    <img src={e.foto_url} alt="" className="reloj-facial-enrol__thumb" />
+                    <ImagenPrivada src={e.foto_url} alt="" className="reloj-facial-enrol__thumb" />
                   ) : (
                     <span className="reloj-facial-enrol__thumb reloj-facial-enrol__thumb--empty" />
                   )}
@@ -466,7 +467,7 @@ export default function RelojFacialTab({ onVerAuditoria, onIrAHorarios }: RelojF
                 <div className="reloj-facial-enrol__extras">
                   {extrasEmp.map((f) => (
                     <div key={f.id} className="reloj-facial-enrol__extra">
-                      <img src={f.foto_url} alt="" />
+                      <ImagenPrivada src={f.foto_url} alt="" />
                       <button
                         type="button"
                         className="reloj-facial-enrol__x"

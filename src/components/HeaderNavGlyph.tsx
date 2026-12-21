@@ -43,6 +43,14 @@ export type HeaderGlyphId =
   | 'chat'
   | 'search'
   | 'qr'
+  | 'steering'
+  | 'gauge'
+  | 'key'
+  | 'tire'
+  | 'engine'
+  | 'flag'
+  | 'sportsCar'
+  | 'fuel'
 
 const paths: Record<HeaderGlyphId, string> = {
   compass:
@@ -109,7 +117,20 @@ const paths: Record<HeaderGlyphId, string> = {
   history: 'M4.6 12A7.4 7.4 0 1 0 7 6.2M4.6 4.8v4.2H8.8M12 8v4.4l3.1 1.8',
   chat: 'M5 6.2h14v9.2H9.4L5 19.2V6.2Zm4 3.6h6M9 12.6h4.5',
   search: 'M11 5.2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6Zm8.3 14.1-3.4-3.4',
-  qr: 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6ZM7 7h.01M17 7h.01M7 17h.01M14 14h2v2h-2v-2Zm4 4h2v2h-2v-2Zm0-4h2M14 20h2'
+  qr: 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6ZM7 7h.01M17 7h.01M7 17h.01M14 14h2v2h-2v-2Zm4 4h2v2h-2v-2Zm0-4h2M14 20h2',
+  // Íconos de la temática automotriz.
+  steering:
+    'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17Zm0 6.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.8 11.2l6-.6m4.4 0 6 .6M12 14.2v6.1',
+  gauge:
+    'M4.3 16.8a8.5 8.5 0 1 1 15.4 0M12 15a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Zm1.1-2.7 3.6-4M7 9.6l1 .9M12 6.6v1.3M5.6 14h1.3M17.1 14h1.3',
+  key: 'M8.3 15.8a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6ZM12.1 12h8.4m-2.6 0v2.6m-2.8-2.6v1.8M8.3 12h.01',
+  tire: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17Zm0 4.4a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2Zm0 2.7a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM12 7.9v2.7m0 2.8v2.7M7.9 12h2.7m2.8 0h2.7',
+  engine:
+    'M6 9.5h2.5l1.5-2h5l1.5 2H19v2.5h2v-1.5m0 4.5V12M19 15v2h-2.5L15 18.5H9.5L8 17H6V9.5Zm0 2.5H3m0-1.5v3M10 5.5h5m-2.5 0v2',
+  flag: 'M5.5 21V3.8M5.5 4.5h13l-2.2 4 2.2 4h-13M9.8 4.5v8m4.4-8v8M5.5 8.5h11.3',
+  sportsCar:
+    'M2.8 15.6v-2.1c0-.9.6-1.6 1.4-1.8l3.9-1 2.7-2.6a2 2 0 0 1 1.4-.6h3.4a2 2 0 0 1 1.6.8l2 2.4 1.7.5c.8.3 1.3 1 1.3 1.8v2.6h-1.9M2.8 15.6h2.1m5.6 0h3.9M7.7 17.8a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Zm9.4 0a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6ZM8.1 10.7h10.6',
+  fuel: 'M5.5 20.5v-15A1.5 1.5 0 0 1 7 4h6a1.5 1.5 0 0 1 1.5 1.5v15M4 20.5h12M7.8 8.5h4.4M14.5 10.5h1.8a1.5 1.5 0 0 1 1.5 1.5v4.5a1.2 1.2 0 0 0 2.4 0V9.2L17.8 6.8'
 }
 
 export function HeaderNavGlyph({ id, size = 20 }: { id: HeaderGlyphId; size?: number }) {
@@ -133,19 +154,19 @@ export function HeaderNavGlyph({ id, size = 20 }: { id: HeaderGlyphId; size?: nu
 export type HeaderGlyphTone = 'orange' | 'sky' | 'violet' | 'emerald' | 'amber' | 'rose' | 'cyan' | 'indigo' | 'lime' | 'slate'
 
 const ID_META: Record<string, { glyph: HeaderGlyphId; tone: HeaderGlyphTone }> = {
-  'panel-admin': { glyph: 'compass', tone: 'orange' },
+  'panel-admin': { glyph: 'steering', tone: 'orange' },
   'dashboard-rrhh': { glyph: 'users', tone: 'violet' },
-  'dashboard-mostrador': { glyph: 'clipboard', tone: 'sky' },
+  'dashboard-mostrador': { glyph: 'key', tone: 'sky' },
   'dashboard-caja': { glyph: 'vault', tone: 'emerald' },
   'dashboard-dt': { glyph: 'ruler', tone: 'amber' },
   'dashboard-compras': { glyph: 'cart', tone: 'cyan' },
   'dashboard-diseno': { glyph: 'palette', tone: 'violet' },
-  'dashboard-taller': { glyph: 'kanban', tone: 'indigo' },
+  'dashboard-taller': { glyph: 'engine', tone: 'indigo' },
   'dashboard-imprenta': { glyph: 'printer', tone: 'slate' },
   'dashboard-campo-inst': { glyph: 'phoneApp', tone: 'lime' },
   'dashboard-metalurgica': { glyph: 'wrench', tone: 'amber' },
-  'dashboard-stats': { glyph: 'chart', tone: 'sky' },
-  'dashboard-erp': { glyph: 'briefcase', tone: 'orange' },
+  'dashboard-stats': { glyph: 'gauge', tone: 'sky' },
+  'dashboard-erp': { glyph: 'steering', tone: 'orange' },
   'plot-design': { glyph: 'palette', tone: 'violet' },
   'plot-design-admin': { glyph: 'palette', tone: 'violet' },
   'plot-design-externo': { glyph: 'palette', tone: 'violet' },
@@ -163,9 +184,9 @@ const ID_META: Record<string, { glyph: HeaderGlyphId; tone: HeaderGlyphTone }> =
   'clientes-dashboard': { glyph: 'users', tone: 'sky' },
   'menu-diario': { glyph: 'utensils', tone: 'rose' },
   'mis-recibos': { glyph: 'receipt', tone: 'emerald' },
-  flota: { glyph: 'car', tone: 'indigo' },
+  flota: { glyph: 'sportsCar', tone: 'indigo' },
   permisos: { glyph: 'clipboard', tone: 'amber' },
-  'horas-extra': { glyph: 'timer', tone: 'orange' },
+  'horas-extra': { glyph: 'gauge', tone: 'orange' },
   'solicitar-productos': { glyph: 'box', tone: 'cyan' },
   'atencion-publico': { glyph: 'phone', tone: 'emerald' },
   'actividades-operarios': { glyph: 'note', tone: 'violet' },
@@ -173,27 +194,27 @@ const ID_META: Record<string, { glyph: HeaderGlyphId; tone: HeaderGlyphTone }> =
   'app-campo': { glyph: 'phoneApp', tone: 'lime' },
   calendario: { glyph: 'calendar', tone: 'indigo' },
   usuarios: { glyph: 'userCog', tone: 'slate' },
-  ventas: { glyph: 'receipt', tone: 'emerald' },
-  'venta-rapida': { glyph: 'receipt', tone: 'emerald' },
+  ventas: { glyph: 'key', tone: 'emerald' },
+  'venta-rapida': { glyph: 'key', tone: 'emerald' },
   'cuenta-corriente': { glyph: 'clipboard', tone: 'sky' },
   'facturas-taller': { glyph: 'file', tone: 'orange' },
   'presupuesto-venta': { glyph: 'file', tone: 'violet' },
-  'ficha-nueva': { glyph: 'orders', tone: 'cyan' },
+  'ficha-nueva': { glyph: 'sportsCar', tone: 'cyan' },
   'impresoras-totem': { glyph: 'printer', tone: 'slate' },
   'portal-web': { glyph: 'globe', tone: 'cyan' },
   'inventario-tg': { glyph: 'flask', tone: 'lime' },
   'inventario-metal': { glyph: 'wrench', tone: 'amber' },
-  'kanban-tg': { glyph: 'kanban', tone: 'indigo' },
+  'kanban-tg': { glyph: 'flag', tone: 'indigo' },
   briefs: { glyph: 'file', tone: 'violet' },
   'libro-actas': { glyph: 'scroll', tone: 'amber' },
   protocolos: { glyph: 'book', tone: 'slate' },
   capacitaciones: { glyph: 'grad', tone: 'sky' },
   evaluaciones: { glyph: 'check', tone: 'emerald' },
   manual: { glyph: 'book', tone: 'orange' },
-  'mis-pedidos': { glyph: 'orders', tone: 'cyan' },
+  'mis-pedidos': { glyph: 'sportsCar', tone: 'cyan' },
   salir: { glyph: 'door', tone: 'rose' }
 }
 
 export function glyphMetaForNavId(id: string): { glyph: HeaderGlyphId; tone: HeaderGlyphTone } {
-  return ID_META[id] ?? { glyph: 'grid', tone: 'slate' }
+  return ID_META[id] ?? { glyph: 'tire', tone: 'slate' }
 }

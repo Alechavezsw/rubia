@@ -1,5 +1,6 @@
 import { plotLabFetch } from '../../utils/plotLabApiOrigin'
 import type { ChatMessage, GroundingChunk } from './types'
+import { staffAuthHeaders } from '../../services/staffSession'
 
 type DesignStudioResponse = {
   success?: boolean
@@ -13,7 +14,7 @@ type DesignStudioResponse = {
 async function callDesignStudio(payload: Record<string, unknown>): Promise<DesignStudioResponse> {
   const resp = await plotLabFetch('/api/plotai/design-studio', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
     body: JSON.stringify(payload)
   })
   const json = (await resp.json().catch(() => ({}))) as DesignStudioResponse
@@ -69,7 +70,7 @@ export async function studioGenerateImage(
 ): Promise<string> {
   const resp = await plotLabFetch('/api/plotai/generate-image', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
     body: JSON.stringify({ prompt, aspectRatio, style: 'product' })
   })
   const json = (await resp.json().catch(() => ({}))) as { dataUrl?: string; error?: string }
@@ -84,7 +85,7 @@ export async function studioGenerateVideo(
 ): Promise<string> {
   const resp = await plotLabFetch('/api/plotai/generate-video', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...staffAuthHeaders() },
     body: JSON.stringify({ prompt, aspectRatio, duration: 8 })
   })
   const json = (await resp.json().catch(() => ({}))) as {

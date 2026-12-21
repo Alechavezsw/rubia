@@ -18,6 +18,7 @@ import type {
   RrhhLibroSueldosItem,
   RrhhSueldoFicha
 } from '../utils/rrhhLibroSueldos'
+import { BUCKET_PRIVADO } from '../utils/archivoPrivado'
 
 function err(e: unknown, fb: string): string {
   if (e && typeof e === 'object' && 'message' in e) return String((e as { message: unknown }).message)
@@ -583,13 +584,13 @@ export async function rrhhDocSubirArchivo(file: File, idUsuario: number) {
   const ext = (file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '')
   const path = `rrhh-recibos/${idUsuario}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 80)}`
   try {
-    const { error } = await supabase.storage.from('archivos').upload(path, file, {
+    const { error } = await supabase.storage.from(BUCKET_PRIVADO).upload(path, file, {
       cacheControl: '3600',
       upsert: false,
       contentType: file.type || `application/${ext}`
     })
     if (error) throw error
-    const { data: urlData } = supabase.storage.from('archivos').getPublicUrl(path)
+    const { data: urlData } = supabase.storage.from(BUCKET_PRIVADO).getPublicUrl(path)
     return {
       success: true as const,
       data: { url: urlData.publicUrl, nombre: file.name }
@@ -701,9 +702,9 @@ export async function rrhhClimaResponder(params: {
       valor_texto: r.valor_texto ?? null,
       token_anon: params.tokenAnon
     }))
-    const { error } = await supabase.from('rrhh_clima_respuestas').upsert(rows, {
-      onConflict: 'id_pregunta,token_anon'
-    })
+    // Sin upsert: actualizar exige poder leer las respuestas, y eso es solo de RRHH.
+    const { error } = await supabase.from('rrhh_clima_respuestas').insert(rows)
+    if (error?.code === '23505') return { success: false as const, error: 'Ya respondiste esta encuesta' }
     if (error) throw error
     return { success: true as const }
   } catch (e) {

@@ -6,6 +6,7 @@ import {
   isProduction
 } from '../_lib/security'
 import { isStaffJwtConfigured, verifyStaffJwt } from '../_lib/staffJwt'
+import { firmarPaseSupabase } from '../_lib/supabasePase'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (beginCorsRequest(req, res, 'GET, OPTIONS')) return
@@ -39,6 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       nombre: payload.nombre,
       rol: payload.rol
     },
+    paseBase: firmarPaseSupabase(payload.sub, payload.exp),
     exp: payload.exp
   })
 }

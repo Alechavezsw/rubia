@@ -278,6 +278,17 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
     await channel.send({ type: 'broadcast', event: 'signal', payload })
   }
 
+  /** Avisa a una persona sin entrar a su canal: cada quien escucha solo el propio. */
+  const avisarA = async (userId: number, payload: VoiceSignal) => {
+    if (!supabase) throw new Error('Supabase no disponible')
+    const ch = supabase.channel(userChannelName(userId))
+    try {
+      await ch.httpSend('signal', payload, { timeout: 8000 })
+    } finally {
+      void supabase.removeChannel(ch)
+    }
+  }
+
   const subscribeRoom = async (roomId: number) => {
     if (!supabase) throw new Error('Supabase no disponible')
     await leaveRoomChannel()
@@ -402,28 +413,12 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
     if (signal.type === 'ring') {
       if (state.phase !== 'idle') {
         // Ocupado: rechazar
-        const currentUserId = myUserId
-        const peerCh = supabase?.channel(userChannelName(signal.fromUserId), {
-          config: { broadcast: { ack: false, self: false } }
-        })
-        if (peerCh) {
-          peerCh.subscribe((status) => {
-            if (status === 'SUBSCRIBED') {
-              void peerCh.send({
-                type: 'broadcast',
-                event: 'signal',
-                payload: {
-                  type: 'reject',
-                  callId: signal.callId,
-                  roomId: signal.roomId,
-                  fromUserId: currentUserId
-                } satisfies RejectPayload
-              }).finally(() => {
-                void supabase?.removeChannel(peerCh)
-              })
-            }
-          })
-        }
+        void avisarA(signal.fromUserId, {
+          type: 'reject',
+          callId: signal.callId,
+          roomId: signal.roomId,
+          fromUserId: myUserId
+        }).catch(() => undefined)
         return
       }
       isCaller = false
@@ -554,34 +549,13 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
       })
       try {
         await getMic()
-        const peerCh = supabase.channel(userChannelName(peerUserId), {
-          config: { broadcast: { ack: false, self: false } }
+        await avisarA(peerUserId, {
+          type: 'ring',
+          callId,
+          roomId,
+          fromUserId: uid,
+          fromName: myName
         })
-        await new Promise<void>((resolve, reject) => {
-          const t = window.setTimeout(() => reject(new Error('Timeout avisando al compañero')), 8000)
-          peerCh.subscribe((status) => {
-            if (status === 'SUBSCRIBED') {
-              window.clearTimeout(t)
-              resolve()
-            }
-            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-              window.clearTimeout(t)
-              reject(new Error('No se pudo avisar al compañero'))
-            }
-          })
-        })
-        await peerCh.send({
-          type: 'broadcast',
-          event: 'signal',
-          payload: {
-            type: 'ring',
-            callId,
-            roomId,
-            fromUserId: uid,
-            fromName: myName
-          } satisfies RingPayload
-        })
-        void supabase.removeChannel(peerCh)
       } catch (e) {
         await resetToIdle(e instanceof Error ? e.message : 'No se pudo iniciar la llamada')
       }
@@ -595,33 +569,12 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
         await getMic()
         await subscribeRoom(state.roomId)
         setState({ phase: 'connecting' })
-        const peerCh = supabase!.channel(userChannelName(state.peerUserId), {
-          config: { broadcast: { ack: false, self: false } }
+        await avisarA(state.peerUserId, {
+          type: 'accept',
+          callId: state.callId,
+          roomId: state.roomId,
+          fromUserId: myUserId
         })
-        await new Promise<void>((resolve, reject) => {
-          const t = window.setTimeout(() => reject(new Error('Timeout al aceptar')), 8000)
-          peerCh.subscribe((status) => {
-            if (status === 'SUBSCRIBED') {
-              window.clearTimeout(t)
-              resolve()
-            }
-            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-              window.clearTimeout(t)
-              reject(new Error('No se pudo avisar aceptación'))
-            }
-          })
-        })
-        await peerCh.send({
-          type: 'broadcast',
-          event: 'signal',
-          payload: {
-            type: 'accept',
-            callId: state.callId,
-            roomId: state.roomId,
-            fromUserId: myUserId
-          } satisfies AcceptPayload
-        })
-        void supabase!.removeChannel(peerCh)
       } catch (e) {
         await resetToIdle(e instanceof Error ? e.message : 'No se pudo aceptar')
       }
@@ -633,31 +586,12 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
         return
       }
       try {
-        const peerCh = supabase?.channel(userChannelName(state.peerUserId), {
-          config: { broadcast: { ack: false, self: false } }
-        })
-        if (peerCh) {
-          await new Promise<void>((resolve) => {
-            const t = window.setTimeout(() => resolve(), 3000)
-            peerCh.subscribe((status) => {
-              if (status === 'SUBSCRIBED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                window.clearTimeout(t)
-                resolve()
-              }
-            })
-          })
-          await peerCh.send({
-            type: 'broadcast',
-            event: 'signal',
-            payload: {
-              type: 'reject',
-              callId: state.callId,
-              roomId: state.roomId,
-              fromUserId: myUserId
-            } satisfies RejectPayload
-          })
-          void supabase?.removeChannel(peerCh)
-        }
+        await avisarA(state.peerUserId, {
+          type: 'reject',
+          callId: state.callId,
+          roomId: state.roomId,
+          fromUserId: myUserId
+        }).catch(() => undefined)
       } finally {
         await resetToIdle(null)
       }
@@ -672,19 +606,7 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
           fromUserId: myUserId
         }
         await send(roomChannel, payload)
-        if (state.peerUserId && supabase) {
-          const sb = supabase
-          const peerCh = sb.channel(userChannelName(state.peerUserId), {
-            config: { broadcast: { ack: false, self: false } }
-          })
-          peerCh.subscribe((status) => {
-            if (status === 'SUBSCRIBED') {
-              void peerCh.send({ type: 'broadcast', event: 'signal', payload }).finally(() => {
-                void sb.removeChannel(peerCh)
-              })
-            }
-          })
-        }
+        if (state.peerUserId) void avisarA(state.peerUserId, payload).catch(() => undefined)
       }
       await resetToIdle(null)
     },
@@ -710,39 +632,9 @@ export function createMensajeriaVoiceCall(listeners: Listeners): VoiceCallContro
 
     sendTimbre: async ({ roomId, peerUserId, myUserId: uid, myName }) => {
       if (!supabase) throw new Error('Supabase no disponible')
-      const sb = supabase
       attachPersonalListener(uid)
       myUserId = uid
-      const peerCh = sb.channel(userChannelName(peerUserId), {
-        config: { broadcast: { ack: false, self: false } }
-      })
-      try {
-        await new Promise<void>((resolve, reject) => {
-          const t = window.setTimeout(() => reject(new Error('El compañero no está conectado')), 6000)
-          peerCh.subscribe((status) => {
-            if (status === 'SUBSCRIBED') {
-              window.clearTimeout(t)
-              resolve()
-            }
-            if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-              window.clearTimeout(t)
-              reject(new Error('No se pudo enviar el timbre'))
-            }
-          })
-        })
-        await peerCh.send({
-          type: 'broadcast',
-          event: 'signal',
-          payload: {
-            type: 'timbre',
-            roomId,
-            fromUserId: uid,
-            fromName: myName
-          } satisfies TimbrePayload
-        })
-      } finally {
-        void sb.removeChannel(peerCh)
-      }
+      await avisarA(peerUserId, { type: 'timbre', roomId, fromUserId: uid, fromName: myName })
     },
 
     dispose: () => {
