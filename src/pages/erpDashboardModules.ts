@@ -1,5 +1,4 @@
 import {
-  Barcode,
   Bot,
   Sparkles,
   BookOpen,
@@ -22,7 +21,6 @@ import {
   Package,
   Receipt,
   Scale,
-  ScanLine,
   Settings,
   ShieldCheck,
   Truck,
@@ -304,25 +302,6 @@ export const CONTABLE_MODULES: ErpModuleDef[] = [
     icon: Sparkles,
     path: '/erp/uso-ia',
     keywords: ['ia', 'claude', 'costo', 'uso', 'tokens', 'anthropic', 'consumo', 'limite']
-  },
-  {
-    id: 'codigo-barras-afip',
-    group: 'herramientas',
-    title: 'Código de barras AFIP',
-    description: 'Generar ITF RG 1702 (CUIT, tipo, PV, CAE y vencimiento)',
-    icon: Barcode,
-    path: '/generador-codigo-barras-afip',
-    keywords: ['codigo', 'barras', 'afip', 'itf', 'cae', 'cai', 'rg1702', 'generador']
-  },
-  {
-    id: 'lector-barras-afip',
-    group: 'herramientas',
-    title: 'Lector AFIP',
-    description: 'Leer con la cámara el código de barras de comprobantes',
-    icon: ScanLine,
-    path: '/lector-afip/',
-    keywords: ['lector', 'escaner', 'camara', 'barras', 'afip', 'itf', 'cae', 'rg1702'],
-    openInNewTab: true
   },
   {
     id: 'admin',

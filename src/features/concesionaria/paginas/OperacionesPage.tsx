@@ -8,7 +8,7 @@ import {
 import { puedeBorrar, puedeEscribir } from '../permisos'
 import SelectorFotos from '../SelectorFotos'
 import type { EstadoOperacion, MedioPago, Moneda, Operacion, Pago, Vehiculo } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Porcentaje, Texto, useAccion, Vacio, WhatsApp } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Porcentaje, Texto, useAccion, usePaginas, Vacio, WhatsApp } from '../ui'
 
 const COLUMNAS: EstadoOperacion[] = ['presupuesto', 'reservada', 'documentacion', 'facturada']
 const PASOS: EstadoOperacion[] = [...COLUMNAS, 'entregada']
@@ -48,6 +48,8 @@ export default function OperacionesPage() {
     return t ? filas.filter((o) => `${o.numero} ${o.cliente_nombre} ${o.cliente_dni ?? ''} ${o.vehiculo_desc} ${o.vendedor ?? ''}`.toLowerCase().includes(t)) : filas
   }, [filas, texto])
   const abierta = filas.find((o) => o.id === params.get('id'))
+  const cerradasLista = lista.filter((o) => o.estado === 'entregada' || o.estado === 'caida')
+  const paginas = usePaginas(cerradasLista, undefined, texto)
   const enCurso = filas.filter((o) => ocupaVehiculo(o.estado))
   const porCobrar = (m: Moneda) => enCurso.filter((o) => o.moneda === m).reduce((s, o) => s + Math.max(0, cuenta(o).saldo), 0)
   const mes = hoy().slice(0, 7)
@@ -75,13 +77,14 @@ export default function OperacionesPage() {
 
       {cargando ? <Vacio>Cargando operaciones…</Vacio> : cerradas ? (
         <div className="rm-lista">
-          {lista.filter((o) => o.estado === 'entregada' || o.estado === 'caida').map((o) => (
+          {paginas.visibles.map((o) => (
             <button key={o.id} type="button" className="rm-fila" onClick={() => setParams({ id: o.id })}>
               <span><b>{o.cliente_nombre}</b><small>{o.numero}</small></span><span>{o.vehiculo_desc}</span>
               <span className="rm-num">{formatoMonto(cuenta(o).total, o.moneda)}</span><Chip tono={o.estado}>{ETIQUETA_OPERACION[o.estado]}</Chip>
             </button>
           ))}
-          {!lista.some((o) => o.estado === 'entregada' || o.estado === 'caida') && <Vacio>Todavía no hay operaciones cerradas.</Vacio>}
+          {!cerradasLista.length && <Vacio>Todavía no hay operaciones cerradas.</Vacio>}
+          <Paginador paginas={paginas} nombre={['operación cerrada', 'operaciones cerradas']} />
         </div>
       ) : (
         <div className="rm-tablero">

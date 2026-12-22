@@ -4,7 +4,7 @@ import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import { checklistTramite, diasEntre, formatoFecha, hoy } from '../logica'
 import { puedeBorrar, puedeEscribir } from '../permisos'
 import type { EstadoTramite, TipoTramite, Tramite } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Texto, Vacio } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Texto, usePaginas, Vacio } from '../ui'
 
 const TIPOS: Record<TipoTramite, string> = { transferencia: 'Transferencia', patentamiento: 'Patentamiento', prenda: 'Prenda', informe: 'Informes' }
 const ESTADOS: Record<EstadoTramite, string> = { pendiente: 'Sin empezar', en_curso: 'En curso', observado: 'Observado', listo: 'Terminado' }
@@ -20,6 +20,7 @@ export default function GestoriaPage() {
     .filter((t) => (estado === 'vence' ? porVencer(t) : estado ? t.estado === estado : t.estado !== 'listo'))
     .sort((a, b) => (a.vence ?? '9999').localeCompare(b.vence ?? '9999'))
   const actual = filas.find((t) => t.id === params.get('id'))
+  const paginas = usePaginas(lista, undefined, estado)
   return (
     <Pagina titulo="Gestoría" error={error} acciones={puedeEscribir('tramites', rol) && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setNuevo(true)}>Nuevo trámite</button>}>
       <Kpis
@@ -30,7 +31,7 @@ export default function GestoriaPage() {
       />
       {cargando ? <Vacio>Cargando trámites…</Vacio> : !lista.length ? <Vacio>No hay trámites acá. Se abren solos cuando una operación pasa a documentación.</Vacio> : (
         <div className="rm-lista">
-          {lista.map((t) => {
+          {paginas.visibles.map((t) => {
             const dias = t.vence ? diasEntre(hoy(), t.vence) : null
             return (
               <button key={t.id} type="button" className="rm-fila" onClick={() => setParams({ id: t.id })}>
@@ -43,6 +44,7 @@ export default function GestoriaPage() {
           })}
         </div>
       )}
+      <Paginador paginas={paginas} nombre={['trámite', 'trámites']} />
       {(nuevo || actual) && (
         <Edicion key={actual?.id ?? 'nuevo'} inicial={actual ?? { tipo: 'transferencia', estado: 'pendiente', vehiculo_desc: '', items: checklistTramite('transferencia') }} onCerrar={() => { setNuevo(false); setParams({}) }} />
       )}

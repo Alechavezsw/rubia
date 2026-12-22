@@ -1336,3 +1336,12 @@ button:not(:disabled):active {
 :root .rm-auto:hover .rm-auto-precio {
   color: var(--racing-red);
 }
+
+/* ==== Con anime.js encendido (src/animaciones/motor.ts) ====
+ * El motor hace las entradas en escena; acá se apagan las versiones en CSS para que no se sumen.
+ * Sin JavaScript o con "reducir movimiento" siguen las de arriba. */
+
+:root[data-anime='on'] :is(.tp-header, .filters-bar, .board-panel, .board-column, .rm-nav, .rm-cabecera, .rm-kpi, .rm-filtros, .rm-auto, .rm-fila, .rm-columna),
+:root[data-anime='on'][data-tema] .ventas-page :is(.crm-header, .inicio__hero, .inicio__kpi, .rend__kpi-meta, .inicio__panel, .ventas-pipeline__col) {
+  animation: none;
+}

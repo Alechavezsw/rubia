@@ -9,6 +9,7 @@ import { aplicarTemaParaRuta } from './utils/tema'
 import './style.css'
 import './tema-dia.css'
 import './tema-autos.css'
+import { iniciarAnimaciones } from './animaciones/motor'
 
 // Antes de montar React para que no haya parpadeo de tema.
 aplicarTemaParaRuta(window.location.pathname)
@@ -46,6 +47,7 @@ if (loadingFallback) {
 }
 
 try {
+  iniciarAnimaciones()
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
       <ErrorBoundary>

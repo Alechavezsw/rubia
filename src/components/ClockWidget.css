@@ -31,3 +31,16 @@
   line-height: 1;
 }
 
+
+/* Cada dígito anima por separado (ClockWidget.tsx); el recorte evita que se vea fuera de la caja. */
+.clock-time {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: 1px;
+}
+
+.clock-digito,
+.clock-separador {
+  display: inline-block;
+}

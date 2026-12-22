@@ -98,6 +98,10 @@ export async function loadLegajoDisplayRegistry(): Promise<void> {
         supabase.from('legajos_empleados').select('id_usuario, nombre, apellido'),
         supabase.rpc('listar_usuarios')
       ])
+      if (legajosRes.error && usuariosRes.error) {
+        // Rechazado (p. ej. sin sesión todavía): dejar que se reintente después del login.
+        return
+      }
       const legajoPorId = new Map<number, string>()
       for (const row of legajosRes.data ?? []) {
         const uid = Number(row.id_usuario)
@@ -110,10 +114,12 @@ export async function loadLegajoDisplayRegistry(): Promise<void> {
         if (legajo) registerUsuarioLegajoDisplay(u.id, u.nombre, legajo)
       }
       // Solo personal activo: no registrar legajos de bajas.
+      loaded = true
     } catch {
       /* registry opcional; fallback en resolveDisplayNombre */
-    } finally {
       loaded = true
+    } finally {
+      loadPromise = null
     }
   })()
   return loadPromise

@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import { animate, stagger } from 'animejs'
+import { sinMovimiento } from '../animaciones/motor'
 import './ClockWidget.css'
 
 type ClockWidgetProps = {
@@ -6,8 +8,17 @@ type ClockWidgetProps = {
   compact?: boolean
 }
 
+const formatTime = (date: Date) =>
+  date.toLocaleTimeString('es-AR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  })
+
 const ClockWidget = ({ compact = false }: ClockWidgetProps) => {
   const [time, setTime] = useState(new Date())
+  const horaRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -17,14 +28,23 @@ const ClockWidget = ({ compact = false }: ClockWidgetProps) => {
     return () => clearInterval(timer)
   }, [])
 
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('es-AR', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
+  const hora = formatTime(time)
+
+  // Al entrar a la pantalla los caracteres de la hora caen de a uno, como un tablero de largada.
+  // Antes de pintar, para que la hora no se vea un instante en su lugar y después desaparezca.
+  useLayoutEffect(() => {
+    if (sinMovimiento() || !horaRef.current) return
+    const entrada = animate(horaRef.current.children, {
+      translateY: ['-70%', '0%'],
+      opacity: [0, 1],
+      delay: stagger(45, { start: 150 }),
+      duration: 620,
+      ease: 'outBack(1.5)'
     })
-  }
+    return () => {
+      entrada.revert()
+    }
+  }, [])
 
   const formatDate = (date: Date) => {
     if (compact) {
@@ -44,11 +64,16 @@ const ClockWidget = ({ compact = false }: ClockWidgetProps) => {
 
   return (
     <div className={`clock-widget${compact ? ' clock-widget--compact' : ''}`}>
-      <div className="clock-time">{formatTime(time)}</div>
+      <div className="clock-time" ref={horaRef} aria-label={hora} role="timer">
+        {[...hora].map((c, i) => (
+          <span key={i} aria-hidden className={/\d/.test(c) ? 'clock-digito' : 'clock-separador'}>
+            {c}
+          </span>
+        ))}
+      </div>
       <div className="clock-date">{formatDate(time)}</div>
     </div>
   )
 }
 
 export default ClockWidget
-

@@ -11,10 +11,11 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 /**
  * CSS que reciben el modo día generado. Quedan afuera los que ya tienen su propio
- * tema claro (portal de clientes, tótem) y las apps aparte (admin, tablets).
+ * tema claro (portal de clientes, tótem) y las apps aparte (admin, tablets). También el tablero de
+ * instrumentos y la pista de carrera: son oscuros a propósito en los dos temas o traen su día a mano.
  */
 const RE_SIN_TEMA_DIA =
-  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/)/
+  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/|components\/TableroInstrumentos\.css|animaciones\/)/
 
 function cssConTemaDia(archivo: string): boolean {
   return archivo.includes('/src/') && !archivo.includes('/node_modules/') && !RE_SIN_TEMA_DIA.test(archivo)

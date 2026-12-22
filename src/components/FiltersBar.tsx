@@ -5,11 +5,9 @@ import { useFormularioAgente } from '../features/agentes/formularioAgente'
 import type { PlantillaVenta } from '../features/copiar/plantillasCopia'
 import type { ColumnConfig, Priority, TaskStatus } from '../types/board'
 import { useAuth } from '../hooks/useAuth'
-import { getApiService } from '../services/apiLoader'
 import { VENTAS } from '../utils/ventasRoutes'
 import { CLIENTES_CUENTA_CORRIENTE, CLIENTES_DASHBOARD } from '../utils/clientesRoutes'
-import { MOSTRADOR_ARCHIVOS_QR } from '../utils/envioArchivosQr'
-import { HeaderNavGlyph } from './HeaderNavGlyph'
+import { TableroInstrumentos, type Instrumento } from './TableroInstrumentos'
 import VentaRapidaModal from './VentaRapidaModal'
 import BuscadorPrecios from './BuscadorPrecios'
 import './FiltersBar.css'
@@ -36,16 +34,6 @@ type FiltersBarProps = {
   compactPhone?: boolean
 }
 
-function Atajo({ teclas }: { teclas: string }) {
-  return (
-    <span className="btn-atajo" aria-hidden>
-      {teclas.split('').map((tecla, index) => (
-        <kbd key={`${tecla}-${index}`}>{tecla.toUpperCase()}</kbd>
-      ))}
-    </span>
-  )
-}
-
 const FiltersBar = ({
   searchQuery,
   onSearchChange,
@@ -67,7 +55,6 @@ const FiltersBar = ({
   const navigate = useNavigate()
   const {
     isAdmin,
-    isDiseno,
     isTallerImprenta,
     isTallerGrafico,
     canAccessMostradorViews,
@@ -78,7 +65,6 @@ const FiltersBar = ({
   } = useAuth()
   const showAccionesMostrador =
     Boolean(usuario) && (canAccessMostradorViews || isTallerImprenta || isTallerGrafico)
-  const [copiandoBrief, setCopiandoBrief] = useState(false)
   const [showVentaRapida, setShowVentaRapida] = useState(false)
   const [prefillVentaAgente, setPrefillVentaAgente] = useState<PlantillaVenta | null>(null)
   // Venta preparada por el agente Ventas: abre "Venta rápida" con cliente y líneas cargados.
@@ -120,8 +106,6 @@ const FiltersBar = ({
       else if (key === 'p') a.navigate('/ventas?tab=presupuestos')
       else if (key === 'j' && (a.canManageCaja || a.showAccionesMostrador)) {
         a.navigate(isAdmin ? '/caja/dashboard/admin' : '/caja/dashboard/caja')
-      } else if (key === 'q' && a.showAccionesMostrador) {
-        a.navigate(MOSTRADOR_ARCHIVOS_QR)
       } else if (key === 'b') a.onOpenLibrary?.()
       else if (key === 'r') window.dispatchEvent(new Event('plotlab-abrir-precios'))
     }
@@ -135,7 +119,7 @@ const FiltersBar = ({
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return
       }
       const key = event.key.toLowerCase()
-      if (key.length !== 1 || !'eufpjqbr'.includes(key)) return
+      if (key.length !== 1 || !'eufpjbr'.includes(key)) return
       event.preventDefault()
       event.stopPropagation()
       ir(key)
@@ -147,28 +131,27 @@ const FiltersBar = ({
     }
   }, [compactPhone, isAdmin])
 
-  const handleGenerarBriefLink = async () => {
-    setCopiandoBrief(true)
-    try {
-      const usuarioId = usuario?.id ? parseInt(usuario.id.toString()) : undefined
-      const response = await (await getApiService()).crearBriefPublico(usuarioId)
-      
-      if (response.success && response.data) {
-        const token = response.data
-        const url = `${window.location.origin}/brief/${token}`
-        
-        await navigator.clipboard.writeText(url)
-        alert('✅ Link del brief copiado al portapapeles!\n\n' + url)
-      } else {
-        alert(`Error: ${response.error || 'No se pudo generar el link'}`)
-      }
-    } catch (error) {
-      console.error('Error generando link de brief:', error)
-      alert('Error al generar el link del brief')
-    } finally {
-      setCopiandoBrief(false)
-    }
-  }
+  // Accesos rápidos del tablero de instrumentos: los dos principales van como relojes grandes.
+  const principales: Instrumento[] = [
+    ...(onAddNewOrder
+      ? [{ id: 'ficha', label: 'Ficha', detalle: 'Nueva', glyph: 'sportsCar' as const, color: '#ff4d4d', atajo: 'c', title: 'Agregar ficha', nivel: 0.62, onClick: onAddNewOrder }]
+      : []),
+    ...(onOpenLibrary
+      ? [{ id: 'bibliotecas', label: 'Bibliotecas', detalle: 'Buscar OP', glyph: 'search' as const, color: '#4cc9f0', atajo: 'b', title: 'Bibliotecas de OPs', nivel: 0.4, onClick: onOpenLibrary }]
+      : [])
+  ]
+  const secundarios: Instrumento[] = [
+    showAccionesMostrador && { id: 'venta', label: 'Venta', glyph: 'key', color: '#34d399', atajo: 'v', title: 'Registrar una venta sin salir del tablero', nivel: 0.55, onClick: () => setShowVentaRapida(true) },
+    showAccionesMostrador && { id: 'cc', label: 'CC', glyph: 'receipt', color: '#8b9cff', atajo: 'u', title: 'Cuenta corriente de clientes', nivel: 0.3, onClick: () => navigate(CLIENTES_CUENTA_CORRIENTE) },
+    usuario && { id: 'clientes', label: 'Clientes', glyph: 'users', color: '#38bdf8', atajo: 'e', title: 'Buscar y editar clientes', nivel: 0.45, onClick: () => navigate(CLIENTES_DASHBOARD) },
+    showAccionesMostrador && { id: 'facturar', label: 'Facturar', glyph: 'file', color: '#f4b56a', atajo: 'f', title: 'Emitir factura electrónica AFIP', nivel: 0.25, onClick: () => navigate('/erp/facturas/nueva') },
+    usuario && { id: 'presupuesto', label: 'Presupuesto', glyph: 'note', color: '#fbbf24', atajo: 'p', title: 'Ver y crear presupuestos de venta', nivel: 0.5, onClick: () => navigate('/ventas?tab=presupuestos') },
+    usuario && { id: 'ventas', label: 'Ventas', glyph: 'flag', color: '#60a5fa', title: 'Pipeline y listado de ventas', nivel: 0.7, onClick: () => navigate(VENTAS) },
+    canManageCompras && { id: 'compras', label: 'Compras', glyph: 'cart', color: '#4ade80', title: 'Pedidos y gestión de compras', nivel: 0.35, onClick: () => navigate('/compras/dashboard') },
+    (canManageCaja || showAccionesMostrador) && { id: 'caja', label: 'Caja', glyph: 'vault', color: '#22d3ee', atajo: 'j', title: 'Dashboard de caja', nivel: 0.6, onClick: () => navigate(isAdmin ? '/caja/dashboard/admin' : '/caja/dashboard/caja') },
+    (isAdmin || showAccionesMostrador) && { id: 'erp', label: 'ERP', glyph: 'steering', color: '#c084fc', title: 'Panel ERP', nivel: 0.4, onClick: () => navigate('/erp') }
+  ].filter((item): item is Instrumento => Boolean(item))
+
 
   if (compactPhone) {
     return (
@@ -239,192 +222,7 @@ const FiltersBar = ({
           </div>
         </div>
         <div className="filter-right-section">
-          <div className="library-button-container" role="toolbar" aria-label="Acciones rápidas">
-            {(showAccionesMostrador || usuario || canManageCaja) && (
-              <div className="library-button-group" data-group="comercial">
-                {showAccionesMostrador && (
-                  <button
-                    type="button"
-                    className="venta-rapida-button"
-                    onClick={() => setShowVentaRapida(true)}
-                    title="Registrar una venta sin salir del tablero"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="key" size={14} />
-                    </span>
-                    Venta
-                    <Atajo teclas="v" />
-                  </button>
-                )}
-                {showAccionesMostrador && (
-                  <button
-                    type="button"
-                    className="cc-button"
-                    onClick={() => navigate(CLIENTES_CUENTA_CORRIENTE)}
-                    title="Cuenta corriente de clientes"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="receipt" size={14} />
-                    </span>
-                    CC
-                    <Atajo teclas="u" />
-                  </button>
-                )}
-                {usuario && (
-                  <button
-                    type="button"
-                    className="clientes-button"
-                    onClick={() => navigate(CLIENTES_DASHBOARD)}
-                    title="Buscar y editar clientes"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="users" size={14} />
-                    </span>
-                    Clientes
-                    <Atajo teclas="e" />
-                  </button>
-                )}
-                {showAccionesMostrador && (
-                  <button
-                    type="button"
-                    className="factura-button"
-                    onClick={() => navigate('/erp/facturas/nueva')}
-                    title="Emitir factura electrónica AFIP"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="file" size={14} />
-                    </span>
-                    Facturar
-                    <Atajo teclas="f" />
-                  </button>
-                )}
-                {usuario && (
-                  <button
-                    type="button"
-                    className="presupuesto-button"
-                    onClick={() => navigate('/ventas?tab=presupuestos')}
-                    title="Ver y crear presupuestos de venta"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="note" size={14} />
-                    </span>
-                    Presupuesto
-                    <Atajo teclas="p" />
-                  </button>
-                )}
-                {usuario && (
-                  <button
-                    type="button"
-                    className="ventas-nav-button"
-                    onClick={() => navigate(VENTAS)}
-                    title="Pipeline y listado de ventas"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="flag" size={14} />
-                    </span>
-                    Ventas
-                  </button>
-                )}
-                {canManageCompras && (
-                  <button
-                    type="button"
-                    className="compras-button"
-                    onClick={() => navigate('/compras/dashboard')}
-                    title="Pedidos y gestión de compras"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="cart" size={14} />
-                    </span>
-                    Compras
-                  </button>
-                )}
-                {(canManageCaja || showAccionesMostrador) && (
-                  <button
-                    type="button"
-                    className="caja-button"
-                    onClick={() => navigate(isAdmin ? '/caja/dashboard/admin' : '/caja/dashboard/caja')}
-                    title="Dashboard de caja"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="vault" size={14} />
-                    </span>
-                    Caja
-                    <Atajo teclas="j" />
-                  </button>
-                )}
-                {(isAdmin || showAccionesMostrador) && (
-                  <button
-                    type="button"
-                    className="erp-button"
-                    onClick={() => navigate('/erp')}
-                    title="Panel ERP"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="steering" size={14} />
-                    </span>
-                    ERP
-                  </button>
-                )}
-                {showAccionesMostrador && (
-                  <button
-                    type="button"
-                    className="qr-archivos-button"
-                    onClick={() => navigate(MOSTRADOR_ARCHIVOS_QR)}
-                    title="Archivos enviados desde el celular por QR"
-                  >
-                    <span className="btn-ico" aria-hidden>
-                      <HeaderNavGlyph id="qr" size={14} />
-                    </span>
-                    QR
-                    <Atajo teclas="q" />
-                  </button>
-                )}
-              </div>
-            )}
-            <div className="library-button-group" data-group="tablero">
-              {onAddNewOrder && (
-                <button type="button" className="brand-button" onClick={onAddNewOrder} title="Agregar Ficha">
-                  <span className="btn-ico" aria-hidden>
-                    <HeaderNavGlyph id="sportsCar" size={15} />
-                  </span>
-                  Ficha
-                  <Atajo teclas="c" />
-                </button>
-              )}
-              {onOpenLibrary && (
-                <button
-                  type="button"
-                  className="library-button"
-                  onClick={onOpenLibrary}
-                  title="Bibliotecas de OPs"
-                >
-                  <span className="btn-ico" aria-hidden>
-                    <HeaderNavGlyph id="search" size={14} />
-                  </span>
-                  Bibliotecas
-                  <Atajo teclas="b" />
-                </button>
-              )}
-              {(isAdmin || isDiseno) && (
-                <button
-                  type="button"
-                  className="brief-link-button"
-                  onClick={handleGenerarBriefLink}
-                  disabled={copiandoBrief}
-                  title="Generar y copiar link del brief para enviar a clientes"
-                >
-                  {copiandoBrief ? '…' : (
-                    <>
-                      <span className="btn-ico" aria-hidden>
-                        <HeaderNavGlyph id="file" size={14} />
-                      </span>
-                      Brief
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-          </div>
+          <TableroInstrumentos principales={principales} secundarios={secundarios} />
         </div>
       </div>
 
@@ -472,4 +270,3 @@ const FiltersBar = ({
 }
 
 export default FiltersBar
-

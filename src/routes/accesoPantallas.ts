@@ -6,13 +6,14 @@
 const APAGADAS = [
   '/totem', '/brief', '/presupuesto', '/operario-externo', '/operario-bolsa', '/postulacion-operarios',
   '/embed', '/cliente', '/alta-cliente', '/enviar-archivos', '/reclamos', '/satisfaccion-cliente',
-  '/trabaja-con-nosotros', '/convocatoria', '/phi', '/tablet-firma', '/tablet-reloj'
+  '/trabaja-con-nosotros', '/convocatoria', '/phi', '/tablet-firma', '/tablet-reloj',
+  '/menu-diario', '/rrhh/menu-diario', '/generador-codigo-barras-afip', '/mostrador/archivos-qr'
 ]
 
 /** Se abrían sin ingresar, pero las usa el equipo. */
 const SOLO_EQUIPO = [
   '/asesor', '/disenador', '/consulta-cliente', '/dashboard-pantallas', '/op-public', '/escanear-op',
-  '/firma-cliente', '/encuesta-clima', '/generador-codigo-barras-afip'
+  '/firma-cliente', '/encuesta-clima'
 ]
 
 export type AccesoPantalla = 'apagada' | 'equipo' | 'normal'

@@ -10,6 +10,7 @@ import {
   resolveDisplayNombre,
   resolveOperarioAsignadoLabel
 } from '../utils/legajoDisplayRegistry'
+import { useAuth } from './useAuth'
 
 type Ctx = {
   displayNombre: (raw?: string | null, id?: number | null) => string
@@ -22,7 +23,11 @@ type Ctx = {
 const UsuariosDisplayContext = createContext<Ctx | null>(null)
 
 export function UsuariosDisplayProvider({ children }: { children: ReactNode }) {
+  // Sin sesión (web pública, login) la base rechaza estas consultas: no pedirlas.
+  const usuarioId = useAuth().usuario?.id ?? null
+
   useEffect(() => {
+    if (usuarioId == null) return
     let cancelled = false
     const run = () => {
       if (cancelled) return
@@ -38,7 +43,7 @@ export function UsuariosDisplayProvider({ children }: { children: ReactNode }) {
       if (ric != null && typeof cancelIdleCallback === 'function') cancelIdleCallback(ric as number)
       if (tid != null) window.clearTimeout(tid)
     }
-  }, [])
+  }, [usuarioId])
 
   const value = useMemo(
     (): Ctx => ({

@@ -1,0 +1,223 @@
+/*
+ * Tablero de instrumentos (TableroInstrumentos.tsx): accesos rápidos con forma de relojes de auto.
+ * El tablero es oscuro en los dos temas, como el de un auto: así las agujas y la escala se leen bien.
+ */
+
+.ti-tablero {
+  --ti-fondo: #0b0e1a;
+  --ti-escala: rgba(233, 237, 247, 0.78);
+  --ti-texto: #f1f3f9;
+  --ti-apagado: rgba(233, 237, 247, 0.5);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 18px 12px;
+  border-radius: 26px 26px 18px 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #161b2e 0%, var(--ti-fondo) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.45),
+    0 14px 34px rgba(5, 8, 20, 0.35);
+}
+
+/* Filete rojo de competición arriba del tablero. */
+.ti-tablero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, var(--racing-red, #e03131), transparent);
+}
+
+.ti-centro {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 6px 10px;
+  justify-content: center;
+}
+
+/* ——— Reloj ——— */
+
+.ti-reloj {
+  --ti-tam: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--ti-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ti-reloj--grande {
+  --ti-tam: 92px;
+}
+
+.ti-esfera {
+  position: relative;
+  display: block;
+  width: var(--ti-tam);
+  height: var(--ti-tam);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #1c2236 0%, #090c16 72%);
+  box-shadow:
+    0 0 0 2px #2a3148,
+    0 0 0 3px #0a0d18,
+    inset 0 2px 6px rgba(0, 0, 0, 0.7);
+  transition: box-shadow 0.2s ease;
+}
+
+.ti-esfera > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ti-bisel {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 1;
+}
+
+.ti-pista {
+  fill: none;
+  stroke: rgba(233, 237, 247, 0.16);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ti-zona {
+  fill: none;
+  stroke: var(--ti-color);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--ti-color));
+}
+
+.ti-marca {
+  stroke: var(--ti-escala);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ti-marca--larga {
+  stroke-width: 2;
+}
+
+.ti-aguja {
+  transform-box: view-box;
+  transform-origin: 50px 52px;
+}
+
+.ti-aguja path {
+  fill: #ff4040;
+  filter: drop-shadow(0 0 2px rgba(255, 64, 64, 0.7));
+}
+
+.ti-eje {
+  fill: #2b3247;
+  stroke: #0a0d18;
+  stroke-width: 1.5;
+}
+
+/* El ícono va abajo, en la abertura de la escala, para que la aguja no lo tape. */
+.ti-icono {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  color: var(--ti-color);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ti-color) 60%, transparent));
+}
+
+/* La tecla del atajo, como una luz testigo del tablero. */
+.ti-luz {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font: 700 9px/1 var(--font-display, system-ui);
+  color: #0b0e1a;
+  background: var(--ti-color);
+  box-shadow:
+    0 0 0 2px var(--ti-fondo),
+    0 0 8px var(--ti-color);
+}
+
+.ti-nombre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 10.5px/1.1 var(--font-display, system-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ti-texto);
+  white-space: nowrap;
+}
+
+.ti-reloj--grande .ti-nombre {
+  font-size: 12.5px;
+}
+
+.ti-nombre small {
+  margin-top: 2px;
+  font: 600 9.5px/1 var(--font-body, system-ui);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--ti-apagado);
+}
+
+/* Al pasar el mouse se enciende el aro con el color del reloj (sin movimiento). */
+.ti-reloj:hover .ti-esfera,
+.ti-reloj:focus-visible .ti-esfera {
+  box-shadow:
+    0 0 0 2px var(--ti-color),
+    0 0 0 3px #0a0d18,
+    0 0 16px color-mix(in srgb, var(--ti-color) 55%, transparent),
+    inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.ti-reloj:focus-visible {
+  outline: none;
+}
+
+.ti-reloj:hover .ti-nombre {
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .ti-centro {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+@media (max-width: 700px) {
+  .ti-tablero {
+    flex-wrap: wrap;
+  }
+
+  .ti-reloj--grande {
+    --ti-tam: 72px;
+  }
+}

@@ -13,6 +13,7 @@ import { useHeaderQuickNavBadges } from '../hooks/useHeaderQuickNavBadges'
 import NotificationsDropdown from './NotificationsDropdown'
 import HeaderSpotlightCard from './HeaderSpotlightCard'
 import ClockWidget from './ClockWidget'
+import { PistaCarrera } from '../animaciones/PistaCarrera'
 import WeatherWidget from './WeatherWidget'
 import AdminAlertButton from './AdminAlertButton'
 import PwaUpdateButton from './PwaUpdateButton'
@@ -483,6 +484,7 @@ const Header = ({
               className="header-logo header-logo--dia"
             />
           </h1>
+          <PistaCarrera className="pista-carrera--header" />
         </div>
         <div className="header-line-aside">
         <div className="header-actions" ref={actionsRef}>

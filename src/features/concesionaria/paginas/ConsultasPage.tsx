@@ -4,7 +4,7 @@ import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import { formatoFecha, hoy, linkWhatsApp } from '../logica'
 import { puedeBorrar } from '../permisos'
 import type { CanalConsulta, Consulta, EstadoConsulta } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Opciones, Pagina, Texto, Vacio, WhatsApp } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Opciones, Pagina, Paginador, Texto, usePaginas, Vacio, WhatsApp } from '../ui'
 
 const ESTADOS: Record<EstadoConsulta, string> = { nueva: 'Sin responder', contactada: 'Contactada', interesado: 'Interesado', cerrada: 'Compró', perdida: 'No compró' }
 const CANALES: Record<CanalConsulta, string> = { web: 'Web', whatsapp: 'WhatsApp', salon: 'Salón', instagram: 'Instagram', telefono: 'Teléfono' }
@@ -19,6 +19,7 @@ export default function ConsultasPage() {
   const paraHoy = (c: Consulta) => abierta(c) && !!c.proximo_contacto && c.proximo_contacto <= hoy()
   const lista = filas.filter((c) => (estado === 'hoy' ? paraHoy(c) : estado ? c.estado === estado : abierta(c)))
   const actual = filas.find((c) => c.id === params.get('id'))
+  const paginas = usePaginas(lista, undefined, estado)
   const filtro = (e: typeof estado, label: string, valor: number) => ({ label, valor, activo: estado === e, onClick: () => setEstado(estado === e ? '' : e) })
 
   return (
@@ -34,7 +35,7 @@ export default function ConsultasPage() {
       />
       {cargando ? <Vacio>Cargando consultas…</Vacio> : !lista.length ? <Vacio>No hay consultas acá. Las que entran por la web aparecen solas.</Vacio> : (
         <div className="rm-lista">
-          {lista.map((c) => (
+          {paginas.visibles.map((c) => (
             <button key={c.id} type="button" className="rm-fila" onClick={() => setParams({ id: c.id })}>
               <span><b>{c.nombre}</b><small>{c.telefono}</small></span>
               <span>{c.vehiculo_desc ?? 'Consulta general'}{c.mensaje && <small>{c.mensaje.slice(0, 90)}</small>}</span>
@@ -44,6 +45,7 @@ export default function ConsultasPage() {
           ))}
         </div>
       )}
+      <Paginador paginas={paginas} nombre={['consulta', 'consultas']} />
       {(nueva || actual) && (
         <Edicion
           key={actual?.id ?? 'nueva'}

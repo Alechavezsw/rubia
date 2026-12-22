@@ -9,7 +9,7 @@ import {
   PASOS_ORDEN, pasoOrden, proximosEstadosOrden, subtotalItem, TRABAJOS_FRECUENTES
 } from '../taller'
 import type { EstadoOrden, ItemOrden, MedioPago, Moneda, OrdenTaller, Pago, Vehiculo } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Texto, useAccion, Vacio, WhatsApp } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Texto, useAccion, usePaginas, Vacio, WhatsApp } from '../ui'
 
 const MEDIOS: Record<MedioPago, string> = { efectivo: 'Efectivo', transferencia: 'Transferencia', tarjeta: 'Tarjeta', cheque: 'Cheque', mercadopago: 'Mercado Pago' }
 /** Color de la etiqueta de cada estado (mismas clases que el resto de la concesionaria). */
@@ -67,6 +67,8 @@ export default function TallerPage() {
       return !t || `${o.numero} ${o.cliente_nombre} ${o.marca} ${o.modelo} ${o.dominio ?? ''} ${o.mecanico ?? ''}`.toLowerCase().includes(t)
     })
   }, [filas, texto, mecanico, filtroKpi])
+  const historial = lista.filter((o) => !ordenActiva(o.estado))
+  const paginas = usePaginas(historial, undefined, `${texto}|${mecanico}|${filtroKpi}`)
 
   const activas = filas.filter((o) => ordenActiva(o.estado))
   const turnos = activas.filter((o) => o.estado === 'turno').length
@@ -113,7 +115,7 @@ export default function TallerPage() {
 
       {cargando ? <Vacio>Cargando el taller…</Vacio> : vista === 'historial' ? (
         <div className="rm-lista">
-          {lista.filter((o) => !ordenActiva(o.estado)).map((o) => (
+          {paginas.visibles.map((o) => (
             <button key={o.id} type="button" className="rm-fila" onClick={() => setParams({ id: o.id })}>
               <span><b>{o.marca} {o.modelo}</b><small>{o.numero} · {o.cliente_nombre}</small></span>
               <span>{o.motivo.slice(0, 80)}<small>{o.fecha_entrega ? `Entregado ${formatoFecha(o.fecha_entrega)}` : ''}</small></span>
@@ -121,7 +123,8 @@ export default function TallerPage() {
               <Chip tono={TONO[o.estado]}>{ETIQUETA_ORDEN[o.estado]}</Chip>
             </button>
           ))}
-          {!lista.some((o) => !ordenActiva(o.estado)) && <Vacio>Todavía no hay trabajos entregados.</Vacio>}
+          {!historial.length && <Vacio>Todavía no hay trabajos entregados.</Vacio>}
+          <Paginador paginas={paginas} nombre={['trabajo entregado', 'trabajos entregados']} />
         </div>
       ) : !activas.length && !filtroKpi && !texto ? (
         <Vacio>El taller está vacío. Tocá «Recibir vehículo» para abrir la primera orden, o compartí la página para clientes para que pidan turno.</Vacio>

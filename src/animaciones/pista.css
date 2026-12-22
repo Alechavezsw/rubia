@@ -1,0 +1,119 @@
+/* Pista decorativa de PistaCarrera: ruta, línea de carrera, auto y bandera a cuadros. */
+
+.pista-carrera {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: 28px;
+  overflow: visible;
+  pointer-events: auto;
+  color: var(--racing-red, #e03131);
+}
+
+/* Asfalto: banda ancha con borde claro, visible sobre el fondo oscuro de noche. */
+.pista-borde {
+  fill: none;
+  stroke: rgba(233, 236, 245, 0.28);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+/* Línea de carrera roja encendida sobre el asfalto. */
+.pista-ruta {
+  fill: none;
+  stroke: #ff4d4d;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 77, 77, 0.55));
+}
+
+/* El auto: carrocería roja con contorno blanco, cabina blanca y ruedas oscuras. */
+.pista-auto {
+  opacity: 0;
+}
+
+.pista-auto-cuerpo {
+  fill: #ff3b3b;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+.pista-auto-cabina {
+  fill: #ffffff;
+}
+
+.pista-auto-rueda {
+  fill: #0d1020;
+  stroke: #ffffff;
+  stroke-width: 0.6;
+}
+
+.pista-bandera {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+}
+
+.pista-bandera line {
+  stroke: #e9ecf5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.pista-tela rect {
+  fill: #ffffff;
+  stroke: #0d1020;
+  stroke-width: 0.8;
+}
+
+.pista-tela path {
+  fill: #0d1020;
+}
+
+/* De día el fondo es claro: asfalto oscuro, línea roja sin brillo y mástil oscuro. */
+:root[data-tema='dia'] .pista-borde {
+  stroke: rgba(29, 33, 48, 0.82);
+}
+
+:root[data-tema='dia'] .pista-ruta {
+  stroke: #ff5252;
+  filter: none;
+}
+
+:root[data-tema='dia'] .pista-auto-cuerpo {
+  fill: #e03131;
+}
+
+:root[data-tema='dia'] .pista-bandera line {
+  stroke: #1d2130;
+}
+
+/* Sin animaciones: la pista queda dibujada con la bandera, sin auto. */
+@media (prefers-reduced-motion: reduce) {
+  .pista-auto {
+    display: none;
+  }
+}
+
+/* Al lado del logo del encabezado: el auto sale del logo hacia la derecha. */
+.header-brand .pista-carrera--header {
+  flex: 0 1 220px;
+  min-width: 120px;
+}
+
+/* Debajo del título de cada pantalla de la concesionaria. */
+.rm-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rm-titulo .pista-carrera--cabecera {
+  max-width: 240px;
+  height: 22px;
+}
+
+@media (max-width: 900px) {
+  .header-brand .pista-carrera--header {
+    display: none;
+  }
+}

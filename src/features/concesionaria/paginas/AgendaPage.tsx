@@ -4,7 +4,7 @@ import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import { hoy, linkWhatsApp, nombreVehiculo, sumarDias } from '../logica'
 import { puedeBorrar } from '../permisos'
 import type { EventoAgenda, TipoEvento } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Opciones, Pagina, Texto, Vacio, WhatsApp } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Opciones, Pagina, Paginador, Texto, usePaginas, Vacio, WhatsApp } from '../ui'
 
 const TIPOS: Record<TipoEvento, string> = { prueba: 'Prueba de manejo', entrega: 'Entrega', registro: 'Turno en el Registro', visita: 'Visita o peritaje' }
 const ESTADOS: Record<EventoAgenda['estado'], string> = { pendiente: 'Pendiente', hecho: 'Hecho', cancelado: 'Cancelado' }
@@ -38,7 +38,9 @@ export default function AgendaPage() {
   const lista = filas
     .filter((e) => (pasados ? e.fecha < hoy() : e.fecha >= hoy() || e.estado === 'pendiente'))
     .sort((a, b) => `${a.fecha}${a.hora}`.localeCompare(`${b.fecha}${b.hora}`) * (pasados ? -1 : 1))
-  const dias = [...new Set(lista.map((e) => e.fecha))]
+  // Se pagina por turnos y se agrupan por día los de la página.
+  const paginas = usePaginas(lista, undefined, String(pasados))
+  const dias = [...new Set(paginas.visibles.map((e) => e.fecha))]
   // Misma unidad, mismo día y hora: se avisa, porque el auto es uno solo.
   const choque = editando?.vehiculo_id && vehiculos.find((v) => v.id === editando.vehiculo_id)?.origen !== 'catalogo'
     ? filas.find((e) => e.id !== editando.id && e.estado === 'pendiente' && e.vehiculo_id === editando.vehiculo_id && e.fecha === editando.fecha && e.hora === editando.hora)
@@ -61,7 +63,7 @@ export default function AgendaPage() {
         <section key={d}>
           <h2 className="rm-dia">{tituloDia(d)}</h2>
           <div className="rm-lista">
-            {lista.filter((e) => e.fecha === d).map((e) => (
+            {paginas.visibles.filter((e) => e.fecha === d).map((e) => (
               <button key={e.id} type="button" className="rm-fila" onClick={() => setEditando(e)}>
                 <span><b>{e.hora} · {e.cliente}</b><small>{e.telefono}</small></span>
                 <span>{e.vehiculo_desc ?? '—'}<small>{TIPOS[e.tipo]}</small></span><span><small>{e.responsable}</small></span>
@@ -71,6 +73,7 @@ export default function AgendaPage() {
           </div>
         </section>
       ))}
+      <Paginador paginas={paginas} nombre={['turno', 'turnos']} />
       {editando && (
         <Dialogo titulo={editando.id ? 'Editar turno' : 'Agendar'} onCerrar={() => setEditando(null)}>
           <Formulario

@@ -6,6 +6,7 @@ import { PwaUpdateProvider } from '../contexts/PwaUpdateContext'
 import { AuthProvider } from '../hooks/useAuth'
 import { UsuariosDisplayProvider } from '../hooks/useUsuariosDisplay'
 import '../style.css'
+import { iniciarAnimaciones } from '../animaciones/motor'
 
 // Manejo global de errores no capturados
 window.addEventListener('error', (event) => {
@@ -30,6 +31,7 @@ if (loadingFallback) {
 }
 
 try {
+  iniciarAnimaciones()
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
       <ErrorBoundary>

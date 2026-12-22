@@ -8,7 +8,7 @@ import {
 import { puedeBorrar, puedeEscribir, puedeVerCostos } from '../permisos'
 import SelectorFotos from '../SelectorFotos'
 import type { Condicion, EstadoVehiculo, Moneda, Origen, Vehiculo } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Porcentaje, Texto, useAccion, Vacio } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Porcentaje, Texto, useAccion, usePaginas, Vacio } from '../ui'
 
 const POR_PAGINA = 48
 type Borrador = Omit<Vehiculo, 'id' | 'creado_en' | 'version'> & { id?: string; version?: number }
@@ -20,7 +20,6 @@ export default function VehiculosPage() {
   const [filtro, setFiltro] = useState<FiltroVehiculos>({ condicion: 'usado' })
   const [conAvisos, setConAvisos] = useState(false)
   const [soloQuietos, setSoloQuietos] = useState(false)
-  const [cantidad, setCantidad] = useState(POR_PAGINA)
   const [editando, setEditando] = useState<Borrador | null>(null)
 
   const marcas = useMemo(() => [...new Set(filas.map((v) => v.marca))].sort(), [filas])
@@ -29,10 +28,10 @@ export default function VehiculosPage() {
     const l = filtrarVehiculos(filas, filtro)
     return l.filter((v) => (!conAvisos || avisos.has(v.id)) && (!soloQuietos || (diasEnStock(v) ?? 0) >= DIAS_STOCK_QUIETO))
   }, [filas, filtro, conAvisos, soloQuietos, avisos])
+  const paginas = usePaginas(lista, POR_PAGINA, JSON.stringify([filtro, conAvisos, soloQuietos]))
   const quietos = useMemo(() => filas.filter((v) => (diasEnStock(v) ?? 0) >= DIAS_STOCK_QUIETO).length, [filas])
   const cambiar = (f: FiltroVehiculos) => {
     setFiltro((x) => ({ ...x, ...f }))
-    setCantidad(POR_PAGINA)
   }
 
   const fisicos = filas.filter((v) => v.origen !== 'catalogo')
@@ -88,7 +87,7 @@ export default function VehiculosPage() {
 
       {cargando ? <Vacio>Cargando el stock…</Vacio> : !lista.length ? <Vacio>Ningún vehículo con estos filtros.</Vacio> : (
         <div className="rm-grilla">
-          {lista.slice(0, cantidad).map((v) => {
+          {paginas.visibles.map((v) => {
             const dias = diasEnStock(v)
             const specs = [v.anio, v.km != null && `${v.km.toLocaleString('es-AR')} km`, v.transmision, v.combustible].filter(Boolean)
             const extra = [v.dominio, v.origen !== 'propio' && ETIQUETA_ORIGEN[v.origen]].filter(Boolean)
@@ -116,7 +115,7 @@ export default function VehiculosPage() {
           })}
         </div>
       )}
-      {lista.length > cantidad && <button type="button" className="rm-btn rm-mas" onClick={() => setCantidad(cantidad + POR_PAGINA)}>Ver más ({lista.length - cantidad})</button>}
+      <Paginador paginas={paginas} nombre={['vehículo', 'vehículos']} />
 
       {abierto && !editando && <Ficha v={abierto} onCerrar={() => abrir(null)} onEditar={() => setEditando(abierto)} />}
       {editando && <Edicion inicial={editando} marcas={marcas} onCerrar={() => setEditando(null)} />}

@@ -229,17 +229,6 @@ const RecursosHumanosDashboardPage = () => {
               <p>Capacitaciones, cursos y pruebas de conocimiento</p>
             </button>
 
-            <button
-              className="rrhh-action-card"
-              onClick={() => navigate('/rrhh/menu-diario')}
-            >
-              <div className="rrhh-action-icon">🍽️</div>
-              <h3>Menú Diario</h3>
-              <p>
-                Menú del día, pedidos y planilla acumulativa de descuentos ($7.000 por pedido con pérdida de
-                beneficio de comida)
-              </p>
-            </button>
 
             <button
               className="rrhh-action-card"

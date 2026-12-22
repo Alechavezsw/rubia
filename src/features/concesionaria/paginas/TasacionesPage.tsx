@@ -4,7 +4,7 @@ import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import { formatoFecha, formatoMonto, hoy, linkWhatsApp, puntosInspeccion, vehiculoVacio } from '../logica'
 import { puedeBorrar } from '../permisos'
 import type { EstadoTasacion, Moneda, PuntoInspeccion, Tasacion } from '../tipos'
-import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Texto, useAccion, Vacio, WhatsApp } from '../ui'
+import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Texto, useAccion, usePaginas, Vacio, WhatsApp } from '../ui'
 
 const ESTADOS: Record<EstadoTasacion, string> = { nueva: 'Nueva', contactada: 'Contactada', tasada: 'Tasada', aceptada: 'Aceptada', rechazada: 'No se tomó' }
 
@@ -15,12 +15,13 @@ export default function TasacionesPage() {
   const [nueva, setNueva] = useState(false)
   const lista = filas.filter((t) => !estado || t.estado === estado)
   const actual = filas.find((t) => t.id === params.get('id'))
+  const paginas = usePaginas(lista, undefined, estado)
   return (
     <Pagina titulo="Tasaciones" error={error} acciones={<button type="button" className="rm-btn rm-btn--pri" onClick={() => setNueva(true)}>Nueva tasación</button>}>
       <Kpis datos={aOpciones(ESTADOS).map(({ id, label }) => ({ label, valor: filas.filter((t) => t.estado === id).length, activo: estado === id, onClick: () => setEstado(estado === id ? '' : id) }))} />
       {cargando ? <Vacio>Cargando tasaciones…</Vacio> : !lista.length ? <Vacio>No hay tasaciones acá. Las de «Vendé con nosotros» aparecen solas.</Vacio> : (
         <div className="rm-lista">
-          {lista.map((t) => (
+          {paginas.visibles.map((t) => (
             <button key={t.id} type="button" className="rm-fila" onClick={() => setParams({ id: t.id })}>
               <span><b>{[t.marca, t.modelo, t.anio].filter(Boolean).join(' ')}</b><small>{t.km != null && `${t.km.toLocaleString('es-AR')} km`} {t.dominio}</small></span>
               <span>{t.nombre}<small>{t.telefono} · {t.origen === 'web' ? 'Web' : 'Salón'} · {formatoFecha(t.creado_en)}</small></span>
@@ -30,6 +31,7 @@ export default function TasacionesPage() {
           ))}
         </div>
       )}
+      <Paginador paginas={paginas} nombre={['tasación', 'tasaciones']} />
       {(nueva || actual) && <Edicion key={actual?.id ?? 'nueva'} inicial={actual ?? { estado: 'nueva', origen: 'salon', nombre: '', telefono: '', marca: '', modelo: '', moneda: 'ARS', inspeccion: [] }} onCerrar={() => { setNueva(false); setParams({}) }} />}
     </Pagina>
   )

@@ -5,6 +5,7 @@ import { borrarDemo, MODO_DEMO, useSesion } from './almacen'
 import { puedeLeer } from './permisos'
 import type { Coleccion } from './tipos'
 import './concesionaria.css'
+import { PistaCarrera } from '../../animaciones/PistaCarrera'
 
 const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
   { ruta: '/vehiculos', label: 'Vehículos', col: 'vehiculos' },
@@ -45,7 +46,10 @@ export function Pagina({ titulo, acciones, error, children }: { titulo: string; 
         </p>
       )}
       <header className="rm-cabecera">
-        <h1>{titulo}</h1>
+        <div className="rm-titulo">
+          <h1>{titulo}</h1>
+          <PistaCarrera className="pista-carrera--cabecera" />
+        </div>
         <div className="rm-acciones">{acciones}</div>
       </header>
       {error && <p className="rm-error" role="alert">{error}</p>}
@@ -237,4 +241,72 @@ export const Vacio = ({ children }: { children: ReactNode }) => <p className="rm
 
 export function WhatsApp({ href, children = 'WhatsApp' }: { href: string | null; children?: ReactNode }) {
   return href ? <a className="rm-btn rm-btn--wa" href={href} target="_blank" rel="noreferrer">{children}</a> : null
+}
+
+/** Cuántos elementos muestra cada página de los listados. */
+export const POR_PAGINA_LISTA = 20
+
+/**
+ * Pagina una lista. Vuelve a la primera página cuando cambia `clave` (los filtros o la búsqueda)
+ * y nunca queda en una página que ya no existe (por ejemplo, después de borrar algo).
+ */
+export function usePaginas<T>(items: T[], porPagina = POR_PAGINA_LISTA, clave = '') {
+  const [pagina, setPagina] = useState(1)
+  useEffect(() => setPagina(1), [clave])
+  const total = Math.max(1, Math.ceil(items.length / porPagina))
+  const actual = Math.min(pagina, total)
+  const desde = (actual - 1) * porPagina
+  return {
+    pagina: actual,
+    total,
+    cantidad: items.length,
+    desde: items.length ? desde + 1 : 0,
+    hasta: Math.min(desde + porPagina, items.length),
+    visibles: items.slice(desde, desde + porPagina),
+    irA: setPagina
+  }
+}
+
+/** Números de página a mostrar: siempre la primera, la última y las vecinas de la actual. */
+function numerosDePagina(actual: number, total: number): Array<number | '…'> {
+  const set = new Set([1, total, actual - 1, actual, actual + 1].filter((n) => n >= 1 && n <= total))
+  const orden = [...set].sort((a, b) => a - b)
+  return orden.flatMap((n, i) => (i > 0 && n - orden[i - 1] > 1 ? (['…', n] as const) : [n]))
+}
+
+export function Paginador({ paginas, nombre }: { paginas: ReturnType<typeof usePaginas<unknown>>; nombre: [string, string] }) {
+  const ancla = useRef<HTMLElement>(null)
+  const { pagina, total, cantidad, desde, hasta, irA } = paginas
+  if (!cantidad) return null
+  const ir = (n: number) => {
+    irA(n)
+    // Vuelve al principio de la lista, no al de la pantalla.
+    const lista =
+      ancla.current?.closest('.rm-lista, .rm-grilla') ??
+      ancla.current?.parentElement?.querySelector('.rm-lista, .rm-grilla') ??
+      ancla.current
+    lista?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  return (
+    <nav ref={ancla} className="rm-paginador" aria-label={`Páginas de ${nombre[1]}`}>
+      <p className="rm-paginador-cuenta">
+        {total > 1 ? <>Mostrando <b>{desde}–{hasta}</b> de <b>{cantidad.toLocaleString('es-AR')}</b> {nombre[1]}</> : <><b>{cantidad.toLocaleString('es-AR')}</b> {cantidad === 1 ? nombre[0] : nombre[1]}</>}
+      </p>
+      {total > 1 && (
+        <div className="rm-paginador-botones">
+          <button type="button" className="rm-pag rm-pag--flecha" disabled={pagina === 1} onClick={() => ir(pagina - 1)} aria-label="Página anterior">‹ Anterior</button>
+          {numerosDePagina(pagina, total).map((n, i) =>
+            n === '…' ? (
+              <span key={`h${i}`} className="rm-pag-hueco" aria-hidden>…</span>
+            ) : (
+              <button key={n} type="button" className="rm-pag" aria-current={n === pagina ? 'page' : undefined} onClick={() => ir(n)} aria-label={`Página ${n}`}>
+                {n}
+              </button>
+            )
+          )}
+          <button type="button" className="rm-pag rm-pag--flecha" disabled={pagina === total} onClick={() => ir(pagina + 1)} aria-label="Página siguiente">Siguiente ›</button>
+        </div>
+      )}
+    </nav>
+  )
 }
