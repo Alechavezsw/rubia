@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Clock, Heart, Mail, MapPin, Menu, Phone, Search, Share2, SlidersHorizontal, X } from 'lucide-react'
 import { enviarConsulta, enviarTasacion, leerWeb } from '../almacen'
 import { filtrarVehiculos, formatoFecha, formatoMonto, linkWhatsApp, nombreVehiculo, type FiltroVehiculos } from '../logica'
 import type { EntregaPublica, Moneda, VehiculoPublico } from '../tipos'
 import { BotonCerrar, Dialogo, Galeria, IconoWhatsApp, irAFoto, Visor } from './piezas'
+import { Abanico, adelantarFoto, Apertura, Frase, Mitades, recortados, Recorrido, Taller, useBarra, Vitrina } from './Portada'
 import { TallerInicio, TallerSeguimiento } from './TallerWeb'
 import './web.css'
 
@@ -80,6 +81,9 @@ export default function WebRubia() {
   const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
   useAltura()
+  const portada = /^\/web\/?$/.test(pathname)
+  const { oscura, baja } = useBarra(portada)
+  if (portada) adelantarFoto()
 
   useEffect(() => {
     leerWeb().then(
@@ -125,14 +129,14 @@ export default function WebRubia() {
   return (
     <div className="rw" data-ficha={pathname.startsWith('/web/vehiculo/')}>
       <a className="rw-saltar" href="#contenido">Ir al contenido</a>
-      <header className="rw-barra">
-        <Link to="/web" className="rw-logo"><img src="/rubia-logo.png" alt="Rubia Motors, inicio" /></Link>
+      <header className="rw-barra" data-portada={portada || undefined} data-oscura={oscura || undefined} data-baja={baja || undefined}>
+        <Link to="/web" className="rw-logo"><img src={oscura ? '/rubia-logo-blanco.png' : '/rubia-logo.png'} alt="Rubia Motors, inicio" /></Link>
         <nav aria-label="Principal">{enlaces}</nav>
         <NavLink to="/web/favoritos" className="rw-icono rw-barra-fav" aria-label={`Favoritos${vivos ? `: ${vivos}` : ''}`}>
           <Heart size={22} aria-hidden="true" />
           {vivos > 0 && <b>{vivos}</b>}
         </NavLink>
-        <Link to="/web/vende" className="rw-btn rw-btn--negro">Vendé tu auto</Link>
+        <Link to="/web/vende" className={portada ? 'rp-boton' : 'rw-btn rw-btn--negro'}>Vendé tu auto</Link>
         <button type="button" className="rw-icono rw-barra-menu" aria-label="Abrir el menú" aria-haspopup="dialog" onClick={() => setMenu(true)}>
           <Menu size={26} aria-hidden="true" />
         </button>
@@ -140,7 +144,7 @@ export default function WebRubia() {
       {menu && (
         <Dialogo etiqueta="Menú" clase="rw-menu" onCerrar={() => setMenu(false)}>
           <div className="rw-menu-tope">
-            <img src="/rubia-logo.png" alt="" />
+            <img src="/rubia-logo-blanco.png" alt="" />
             <BotonCerrar onClick={() => setMenu(false)} />
           </div>
           {/* Si se toca la página en la que ya está, la ruta no cambia y hay que cerrar igual. */}
@@ -148,9 +152,12 @@ export default function WebRubia() {
             <NavLink end to="/web">Inicio</NavLink>
             {enlaces}
             <NavLink to="/web/favoritos">Favoritos{vivos > 0 && ` (${vivos})`}</NavLink>
-            <Link to="/web/vende" className="rw-btn rw-btn--azul">Vendé tu auto</Link>
+            <NavLink to="/web/vende">Vendé tu auto</NavLink>
           </nav>
           <DatosContacto />
+          <div className="rw-menu-fotos" aria-hidden="true">
+            {d.vehiculos.filter((v) => v.condicion === 'usado' && /\.jpe?g$/i.test(v.fotos[0] ?? '') && !/moto|bici|scooter/i.test(`${v.tipo ?? ''} ${v.modelo}`)).slice(3, 7).map((v) => <img key={v.id} src={v.fotos[0]} alt="" />)}
+          </div>
         </Dialogo>
       )}
       <main id="contenido">
@@ -173,7 +180,7 @@ export default function WebRubia() {
           <Route path="*" element={<Navigate to="/web" replace />} />
         </Routes>
       </main>
-      <footer className="rw-pie">
+      <footer className="rw-pie" data-oscuro>
         <div>
           <img src="/rubia-logo-blanco.png" alt="Rubia Motors" />
           <p>Usados y 0 km de todas las marcas y taller en San Juan.</p>
@@ -250,68 +257,39 @@ const Seccion = ({ titulo, enlace, children }: { titulo: string; enlace?: [strin
 )
 
 function Inicio({ d }: { d: Datos }) {
-  const navigate = useNavigate()
-  const [texto, setTexto] = useState('')
   const usados = d.vehiculos.filter((v) => v.condicion === 'usado')
-  const ceros = d.vehiculos.filter((v) => v.condicion === '0km' && v.fotos.length)
   const ordenados = [...usados.filter((v) => v.destacado), ...usados.filter((v) => !v.destacado)]
-  const portada = ordenados.find((v) => v.fotos[0])
-  const destacados = ordenados.filter((v) => v !== portada).slice(0, 8)
-  const porTipo = new Map<string, number>()
-  for (const v of usados) if (v.tipo) porTipo.set(v.tipo, (porTipo.get(v.tipo) ?? 0) + 1)
-  const tipos = [...porTipo].sort((a, b) => b[1] - a[1]).slice(0, 4)
-  const buscar = (e: FormEvent) => {
-    e.preventDefault()
-    navigate(`/web/stock?q=${encodeURIComponent(texto.trim())}`)
+  // Las escenas ocupan la pantalla: solo autos con foto propia (las placas de «ingresando» son .png).
+  const fotogenicos = ordenados.filter(
+    (v) => v.fotos[0] && !/\.png($|\?)/i.test(v.fotos[0]) && !/moto|bici|scooter/i.test(`${v.tipo ?? ''} ${v.modelo}`)
+  )
+  const cortes = recortados(d.vehiculos)
+  const contar = (de: (v: VehiculoPublico) => string | null, lista: VehiculoPublico[]) => {
+    const n = new Map<string, number>()
+    for (const v of lista) {
+      const k = de(v)
+      if (k) n.set(k, (n.get(k) ?? 0) + 1)
+    }
+    return [...n].sort((a, b) => b[1] - a[1])
   }
+  const marcas = contar((v) => v.marca, d.vehiculos).slice(0, 8).map(([m]) => m)
   return (
-    <>
-      <section className="rw-portada">
-        <div className="rw-portada-texto">
-          <h1>Tu próximo auto está en San Juan</h1>
-          <p>Usados y 0 km de todas las marcas. Tomamos tu usado en parte de pago.</p>
-          <form onSubmit={buscar} role="search">
-            <input type="search" enterKeyHint="search" aria-label="Buscar por marca, modelo o año" placeholder="Marca, modelo o año" value={texto} onChange={(e) => setTexto(e.target.value)} />
-            <button className="rw-btn rw-btn--negro"><Search size={20} aria-hidden="true" /><span>Buscar</span></button>
-          </form>
-          <div className="rw-portada-tipos">
-            {tipos.map(([t, n]) => <Link key={t} to={`/web/stock?tipo=${encodeURIComponent(t)}`}>{legible(t)} <span>{n}</span></Link>)}
-          </div>
-        </div>
-        {portada ? (
-          <Link to={ruta(portada)} className="rw-portada-foto">
-            <img src={portada.fotos[0]} alt="" fetchPriority="high" />
-            <span>{nombreVehiculo(portada)} <b>{formatoMonto(portada.precio, portada.moneda)}</b></span>
-          </Link>
-        ) : d.cargando && <div className="rw-portada-foto" />}
-      </section>
-      {d.cargando ? <section className="rw-seccion"><Cargando /></section> : (
-        <>
-          {destacados.length > 0 && (
-            <Seccion titulo="Recién llegados" enlace={['/web/stock', `Ver los ${usados.length} del stock`]}>
-              <Grilla lista={destacados} d={d} />
-            </Seccion>
-          )}
-          <section className="rw-seccion rw-accesos">
-            <Link to="/web/vende">
-              <h2>¿Querés vender o cambiar tu usado?</h2>
-              <p>Contanos qué auto tenés y te pasamos una tasación.</p>
-              <span>Tasar mi auto <ArrowRight size={18} aria-hidden="true" /></span>
-            </Link>
-            <Link to="/web/taller">
-              <h2>Traelo al taller</h2>
-              <p>Pedí turno online y seguí la reparación desde el celular.</p>
-              <span>Pedir turno <ArrowRight size={18} aria-hidden="true" /></span>
-            </Link>
-          </section>
-          {ceros.length > 0 && (
-            <Seccion titulo="0 km" enlace={['/web/0km', 'Ver el catálogo completo']}>
-              <Grilla lista={ceros.slice(0, 4)} d={d} />
-            </Seccion>
-          )}
-        </>
-      )}
-    </>
+    <div className="rp">
+      <Apertura
+        auto={cortes[0] ?? fotogenicos[0]}
+        ruta={ruta}
+        marcas={marcas.length ? `${marcas.join(' · ')} ·` : 'San Juan ·'}
+        cantidades={usados.length ? `${usados.length} usados en stock · ${d.vehiculos.length - usados.length} modelos 0 km ·` : 'Usados y 0 km ·'}
+      />
+      <Frase pie={contar((v) => v.tipo, usados).slice(0, 5).map(([t, n]) => <Link key={t} to={`/web/stock?tipo=${encodeURIComponent(t)}`}>{legible(t)} <span>{n}</span></Link>)}>
+        *Usados* y 0 km de todas las marcas. Tomamos tu auto en *parte* *de* *pago.*
+      </Frase>
+      {fotogenicos.length > 0 && <Recorrido autos={fotogenicos.slice(0, 9)} ruta={ruta} total={usados.length} />}
+      <Mitades autos={cortes} />
+      <Taller auto={fotogenicos[2] ?? fotogenicos[0]} />
+      {cortes.length > 0 && <Vitrina autos={cortes.slice(0, 12)} ruta={ruta} total={d.vehiculos.length - usados.length} />}
+      <Abanico fotos={d.entregas.length >= 5 ? d.entregas.map((e) => e.foto) : fotogenicos.slice(3, 10).map((v) => v.fotos[0])} href={REDES[0][1]} />
+    </div>
   )
 }
 
