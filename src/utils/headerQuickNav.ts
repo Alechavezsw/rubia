@@ -376,7 +376,7 @@ export function buildHeaderQuickNavItems(ctx: BuildHeaderQuickNavCtx): HeaderQui
         id: 'panel-admin',
         label: 'Panel',
         icon: '🧭',
-        href: '/admin',
+        href: '/inicio',
         title: 'Panel de módulos (administración)'
       })
       push({
@@ -426,7 +426,7 @@ export function buildHeaderQuickNavItems(ctx: BuildHeaderQuickNavCtx): HeaderQui
         id: 'panel-admin',
         label: 'Panel',
         icon: '🧭',
-        href: '/admin',
+        href: '/inicio',
         title: 'Panel de módulos (gerencia)'
       })
       push({

@@ -1169,17 +1169,17 @@ function AppRoutes({
       />
       <Route path="/menu" element={<MenuOnlyPage onLogout={onLogout} />} />
       <Route
-        path="/admin"
+        path="/inicio"
         element={
           <AdminHomePage
             tasks={tasks}
             activity={activity}
             teamMembers={teamMembers}
-            onLogout={onLogout}
             onReloadData={() => void onReloadData()}
           />
         }
       />
+      <Route path="/admin" element={<Navigate to="/inicio" replace />} />
       <Route path="/admin/actividad-usuarios" element={<AdminActividadUsuariosPage />} />
       <Route path="/actividades-operarios" element={<ActividadesOperariosPage />} />
       <Route

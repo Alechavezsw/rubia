@@ -15,7 +15,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
  * instrumentos y la pista de carrera: son oscuros a propósito en los dos temas o traen su día a mano.
  */
 const RE_SIN_TEMA_DIA =
-  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/|components\/(TableroInstrumentos|NavegacionStaff|Login)\.css|animaciones\/)/
+  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/|components\/(TableroInstrumentos|NavegacionStaff|Login|admin-module\/AdminModulePanel)\.css|animaciones\/)/
 
 function cssConTemaDia(archivo: string): boolean {
   return archivo.includes('/src/') && !archivo.includes('/node_modules/') && !RE_SIN_TEMA_DIA.test(archivo)

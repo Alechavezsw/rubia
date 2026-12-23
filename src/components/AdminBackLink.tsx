@@ -5,7 +5,7 @@ import { isAdminStaffHomeRole } from '../utils/adminStaffHome'
 import './AdminBackLink.css'
 
 const HIDDEN_PATHS = new Set([
-  '/admin',
+  '/inicio',
   '/login',
   '/',
   '/avisar-ausencia',
@@ -37,7 +37,7 @@ export default function AdminBackLink() {
       <button
         type="button"
         className="admin-back-link"
-        onClick={() => navigate('/admin')}
+        onClick={() => navigate('/inicio')}
       >
         ← Volver a admin
       </button>

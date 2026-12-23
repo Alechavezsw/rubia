@@ -14,7 +14,6 @@ type AdminHomePageProps = {
   tasks: Task[]
   activity: ActivityEvent[]
   teamMembers: TeamMember[]
-  onLogout: () => void
   onReloadData: () => void
 }
 
@@ -22,7 +21,6 @@ export default function AdminHomePage({
   tasks,
   activity,
   teamMembers,
-  onLogout,
   onReloadData
 }: AdminHomePageProps) {
   const navigate = useNavigate()
@@ -58,6 +56,11 @@ export default function AdminHomePage({
       return dueDate < now && t.status !== 'finalizado-taller' && t.status !== 'almacen-entrega'
     }).length
   }, [fichasActivasTablero])
+
+  const kpis = useMemo(
+    () => ({ fichasActivas: fichasActivasTablero.length, urgentes: opsUrgentes, atrasadas: opsAtrasadas, pedidosPendientes }),
+    [fichasActivasTablero.length, opsUrgentes, opsAtrasadas, pedidosPendientes]
+  )
 
   const handleDescargarBackup = useCallback(async () => {
     setBackupLoading(true)
@@ -117,22 +120,13 @@ export default function AdminHomePage({
   return (
     <div className="admin-home-page">
       <AdminModulePanel
-        navigateInApp
-        onNavigateTablero={() => navigate('/tablero')}
         onNavigateToMensajeria={() => navigate('/mensajeria')}
         onNavigateToChat={() => navigate('/chat')}
-        onLogout={onLogout}
         onRefreshData={onReloadData}
-        kpis={{
-          fichasActivas: fichasActivasTablero.length,
-          urgentes: opsUrgentes,
-          atrasadas: opsAtrasadas,
-          pedidosPendientes
-        }}
+        kpis={kpis}
         onPlotAI={() => setIsPlotAIOpen(true)}
         onBackup={handleDescargarBackup}
         onPdf={handleDescargarFichasPdf}
-        onRefresh={onReloadData}
         backupLoading={backupLoading}
         pdfLoading={pdfLoading}
       />

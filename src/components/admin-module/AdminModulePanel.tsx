@@ -1,623 +1,224 @@
-import { useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useMemo } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, CircleCheck, RefreshCw } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
+import { useColeccion } from '../../features/concesionaria/almacen'
+import { ETIQUETA_OPERACION, formatoFecha, formatoMonto, hoy, nombreVehiculo, sumarDias } from '../../features/concesionaria/logica'
+import type { EstadoOperacion, TipoEvento } from '../../features/concesionaria/tipos'
 import {
-  ADMIN_MODULE_CATALOG,
-  CATEGORY_META,
-  canUserAccessModule,
-  moduleRoleLabels,
-  resolveModuleNavigatePath,
-  type AdminModuleCategory,
-  type AdminModuleDef
+  ADMIN_MODULE_CATALOG, CATEGORY_META, canUserAccessModule, resolveModuleNavigatePath, type AdminModuleCategory, type AdminModuleDef
 } from './adminModuleCatalog'
 import AdminPanelUtilBar from './AdminPanelUtilBar'
+import { abreAparte, iconoModulo } from './iconosModulos'
+import { enTaller, pendientesInicio, proximasCitas, type KpisTablero } from './pendientes'
 import './AdminModulePanel.css'
 
-type ModuleActions = {
+/** Inicio de gerencia y administración: qué hay que resolver hoy, cómo viene el negocio y todos los módulos. */
+
+type Props = {
+  kpis?: KpisTablero
+  onNavigateToMensajeria?: () => void
+  onNavigateToChat?: () => void
+  onRefreshData?: () => void
   onPlotAI?: () => void
   onBackup?: () => void
   onPdf?: () => void
-  onRefresh?: () => void
   backupLoading?: boolean
   pdfLoading?: boolean
 }
 
-type KpiStrip = {
-  fichasActivas: number
-  urgentes: number
-  atrasadas: number
-  pedidosPendientes: number
-}
+const ETAPAS: EstadoOperacion[] = ['presupuesto', 'reservada', 'documentacion', 'facturada']
+const ETIQUETA_EVENTO: Record<TipoEvento, string> = { prueba: 'Prueba de manejo', entrega: 'Entrega', registro: 'Registro', visita: 'Visita' }
 
-type AdminModulePanelProps = ModuleActions & {
-  kpis?: KpiStrip
-  navigateInApp?: boolean
-  onNavigateTablero?: () => void
-  onNavigateToMensajeria?: () => void
-  onNavigateToChat?: () => void
-  onLogout?: () => void
-  onRefreshData?: () => void
-}
+const saludo = (h = new Date().getHours()) => (h < 13 ? 'Buen día' : h < 20 ? 'Buenas tardes' : 'Buenas noches')
+/** «LASROCAS» → «Lasrocas». Los nombres ya bien escritos quedan igual. */
+const nombrePropio = (s: string) => (s === s.toUpperCase() || s === s.toLowerCase() ? s.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : s)
 
-const PLOT_LAB_LOGO = '/rubia-icono.png'
-
-const CATEGORY_ORDER: AdminModuleCategory[] = [
-  'concesionaria',
-  'produccion',
-  'ventas',
-  'finanzas',
-  'compras',
-  'rrhh',
-  'logistica',
-  'sistemas'
-]
-
-function greeting(): string {
-  const h = new Date().getHours()
-  if (h < 12) return 'Buenos días'
-  if (h < 19) return 'Buenas tardes'
-  return 'Buenas noches'
-}
-
-export default function AdminModulePanel({
-  kpis,
-  onPlotAI,
-  onBackup,
-  onPdf,
-  onRefresh,
-  backupLoading,
-  pdfLoading,
-  navigateInApp = true,
-  onNavigateTablero,
-  onNavigateToMensajeria,
-  onNavigateToChat,
-  onLogout,
-  onRefreshData
-}: AdminModulePanelProps) {
+export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavigateToChat, onRefreshData, onPlotAI, onBackup, onPdf, backupLoading, pdfLoading }: Props) {
   const { usuario, nombreVisible } = useAuth()
   const navigate = useNavigate()
-  const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState<AdminModuleCategory | 'all'>('all')
+  const vehiculos = useColeccion('vehiculos')
+  const operaciones = useColeccion('operaciones')
+  const ordenes = useColeccion('ordenes')
+  const consultas = useColeccion('consultas')
+  const tasaciones = useColeccion('tasaciones')
+  const tramites = useColeccion('tramites')
+  const agenda = useColeccion('agenda')
+  const todas = [vehiculos, operaciones, ordenes, consultas, tasaciones, tramites, agenda]
+  const cargando = todas.some((c) => c.cargando)
+  const error = todas.find((c) => c.error)?.error
 
-  const tableroModule = useMemo(
-    () => ADMIN_MODULE_CATALOG.find((m) => m.id === 'tablero') ?? null,
-    []
+  const hoyISO = hoy()
+  const pendientes = useMemo(
+    () => pendientesInicio({
+      vehiculos: vehiculos.filas, operaciones: operaciones.filas, ordenes: ordenes.filas, consultas: consultas.filas,
+      tasaciones: tasaciones.filas, tramites: tramites.filas, agenda: agenda.filas
+    }, kpis, hoyISO),
+    [vehiculos.filas, operaciones.filas, ordenes.filas, consultas.filas, tasaciones.filas, tramites.filas, agenda.filas, kpis, hoyISO]
   )
-
-  const featuredModules = useMemo(
-    () =>
-      ADMIN_MODULE_CATALOG.filter(
-        (m) => m.featured && m.id !== 'tablero' && canUserAccessModule(usuario, m)
-      ),
-    [usuario?.rol]
+  const citas = useMemo(() => proximasCitas(agenda.filas, hoyISO), [agenda.filas, hoyISO])
+  const ultimos = useMemo(
+    () => vehiculos.filas
+      .filter((v) => v.origen !== 'catalogo' && v.estado === 'disponible' && v.fotos.length)
+      .sort((a, b) => (b.fecha_ingreso ?? b.creado_en).localeCompare(a.fecha_ingreso ?? a.creado_en))
+      .slice(0, 7),
+    [vehiculos.filas]
   )
+  const [portada, ...recientes] = ultimos
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    return ADMIN_MODULE_CATALOG.filter((m) => {
-      if (activeCategory !== 'all' && m.category !== activeCategory) return false
-      if (!q) return true
-      const haystack = [
-        m.title,
-        m.description,
-        m.path,
-        CATEGORY_META[m.category].label,
-        ...moduleRoleLabels(m)
-      ]
-        .join(' ')
-        .toLowerCase()
-      return haystack.includes(q)
-    })
-  }, [search, activeCategory])
+  const enSalon = vehiculos.filas.filter((v) => v.origen !== 'catalogo')
+  const abiertas = operaciones.filas.filter((o) => ETAPAS.includes(o.estado))
+  const cifra = (c: { cargando: boolean; error: string }, n: number) => (c.cargando || c.error ? '–' : n.toLocaleString('es-AR'))
+  const cifras = [
+    { label: 'autos disponibles', valor: cifra(vehiculos, enSalon.filter((v) => v.estado === 'disponible').length), ruta: '/vehiculos' },
+    { label: 'reservados', valor: cifra(vehiculos, enSalon.filter((v) => v.estado === 'reservado').length), ruta: '/vehiculos' },
+    { label: 'operaciones abiertas', valor: cifra(operaciones, abiertas.length), ruta: '/operaciones' },
+    { label: 'autos en el taller', valor: cifra(ordenes, enTaller(ordenes.filas)), ruta: '/taller' }
+  ]
 
-  const grouped = useMemo(() => {
-    const map = new Map<AdminModuleCategory, AdminModuleDef[]>()
-    for (const cat of CATEGORY_ORDER) map.set(cat, [])
-    for (const m of filtered) {
-      map.get(m.category)?.push(m)
-    }
-    return CATEGORY_ORDER.map((cat) => ({
-      category: cat,
-      meta: CATEGORY_META[cat],
-      modules: map.get(cat) ?? []
-    })).filter((g) => g.modules.length > 0)
-  }, [filtered])
-
-  const accessibleCount = useMemo(
-    () => ADMIN_MODULE_CATALOG.filter((m) => canUserAccessModule(usuario, m)).length,
-    [usuario?.rol]
-  )
-
-  const goToModule = (module: AdminModuleDef) => {
-    if (!canUserAccessModule(usuario, module)) return
-
-    if (module.action === 'plotai') {
-      onPlotAI?.()
-      return
-    }
-    if (module.action === 'backup') {
-      void onBackup?.()
-      return
-    }
-    if (module.action === 'pdf') {
-      void onPdf?.()
-      return
-    }
-    if (module.action === 'refresh') {
-      onRefresh?.()
-      return
-    }
-
-    const external = module.openInNewTab || module.path.includes('.html')
-    if (external) {
-      const url = module.path.startsWith('http')
-        ? module.path
-        : `${window.location.origin}${module.path.startsWith('/') ? module.path : `/${module.path}`}`
-      window.open(url, '_blank', 'noopener,noreferrer')
-      return
-    }
-
-    const target = resolveModuleNavigatePath(module)
-    if (module.id === 'tablero' && onNavigateTablero) {
-      onNavigateTablero()
-      return
-    }
-    if (navigateInApp) {
-      navigate(target)
-    } else {
-      window.open(target, '_blank', 'noopener,noreferrer')
-    }
+  const modulos = ADMIN_MODULE_CATALOG.filter((m) => canUserAccessModule(usuario, m))
+  const grupos = (Object.keys(CATEGORY_META) as AdminModuleCategory[])
+    .map((c) => ({ c, items: modulos.filter((m) => m.category === c) }))
+    .filter((g) => g.items.length)
+  const acciones: Partial<Record<NonNullable<AdminModuleDef['action']>, { hacer?: () => void; ocupado?: boolean }>> = {
+    plotai: { hacer: onPlotAI },
+    backup: { hacer: onBackup, ocupado: backupLoading },
+    pdf: { hacer: onPdf, ocupado: pdfLoading }
   }
-
-  const roleLabel = usuario?.rol
-    ? usuario.rol.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-    : 'Sin rol'
-
-  const firstName = usuario?.nombre?.split(' ')[0] ?? 'equipo'
-
-  const initials = usuario?.nombre
-    ? nombreVisible
-        .split(' ')
-        .map((p) => p[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase()
-    : '??'
-
-  const renderMachineButton = (module: AdminModuleDef) => {
-    const allowed = canUserAccessModule(usuario, module)
-    const loading =
-      (module.action === 'backup' && backupLoading) ||
-      (module.action === 'pdf' && pdfLoading)
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (!allowed || loading) return
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        goToModule(module)
-      }
-    }
-
-    return (
-      <button
-        key={module.id}
-        type="button"
-        className={[
-          'amp-machine-btn',
-          !allowed && 'amp-machine-btn--locked',
-          loading && 'amp-machine-btn--loading'
-        ]
-          .filter(Boolean)
-          .join(' ')}
-        style={{ '--module-accent': module.accent } as CSSProperties}
-        disabled={!allowed || loading}
-        title={module.description}
-        onClick={() => {
-          if (allowed && !loading) goToModule(module)
-        }}
-        onKeyDown={onKeyDown}
-      >
-        <span className="amp-machine-btn__bezel" aria-hidden />
-        <span className="amp-machine-btn__indicator" aria-hidden />
-        <span className="amp-machine-btn__icon" aria-hidden>
-          {module.icon}
-        </span>
-        <span className="amp-machine-btn__label">{module.title}</span>
-      </button>
-    )
+  const actualizar = () => {
+    onRefreshData?.()
+    todas.forEach((c) => void c.recargar())
   }
-
-  const renderModuleCard = (
-    module: AdminModuleDef,
-    opts: { compact?: boolean; wide?: boolean } = {}
-  ) => {
-    const { compact = false, wide = false } = opts
-    const allowed = canUserAccessModule(usuario, module)
-    const loading =
-      (module.action === 'backup' && backupLoading) ||
-      (module.action === 'pdf' && pdfLoading)
-    const roles = moduleRoleLabels(module)
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (!allowed || loading) return
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        goToModule(module)
-      }
-    }
-
-    return (
-      <article
-        key={module.id}
-        className={[
-          'amp-card',
-          `amp-card--${module.id}`,
-          `amp-card--cat-${module.category}`,
-          compact && 'amp-card--compact',
-          wide && 'amp-card--wide',
-          !allowed && 'amp-card--locked'
-        ]
-          .filter(Boolean)
-          .join(' ')}
-        style={
-          {
-            '--module-accent': module.accent,
-            '--category-accent': CATEGORY_META[module.category].color
-          } as CSSProperties
-        }
-        role="button"
-        tabIndex={allowed && !loading ? 0 : -1}
-        aria-disabled={!allowed || loading}
-        onClick={() => {
-          if (allowed && !loading) goToModule(module)
-        }}
-        onKeyDown={onKeyDown}
-      >
-        <div className="amp-card-rail" aria-hidden />
-        <div className="amp-card-watermark" aria-hidden>
-          {module.icon}
-        </div>
-        <div className="amp-card-shine" aria-hidden />
-        <div className="amp-card-inner">
-          <div className="amp-card-top">
-            <div className="amp-card-icon" aria-hidden>
-              {module.icon}
-            </div>
-            {!allowed && <span className="amp-lock-badge">Bloqueado</span>}
-          </div>
-          <h4 className="amp-card-title">{module.title}</h4>
-          <p className="amp-card-desc">{module.description}</p>
-          <div className="amp-roles" aria-label="Roles con acceso">
-            {roles.map((r) => (
-              <span key={r} className="amp-role-chip">
-                {r}
-              </span>
-            ))}
-          </div>
-          <div className="amp-card-footer">
-            <span className="amp-card-cta">
-              {loading ? 'Procesando…' : allowed ? 'Abrir' : 'Sin acceso'}
-            </span>
-            {allowed && !loading && <span className="amp-card-arrow" aria-hidden>↗</span>}
-          </div>
-        </div>
-      </article>
-    )
-  }
-
-  const renderKanbanHero = () => {
-    if (!tableroModule) return null
-    const allowed = canUserAccessModule(usuario, tableroModule)
-
-    return (
-      <article
-        className={`amp-kanban-hero${allowed ? '' : ' amp-kanban-hero--locked'}`}
-        role="button"
-        tabIndex={allowed ? 0 : -1}
-        onClick={() => allowed && goToModule(tableroModule)}
-        onKeyDown={(e) => {
-          if (!allowed) return
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            goToModule(tableroModule)
-          }
-        }}
-      >
-        <div className="amp-kanban-hero-bg" aria-hidden />
-        <div className="amp-kanban-hero-content">
-          <div className="amp-kanban-hero-copy">
-            <span className="amp-kanban-badge">Preparación de unidades</span>
-            <h2 className="amp-kanban-title">Tablero Kanban</h2>
-            <p className="amp-kanban-desc">
-              Del ingreso a la entrega: peritaje, taller, chapa, estética, gestoría y fotos, unidad por unidad.
-            </p>
-            {kpis && (
-              <div className="amp-kanban-stats">
-                <span>
-                  <strong>{kpis.fichasActivas}</strong> activas
-                </span>
-                <span>
-                  <strong>{kpis.urgentes}</strong> urgentes
-                </span>
-                <span>
-                  <strong>{kpis.atrasadas}</strong> atrasadas
-                </span>
-              </div>
-            )}
-            <span className="amp-kanban-cta">
-              Entrar al tablero <span aria-hidden>→</span>
-            </span>
-          </div>
-          <div className="amp-kanban-preview" aria-hidden>
-            <div className="amp-kanban-col">
-              <span className="amp-kanban-col-head" />
-              <span className="amp-kanban-card" />
-              <span className="amp-kanban-card amp-kanban-card--accent" />
-            </div>
-            <div className="amp-kanban-col">
-              <span className="amp-kanban-col-head" />
-              <span className="amp-kanban-card" />
-              <span className="amp-kanban-card" />
-              <span className="amp-kanban-card amp-kanban-card--short" />
-            </div>
-            <div className="amp-kanban-col">
-              <span className="amp-kanban-col-head" />
-              <span className="amp-kanban-card amp-kanban-card--short" />
-            </div>
-            <div className="amp-kanban-col amp-kanban-col--dim">
-              <span className="amp-kanban-col-head" />
-              <span className="amp-kanban-card" />
-            </div>
-          </div>
-        </div>
-      </article>
-    )
-  }
+  const cuando = (f: string) => (f === hoyISO ? 'Hoy' : f === sumarDias(hoyISO, 1) ? 'Mañana' : formatoFecha(f).slice(0, 5))
 
   return (
-    <div className="amp-shell" aria-label="Panel de módulos Rubia Motors">
-      <div className="amp-bg" aria-hidden>
-        <div className="amp-bg-grid" />
-        <div className="amp-bg-orb amp-bg-orb--1" />
-        <div className="amp-bg-orb amp-bg-orb--2" />
-        <div className="amp-bg-orb amp-bg-orb--3" />
-      </div>
-
-      <header className="amp-hero-header">
-        <div className="amp-hero-header__shine" aria-hidden />
-        <div className="amp-hero-header__inner">
-          <div className="amp-hero-header__row">
-            <div className="amp-hero-brand">
-              <div className="amp-hero-logo-frame">
-                <img src={PLOT_LAB_LOGO} alt="Rubia Motors" className="amp-hero-logo" />
-              </div>
-              <div className="amp-hero-brand-text">
-                <span className="amp-hero-brand-name">Rubia Motors</span>
-                <span className="amp-hero-brand-tag">Sesión de administración</span>
-              </div>
-            </div>
-
-            <div className="amp-hero-header__end">
-              <AdminPanelUtilBar
-                onNavigateToMensajeria={onNavigateToMensajeria}
-                onNavigateToChat={onNavigateToChat}
-              />
-
-              <div className="amp-hero-actions">
-                <button type="button" className="amp-hero-btn" onClick={onRefreshData}>
-                  Actualizar
-                </button>
-                <button type="button" className="amp-hero-btn amp-hero-btn--out" onClick={onLogout}>
-                  Salir
-                </button>
-              </div>
-
-              {usuario && (
-                <div className="amp-hero-user">
-                  <div className="amp-hero-user-avatar">{initials}</div>
-                  <div className="amp-hero-user-meta">
-                    <span className="amp-hero-user-name">{nombreVisible}</span>
-                    <span className="amp-hero-user-role">{roleLabel}</span>
-                  </div>
-                </div>
-              )}
-            </div>
+    <main className="ini">
+      <header className="ini-portada">
+        {portada && (
+          <button type="button" className="ini-foto" onClick={() => navigate(`/vehiculos?id=${encodeURIComponent(portada.id)}`)}>
+            <img src={portada.fotos[0]} alt="" />
+            <span>{nombreVehiculo(portada)} <b>{formatoMonto(portada.precio, portada.moneda)}</b></span>
+          </button>
+        )}
+        <div className="ini-saludo">
+          <div className="ini-barra">
+            <AdminPanelUtilBar onNavigateToMensajeria={onNavigateToMensajeria} onNavigateToChat={onNavigateToChat} />
+            <button type="button" className="amp-util-btn" onClick={actualizar} aria-label="Actualizar los datos" title="Actualizar los datos">
+              <RefreshCw size={19} aria-hidden="true" />
+            </button>
           </div>
-
-          <div className="amp-hero">
-            <div className="amp-hero-copy">
-              <span className="amp-hero-eyebrow">Rubia Motors · control de acceso por rol</span>
-              <h1 className="amp-hero-title">
-                {greeting()}, <em>{firstName}</em>
-              </h1>
-              <p className="amp-hero-desc">
-                Elegí un módulo para entrar. Como administrador tenés acceso a{' '}
-                <strong>{accessibleCount}</strong> de {ADMIN_MODULE_CATALOG.length} áreas.
-              </p>
-              <div className="amp-hero-badges">
-                <span className="amp-hero-badge amp-hero-badge--live">
-                  <span className="amp-hero-pulse" aria-hidden />
-                  Sistema activo
-                </span>
-                <span className="amp-hero-badge">{accessibleCount} módulos disponibles</span>
-              </div>
-            </div>
-
-            {kpis && (
-              <div className="amp-hero-stats">
-                <div className="amp-hero-stat">
-                  <span className="amp-hero-stat-val">{kpis.fichasActivas}</span>
-                  <span className="amp-hero-stat-lbl">Fichas activas</span>
-                </div>
-                <div className="amp-hero-stat amp-hero-stat--hot">
-                  <span className="amp-hero-stat-val">{kpis.urgentes}</span>
-                  <span className="amp-hero-stat-lbl">Urgentes</span>
-                </div>
-                <div className="amp-hero-stat amp-hero-stat--warn">
-                  <span className="amp-hero-stat-val">{kpis.atrasadas}</span>
-                  <span className="amp-hero-stat-lbl">Atrasadas</span>
-                </div>
-                <div className="amp-hero-stat">
-                  <span className="amp-hero-stat-val">{kpis.pedidosPendientes}</span>
-                  <span className="amp-hero-stat-lbl">Pedidos pend.</span>
-                </div>
-              </div>
-            )}
-          </div>
+          <h1>{saludo()}, {nombrePropio(nombreVisible.split(' ')[0] || 'equipo')}</h1>
+          <p>{new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <ul className="ini-cifras">
+            {cifras.map((c) => (
+              <li key={c.label}><Link to={c.ruta}><strong>{c.valor}</strong>{c.label}</Link></li>
+            ))}
+          </ul>
         </div>
       </header>
 
-      <main className="amp-main">
-          {!search && activeCategory === 'all' && (
-            <section className="amp-bento">
-              {renderKanbanHero()}
-              <div className="amp-machine-panel">
-                <div className="amp-machine-panel__chassis">
-                  <div className="amp-machine-panel__head">
-                    <span className="amp-machine-panel__led" aria-hidden />
-                    <span className="amp-machine-panel__title">Accesos rápidos</span>
-                    <span className="amp-machine-panel__screw amp-machine-panel__screw--r" aria-hidden />
-                  </div>
-                  <div className="amp-machine-grid">
-                    {featuredModules.map((m) => renderMachineButton(m))}
-                  </div>
-                </div>
-              </div>
-            </section>
+      {error && <p className="ini-error" role="alert">No pudimos traer todos los datos: {error} <button type="button" onClick={actualizar}>Reintentar</button></p>}
+
+      <div className="ini-dia">
+        <section className="ini-panel">
+          <h2>Para resolver</h2>
+          {pendientes.length ? (
+            <ul className="ini-pendientes">
+              {pendientes.map((p) => (
+                <li key={p.id}>
+                  <Link to={p.ruta} data-urgente={p.urgente || undefined}>
+                    <strong>{p.cantidad}</strong>
+                    <span><b>{p.texto}</b><small>{p.detalle}</small></span>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="ini-vacio">
+              {cargando ? 'Buscando pendientes…' : error ? 'Sin todos los datos no podemos armar la lista.' : <><CircleCheck size={22} aria-hidden="true" /> No hay nada pendiente.</>}
+            </p>
           )}
+        </section>
 
-          <div className="amp-toolbar">
-            <div className="amp-search-wrap">
-              <svg className="amp-search-svg" viewBox="0 0 24 24" aria-hidden>
-                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-                <path
-                  d="M20 20l-3.5-3.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <input
-                type="search"
-                className="amp-search"
-                placeholder="Buscar módulo…"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                aria-label="Buscar módulos"
-              />
-              {search && (
-                <button
-                  type="button"
-                  className="amp-search-clear"
-                  onClick={() => setSearch('')}
-                  aria-label="Limpiar búsqueda"
-                >
-                  ×
-                </button>
-              )}
-            </div>
-          </div>
+        <div className="ini-lado">
+          <section className="ini-panel">
+            <h2>Agenda <Link to="/agenda">Ver todo</Link></h2>
+            {citas.length ? (
+              <ol className="ini-agenda">
+                {citas.slice(0, 5).map((e) => (
+                  <li key={e.id}>
+                    <time dateTime={`${e.fecha.slice(0, 10)}T${e.hora}`}><b>{e.hora.slice(0, 5)}</b>{cuando(e.fecha.slice(0, 10))}</time>
+                    <span><b>{ETIQUETA_EVENTO[e.tipo]}</b><small>{[e.cliente, e.vehiculo_desc].filter(Boolean).join(', ')}</small></span>
+                  </li>
+                ))}
+              </ol>
+            ) : <p className="ini-vacio">{agenda.cargando ? 'Cargando la agenda…' : agenda.error ? 'No pudimos traer la agenda.' : 'No hay citas próximas.'}</p>}
+          </section>
 
-          <div className="amp-machine-panel amp-machine-panel--filters">
-            <div className="amp-machine-panel__chassis">
-              <div className="amp-machine-panel__head">
-                <span className="amp-machine-panel__led" aria-hidden />
-                <span className="amp-machine-panel__title">Filtrar por área</span>
-                <span className="amp-machine-panel__screw amp-machine-panel__screw--r" aria-hidden />
-              </div>
-              <div className="amp-machine-grid amp-machine-grid--categories" role="tablist" aria-label="Filtrar por área">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === 'all'}
-                  className={`amp-machine-btn amp-machine-btn--filter${activeCategory === 'all' ? ' amp-machine-btn--active' : ''}`}
-                  style={{ '--module-accent': '#4a62b8' } as CSSProperties}
-                  onClick={() => setActiveCategory('all')}
-                >
-                  <span className="amp-machine-btn__bezel" aria-hidden />
-                  <span className="amp-machine-btn__indicator" aria-hidden />
-                  <span className="amp-machine-btn__icon" aria-hidden>
-                    ◎
-                  </span>
-                  <span className="amp-machine-btn__label">Todos</span>
-                </button>
-                {CATEGORY_ORDER.map((cat) => {
-                  const count = ADMIN_MODULE_CATALOG.filter((m) => m.category === cat).length
-                  if (count === 0) return null
-                  const meta = CATEGORY_META[cat]
+          <section className="ini-panel">
+            <h2>Operaciones en curso <Link to="/operaciones">Ver todo</Link></h2>
+            <ol className="ini-etapas">
+              {ETAPAS.map((e) => {
+                const n = abiertas.filter((o) => o.estado === e).length
+                return (
+                  <li key={e} data-vacia={!n || undefined}>
+                    <strong>{cifra(operaciones, n)}</strong>{ETIQUETA_OPERACION[e]}
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        </div>
+      </div>
+
+      {recientes.length > 0 && (
+        <section className="ini-seccion">
+          <h2>Últimos ingresos <Link to="/vehiculos">Ver el stock</Link></h2>
+          <ul className="ini-autos">
+            {recientes.map((v) => (
+              <li key={v.id}>
+                <Link to={`/vehiculos?id=${encodeURIComponent(v.id)}`}>
+                  <img src={v.fotos[0]} alt="" loading="lazy" />
+                  <span>{nombreVehiculo(v)}</span>
+                  <b>{formatoMonto(v.precio, v.moneda)}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="ini-seccion">
+        <h2>Todos los módulos</h2>
+        <div className="ini-modulos">
+          {grupos.map(({ c, items }) => (
+            <div key={c}>
+              <h3>{CATEGORY_META[c].label}</h3>
+              <ul>
+                {items.map((m) => {
+                  const Icono = iconoModulo(m.id)
+                  const accion = m.action && acciones[m.action]
+                  const aparte = abreAparte(m)
                   return (
-                    <button
-                      key={cat}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeCategory === cat}
-                      className={`amp-machine-btn amp-machine-btn--filter${activeCategory === cat ? ' amp-machine-btn--active' : ''}`}
-                      style={{ '--module-accent': meta.color } as CSSProperties}
-                      onClick={() => setActiveCategory(cat)}
-                    >
-                      <span className="amp-machine-btn__bezel" aria-hidden />
-                      <span className="amp-machine-btn__indicator" aria-hidden />
-                      <span className="amp-machine-btn__icon" aria-hidden>
-                        {meta.label.charAt(0)}
-                      </span>
-                      <span className="amp-machine-btn__label">{meta.label}</span>
-                    </button>
+                    <li key={m.id}>
+                      {m.action ? (
+                        <button type="button" title={m.description} disabled={!accion?.hacer || accion.ocupado} onClick={() => accion?.hacer?.()}>
+                          <Icono size={18} aria-hidden="true" />{accion?.ocupado ? 'Preparando…' : m.title}
+                        </button>
+                      ) : (
+                        <Link to={aparte ? m.path : resolveModuleNavigatePath(m)} title={m.description} reloadDocument={aparte} target={aparte ? '_blank' : undefined} rel={aparte ? 'noreferrer' : undefined}>
+                          <Icono size={18} aria-hidden="true" />{m.title}
+                        </Link>
+                      )}
+                    </li>
                   )
                 })}
-              </div>
+              </ul>
             </div>
-          </div>
-
-          <div className="amp-body">
-            {grouped.length === 0 ? (
-              <div className="amp-empty">
-                <div className="amp-empty-icon">🔎</div>
-                <p>Sin resultados para “{search}”</p>
-                <button type="button" className="amp-empty-btn" onClick={() => setSearch('')}>
-                  Ver todos los módulos
-                </button>
-              </div>
-            ) : (
-              grouped.map(({ category, meta, modules }) => (
-                <section key={category} className="amp-section">
-                  <header className="amp-section-head">
-                    <div
-                      className="amp-section-icon"
-                      style={{
-                        background: `${meta.color}18`,
-                        borderColor: `${meta.color}44`,
-                        color: meta.color
-                      }}
-                    >
-                      ●
-                    </div>
-                    <div>
-                      <h3 className="amp-section-title">{meta.label}</h3>
-                      <p className="amp-section-sub">{meta.description}</p>
-                    </div>
-                    <span className="amp-section-count">{modules.length}</span>
-                  </header>
-                  <div className="amp-grid">{modules.map((m) => renderModuleCard(m))}</div>
-                  {(activeCategory !== 'all' || search.trim()) && (
-                    <footer className="amp-section-footer">
-                      <button
-                        type="button"
-                        className="amp-section-back-admin"
-                        onClick={() => {
-                          setActiveCategory('all')
-                          setSearch('')
-                          window.scrollTo({ top: 0, behavior: 'smooth' })
-                        }}
-                      >
-                        ← Volver a admin
-                      </button>
-                    </footer>
-                  )}
-                </section>
-              ))
-            )}
-          </div>
-        </main>
-    </div>
+          ))}
+        </div>
+      </section>
+    </main>
   )
 }

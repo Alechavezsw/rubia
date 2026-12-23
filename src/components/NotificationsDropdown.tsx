@@ -80,9 +80,12 @@ const NotificationsDropdown = ({ onNotificationClick, workPoolScope }: Notificat
     const btn = buttonRef.current
     if (!btn) return
     const rect = btn.getBoundingClientRect()
+    // Se abre hacia la izquierda del botón; si ahí no entra, hacia la derecha.
+    const ancho = Math.min(420, window.innerWidth - 24)
+    const borde = rect.right - ancho < 12 ? rect.left + ancho : rect.right
     setPanelStyle({
       top: rect.bottom + 12,
-      right: Math.max(12, window.innerWidth - rect.right)
+      right: Math.max(12, window.innerWidth - borde)
     })
   }
 

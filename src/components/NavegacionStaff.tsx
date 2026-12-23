@@ -1,28 +1,17 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import {
-  BarChart3, BookOpen, Calculator, Calendar, Car, ClipboardList, CreditCard, FileText, Globe, House, KanbanSquare, Key, LayoutGrid,
-  LogOut, Mail, MessageCircle, Package, Receipt, Search, Settings, ShoppingCart, Truck, UserCog, UserSearch, Users, Wallet, Wrench, X,
-  type LucideIcon
-} from 'lucide-react'
+import { House, LayoutGrid, LogOut, Search, X } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { Dialogo } from '../features/concesionaria/web/piezas'
 import { adminStaffHomeRoute } from '../utils/adminStaffHome'
 import {
   ADMIN_MODULE_CATALOG, CATEGORY_META, canUserAccessModule, resolveModuleNavigatePath, type AdminModuleCategory
 } from './admin-module/adminModuleCatalog'
+import { abreAparte, iconoModulo } from './admin-module/iconosModulos'
 import TemaToggle from './TemaToggle'
 import './NavegacionStaff.css'
 
 /** Navegación común del equipo: barra lateral en la computadora, barra inferior en el celular y menú con todos los módulos. */
-
-const ICONOS: Record<string, LucideIcon> = {
-  vehiculos: Car, operaciones: Key, 'consultas-web': MessageCircle, tasaciones: UserSearch, taller: Wrench, gestoria: ClipboardList,
-  agenda: Calendar, financiacion: Calculator, 'web-publica': Globe, tablero: KanbanSquare, estadisticas: BarChart3, calendario: Calendar,
-  clientes: Users, ventas: Receipt, remitos: FileText, 'cuenta-corriente': CreditCard, caja: Wallet, erp: Calculator, compras: ShoppingCart,
-  'gestion-stock': Package, proveedores: Truck, rrhh: UserCog, flota: Truck, configuraciones: Settings, usuarios: Users,
-  'manual-usuario': BookOpen, chat: MessageCircle, mensajeria: Mail, 'reportes-admin': BarChart3
-}
 
 /** Accesos fijos, por importancia: el celular muestra los primeros tres a los que la persona puede entrar. */
 const FIJOS: Array<{ id: string; label: string; rutas: string[] }> = [
@@ -55,7 +44,7 @@ export default function NavegacionStaff({ onLogout }: { onLogout: () => void }) 
   const inicio = adminStaffHomeRoute(usuario.rol) ?? '/'
   const fijos = FIJOS.flatMap((f) => {
     const m = modulos.find((x) => x.id === f.id)
-    return m ? [{ ...f, ruta: resolveModuleNavigatePath(m), Icono: ICONOS[f.id] ?? LayoutGrid }] : []
+    return m ? [{ ...f, ruta: resolveModuleNavigatePath(m), Icono: iconoModulo(f.id) }] : []
   })
 
   return (
@@ -107,13 +96,11 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
   const categorias = (Object.keys(CATEGORY_META) as AdminModuleCategory[])
     .map((c) => ({ c, items: lista.filter((m) => m.category === c) }))
     .filter((g) => g.items.length)
-  /** La web y las páginas sueltas (.html, otros sitios) van en otra pestaña. */
-  const aparte = (m: (typeof modulos)[number]) => m.openInNewTab || m.id === 'web-publica' || /^https?:|\.html|^\/lector-afip/.test(m.path)
   const buscar = (e: FormEvent) => {
     e.preventDefault()
     const m = palabras.length ? lista[0] : undefined
     if (!m) return
-    if (aparte(m)) window.open(m.path, '_blank', 'noopener,noreferrer')
+    if (abreAparte(m)) window.open(m.path, '_blank', 'noopener,noreferrer')
     else navigate(resolveModuleNavigatePath(m))
     onCerrar()
   }
@@ -132,8 +119,8 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
             <h2>{CATEGORY_META[c].label}</h2>
             <ul>
               {items.map((m) => {
-                const Icono = ICONOS[m.id] ?? LayoutGrid
-                const nuevo = aparte(m)
+                const Icono = iconoModulo(m.id)
+                const nuevo = abreAparte(m)
                 const ruta = nuevo ? m.path : resolveModuleNavigatePath(m)
                 return (
                   <li key={m.id}>

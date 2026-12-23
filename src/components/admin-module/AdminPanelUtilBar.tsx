@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import NotificationsDropdown from '../NotificationsDropdown'
 import AdminAlertButton from '../AdminAlertButton'
@@ -43,9 +44,7 @@ export default function AdminPanelUtilBar({
             showDmBadge ? `Mensajería, ${dmUnread} mensajes sin leer` : 'Mensajería'
           }
         >
-          <span className="amp-util-btn-icon" aria-hidden>
-            ✉️
-          </span>
+          <Mail size={19} aria-hidden="true" />
           <span className="amp-util-btn-label">Mensajería</span>
           {showDmBadge && (
             <span className="amp-util-badge" aria-hidden>

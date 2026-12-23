@@ -105,7 +105,7 @@ export default function AdminActividadUsuariosPage() {
   useEffect(() => {
     if (authLoading) return
     if (!allowed) {
-      navigate('/admin', { replace: true })
+      navigate('/inicio', { replace: true })
       return
     }
     void load()
@@ -187,7 +187,7 @@ export default function AdminActividadUsuariosPage() {
     <div className="admin-actividad-page">
       <header className="admin-actividad-header">
         <div>
-          <button type="button" className="admin-actividad-back" onClick={() => navigate('/admin')}>
+          <button type="button" className="admin-actividad-back" onClick={() => navigate('/inicio')}>
             ← Admin
           </button>
           <h1>Actividad de usuarios</h1>

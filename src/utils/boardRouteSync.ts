@@ -7,7 +7,7 @@ export function routeNeedsBoardSync(pathname: string): boolean {
   if (pathname.startsWith('/kanban-etapas/')) return true
   if (pathname.startsWith('/app-campo')) return true
   if (pathname.startsWith('/op/')) return true
-  if (pathname === '/admin') return true
+  if (pathname === '/inicio') return true
   if (pathname.startsWith('/chat')) return true
   if (pathname.startsWith('/taller-grafico/dashboard')) return true
   if (pathname.startsWith('/taller-imprenta/panol')) return true
