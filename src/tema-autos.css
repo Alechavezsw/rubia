@@ -233,10 +233,8 @@ button:not(:disabled):active {
 }
 
 :root[data-tema='dia'] body {
-  background:
-    linear-gradient(rgba(244, 246, 251, 0.62), rgba(236, 240, 248, 0.8)),
-    url('/fondos/rubia.svg') center / cover no-repeat fixed,
-    #eef1f8;
+  /* Liso: sobre la ilustración los textos perdían contraste. */
+  background: #f0f2f8;
 }
 
 /* El contenedor del tablero deja ver el fondo del body. */
@@ -683,10 +681,10 @@ button:not(:disabled):active {
 :root .rm-kpi::after {
   content: '';
   position: absolute;
-  right: -26px;
-  bottom: -40px;
-  width: 92px;
-  height: 92px;
+  right: -34px;
+  bottom: -46px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   border: 6px solid color-mix(in srgb, var(--brand) 22%, transparent);
   border-top-color: var(--racing-red);
@@ -725,7 +723,8 @@ button:not(:disabled):active {
 :root .rm-kpi strong {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 28px;
+  font-size: clamp(20px, 1.75vw, 28px);
+  white-space: nowrap;
 }
 
 /* Filtros y campos. */
@@ -1165,10 +1164,10 @@ button:not(:disabled):active {
 :root[data-tema] .ventas-page .inicio__kpi::after {
   content: '';
   position: absolute;
-  right: -28px;
-  bottom: -44px;
-  width: 100px;
-  height: 100px;
+  right: -38px;
+  bottom: -52px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   border: 7px solid var(--ra-cuadro);
   border-top-color: var(--racing-red);
@@ -1344,4 +1343,12 @@ button:not(:disabled):active {
 :root[data-anime='on'] :is(.tp-header, .filters-bar, .board-panel, .board-column, .rm-nav, .rm-cabecera, .rm-kpi, .rm-filtros, .rm-auto, .rm-fila, .rm-columna),
 :root[data-anime='on'][data-tema] .ventas-page :is(.crm-header, .inicio__hero, .inicio__kpi, .rend__kpi-meta, .inicio__panel, .ventas-pipeline__col) {
   animation: none;
+}
+
+/* En el celular los indicadores son angostos: sin arco, que pisaba los números. */
+@media (max-width: 720px) {
+  :root .rm-kpi::after,
+  :root[data-tema] .ventas-page .inicio__kpi::after {
+    display: none;
+  }
 }

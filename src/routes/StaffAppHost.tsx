@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense, startTransition } from 'react'
 import { flushSync } from 'react-dom'
 import { Routes, Route, useNavigate, Navigate, useParams, useLocation } from 'react-router-dom'
+import NavegacionStaff from '../components/NavegacionStaff'
 import OperarioExternoGate from '../features/work-pool/OperarioExternoGate'
 import OperarioExternoHomeRedirect from '../features/work-pool/OperarioExternoHomeRedirect'
 import type { TaskStatus } from '../types/board'
@@ -1066,6 +1067,7 @@ function AppRoutes({
     <OperarioExternoGate>
       <PendingTableroSyncProvider>
       <>
+      <NavegacionStaff onLogout={onLogout} />
       {isPlotLabOfflinePartialEnabled() ? <PlotLabConnectivityBanner /> : null}
       <Suspense fallback={null}>
         <TallerGraficoPedidoEntregaOverlay />

@@ -510,9 +510,9 @@
 
 .caja-dashboard-page .btn-primary {
   padding: 10px 18px;
-  background: #d8d8d8;
-  color: var(--caja-ink);
-  border: 2px solid var(--caja-ink);
+  background: #243064;
+  color: #fff;
+  border: 1px solid #243064;
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.875rem;
@@ -521,8 +521,8 @@
 }
 
 .caja-dashboard-page .btn-primary:hover {
-  background: #c4c4c4;
-  color: var(--caja-ink);
+  background: #33468f;
+  color: #fff;
 }
 
 .caja-dashboard-page .btn-primary:active {
@@ -533,7 +533,7 @@
   padding: 8px 14px;
   background: var(--caja-surface);
   color: var(--caja-ink);
-  border: 1px solid var(--caja-ink);
+  border: 1px solid var(--caja-border);
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.875rem;

@@ -28,25 +28,25 @@ const ENTRADAS: Entrada[] = [
   {
     selector: '.tp-header, .rm-nav, .crm-header, .inicio__hero',
     desde: { translateY: -18 },
-    duracion: 760,
+    duracion: 380,
     ease: 'outQuint'
   },
   {
     selector: '.filters-bar, .board-panel, .rm-cabecera, .rm-filtros, .inicio__panel',
     desde: { translateY: 22 },
-    duracion: 760,
+    duracion: 380,
     ease: 'outQuint'
   },
   {
     selector: '.rm-kpi, .inicio__kpi, .rend__kpi-meta',
     desde: { translateY: 18, scale: 0.92 },
-    duracion: 720,
+    duracion: 380,
     ease: 'outBack(1.4)'
   },
   {
     selector: '.board-column, .rm-auto, .rm-fila, .rm-columna, .rm-tarjeta, .ventas-pipeline__col',
     desde: { translateY: 34, scale: 0.97 },
-    duracion: 820,
+    duracion: 380,
     ease: 'outQuint'
   }
 ]
@@ -59,7 +59,7 @@ const yaEntraron = new WeakSet<Element>()
 
 /** Pasados estos lugares la demora deja de crecer: una lista larga no tarda en aparecer. */
 const ESCALONES = 12
-const PASO_MS = 55
+const PASO_MS = 22
 
 function guardarEstilo(el: Element) {
   const estilo = (el as HTMLElement).style

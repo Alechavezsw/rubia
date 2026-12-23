@@ -4,6 +4,7 @@ import { aprobarPresupuesto, leerSeguimiento, pedirTurnoTaller } from '../almace
 import { formatoFecha, formatoMonto, hoy, linkWhatsApp } from '../logica'
 import { CODIGO_VALIDO, cuentaOrden, ETIQUETA_ORDEN, PASOS_ORDEN, pasoOrden, subtotalItem, TEXTO_CLIENTE } from '../taller'
 import type { EstadoOrden, OrdenPublica } from '../tipos'
+import { IconoWhatsApp, Visor } from './piezas'
 
 /** Páginas públicas del taller: /web/taller (turnos y búsqueda) y /web/taller/:codigo (seguimiento). */
 
@@ -172,7 +173,7 @@ export function TallerSeguimiento() {
   const [error, setError] = useState('')
   const [elegidos, setElegidos] = useState<Set<string>>(new Set())
   const [enviando, setEnviando] = useState(false)
-  const [foto, setFoto] = useState<string | null>(null)
+  const [foto, setFoto] = useState<number | null>(null)
   const progreso = useRef<HTMLOListElement>(null)
 
   const cargar = useCallback(async () => {
@@ -249,7 +250,7 @@ export function TallerSeguimiento() {
             <p className="rw-taller-fecha">Lo tenemos listo el <b>{formatoFecha(orden.fecha_prometida)}</b></p>
           )}
         </div>
-        <a className="rw-btn rw-btn--wa" href={wa(`Hola, consulto por mi orden ${orden.numero} (${orden.vehiculo}).`)} target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
+        <a className="rw-btn rw-btn--wa" href={wa(`Hola, consulto por mi orden ${orden.numero} (${orden.vehiculo}).`)} target="_blank" rel="noreferrer"><IconoWhatsApp /> Consultar por WhatsApp</a>
       </header>
 
       {paso >= 0 && (
@@ -323,7 +324,7 @@ export function TallerSeguimiento() {
             <div className="rw-taller-caja">
               <h2>Fotos</h2>
               <div className="rw-taller-fotos">
-                {orden.fotos.map((f, i) => <button key={f} type="button" onClick={() => setFoto(f)} aria-label={`Ampliar foto ${i + 1}`}><img src={f} alt="" loading="lazy" /></button>)}
+                {orden.fotos.map((f, i) => <button key={f} type="button" onClick={() => setFoto(i)} aria-label={`Ampliar foto ${i + 1}`}><img src={f} alt="" loading="lazy" /></button>)}
               </div>
             </div>
           )}
@@ -343,12 +344,7 @@ export function TallerSeguimiento() {
         </aside>
       </div>
 
-      {foto && (
-        <div className="rw-taller-visor" role="dialog" aria-label="Foto ampliada" onClick={() => setFoto(null)}>
-          <img src={foto} alt="" />
-          <button type="button" className="rw-btn" onClick={() => setFoto(null)}>Cerrar</button>
-        </div>
-      )}
+      {foto !== null && <Visor fotos={orden.fotos} nombre={orden.vehiculo} inicial={foto} onCerrar={() => setFoto(null)} />}
     </section>
   )
 }

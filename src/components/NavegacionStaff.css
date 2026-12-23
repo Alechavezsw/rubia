@@ -1,0 +1,71 @@
+/* Navegación común del equipo. Barra azul en los dos temas: queda fuera del modo día generado (vite.config.ts). */
+:root { --nav-lado: 0px; --nav-abajo: 0px; }
+.nav-staff { position: fixed; z-index: 90; display: flex; background: #1b2550; color: #fff; }
+.nav-staff__item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 0; border: 0; background: none; color: #c3cbea; font: 600 12px/1.1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.nav-staff__item:hover { background: rgb(255 255 255 / .08); color: #fff; }
+.nav-staff__item[aria-current='page'] { background: rgb(255 255 255 / .12); color: #fff; }
+.nav-staff__item[aria-current='page']::before { content: ''; position: absolute; background: var(--racing-red); }
+.nav-staff__item:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+@media (min-width: 1025px) {
+  :root:has(.nav-staff) { --nav-lado: 84px; }
+  .nav-staff { inset: 0 auto 0 0; width: 84px; flex-direction: column; padding: 8px 0; }
+  .nav-staff__fijos { flex: 1; min-height: 0; margin: 6px 0; padding: 6px 0; border-block: 1px solid rgb(255 255 255 / .14); overflow-y: auto; scrollbar-width: none; }
+  .nav-staff__item { flex: none; width: 100%; height: 58px; }
+  .nav-staff__item[aria-current='page']::before { inset: 8px auto 8px 0; width: 4px; border-radius: 0 3px 3px 0; }
+}
+@media (max-width: 1024px) {
+  :root:has(.nav-staff) { --nav-abajo: calc(60px + env(safe-area-inset-bottom)); }
+  .nav-staff { inset: auto 0 0; height: var(--nav-abajo); padding-bottom: env(safe-area-inset-bottom); }
+  .nav-staff__fijos { display: flex; flex: 3; min-width: 0; }
+  .nav-staff__item { flex: 1; }
+  .nav-staff__item[aria-current='page']::before { inset: 0 22% auto; height: 3px; border-radius: 0 0 3px 3px; }
+  .nav-staff__fijos .nav-staff__item:nth-child(n + 4) { display: none; }
+  /* Conversaciones: la barra de escribir necesita todo el alto. */
+  :root:has(.chat-page, .mensajeria-page, .mensajeria-shell) { --nav-abajo: 0px; }
+  :root:has(.chat-page, .mensajeria-page, .mensajeria-shell) .nav-staff { display: none; }
+}
+@media (min-width: 600px) and (max-width: 1024px) {
+  .nav-staff__fijos { flex: 6; }
+  .nav-staff__fijos .nav-staff__item:nth-child(-n + 6) { display: flex; }
+}
+
+/* Lugar para la barra: el contenido y lo que flota en las esquinas. */
+#app { padding-left: var(--nav-lado); padding-bottom: var(--nav-abajo); }
+:root:has(.nav-staff) .tema-toggle-flotante { display: none; }
+:root:has(.nav-staff) :is(.plotai-floating-button, .agente-ctx-btn) { left: calc(var(--nav-lado) + 16px); bottom: calc(var(--nav-abajo) + 16px); }
+:root:has(.nav-staff) .trello-plot-app--phone { min-height: calc(100dvh - var(--nav-abajo)); }
+
+/* Menú con todos los módulos */
+.menu-staff { inset: 0 auto 0 0; display: flex; flex-direction: column; box-sizing: border-box; width: min(720px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--text-primary); font-family: var(--font-body); animation: menu-staff-entra .2s cubic-bezier(.2, .8, .2, 1); }
+.menu-staff::backdrop { background: rgb(8 10 26 / .5); }
+@keyframes menu-staff-entra { from { translate: -40px 0; opacity: 0; } }
+.menu-staff > header { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px 24px; }
+.menu-staff form { position: relative; flex: 1; }
+.menu-staff form svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: var(--text-muted); }
+.menu-staff input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px 0 44px; border: 1px solid var(--surface-border); border-radius: 10px; background: var(--surface-card); color: var(--text-primary); font: 400 16px/1.3 var(--font-body); }
+.menu-staff input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
+.menu-staff__cerrar { display: grid; place-items: center; flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.menu-staff__cerrar:hover { background: var(--surface-muted); }
+.menu-staff__cuerpo { flex: 1; overflow-y: auto; padding: 0 24px 24px; }
+.menu-staff section { padding-top: 16px; }
+.menu-staff h2 { margin: 0 0 6px; color: var(--text-secondary); font: 700 15px/1.3 var(--font-display); }
+.menu-staff ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.menu-staff li a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 9px; color: var(--text-primary); font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.menu-staff li a svg { flex: none; color: var(--brand); }
+.menu-staff li a:hover { background: var(--surface-muted); }
+.menu-staff li a[aria-current='page'] { background: var(--brand); color: #fff; }
+.menu-staff li a[aria-current='page'] svg { color: #fff; }
+.menu-staff > footer { display: flex; align-items: center; gap: 10px; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--surface-border); }
+.menu-staff > footer b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-staff__tema, .menu-staff__salir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--surface-border); border-radius: 10px; background: var(--surface-card); color: var(--text-primary); font: 600 14px/1 var(--font-body); cursor: pointer; }
+:root:not([data-tema='dia']) .menu-staff li a:not([aria-current]) svg { color: #97a4dc; }
+@media (max-width: 480px) {
+  .menu-staff > header { padding-left: 16px; }
+  .menu-staff__cuerpo { padding-inline: 16px; }
+  .menu-staff ul { grid-template-columns: 1fr 1fr; }
+  .menu-staff li a { gap: 9px; padding: 0 8px; font-size: 14px; }
+  .menu-staff > footer { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-staff { animation: none; } }
+@media print { .nav-staff { display: none; } #app { padding: 0; } }

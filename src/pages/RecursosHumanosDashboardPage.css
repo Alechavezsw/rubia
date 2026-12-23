@@ -401,3 +401,19 @@
   }
 }
 
+
+/* De día las tarjetas translúcidas se veían grises: blancas y con borde claro. */
+:root[data-tema='dia'] :is(.rrhh-action-card, .rrhh-stat-card, .rrhh-role-card, .rrhh-section-collapsible) {
+  background: var(--surface-card);
+  border-color: var(--surface-border);
+}
+
+:root[data-tema='dia'] .rrhh-action-card:hover {
+  border-color: var(--brand);
+}
+
+:root[data-tema='dia'] .rrhh-dashboard-personal-btn {
+  background: #243064;
+  border-color: #243064;
+  color: #fff;
+}

@@ -639,3 +639,7 @@
   }
 }
 
+
+@media (max-width: 600px) {
+  .rrhh-header-actions { flex-wrap: wrap; }
+}

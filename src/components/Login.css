@@ -1,48 +1,81 @@
+/* Panel azul en los dos temas: queda fuera del modo día generado (vite.config.ts). */
 .login-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  padding: 20px;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: var(--surface-card);
+}
+
+/* Corte en diagonal, con la inclinación del logo. */
+.login-marca {
+  display: grid;
+  place-items: center;
+  padding: 48px 18% 48px 48px;
+  background: linear-gradient(200deg, #33468f, #243064 45%, #161f45);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+
+.login-marca img {
+  width: min(100%, 460px);
+  height: auto;
 }
 
 .login-card {
-  background: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  border-radius: 24px;
-  padding: 48px;
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 440px;
+  padding: 32px;
 }
 
 .login-header {
-  text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .login-logo {
-  height: 60px;
-  width: auto;
-  margin-bottom: 16px;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  display: none;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
 }
 
 .login-header h1 {
-  font-size: 2rem;
-  margin: 0 0 8px 0;
+  margin: 0 0 6px;
   color: var(--text-primary);
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .login-header p {
-  color: var(--text-secondary);
   margin: 0;
-  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.login-clave {
+  position: relative;
+  display: grid;
+}
+
+.login-clave input {
+  padding-right: 52px;
+}
+
+.login-clave button {
+  position: absolute;
+  inset: 0 2px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.login-form input {
+  min-height: 50px;
 }
 
 .login-form {
@@ -101,37 +134,44 @@
 }
 
 .login-button {
-  background: var(--gradient);
-  color: white;
-  border: none;
+  min-height: 52px;
+  margin-top: 4px;
+  border: 0;
   border-radius: 12px;
-  padding: 14px 24px;
-  font-size: 1rem;
-  font-weight: 600;
+  background: #243064;
+  color: #fff;
+  font: 700 1rem/1.2 var(--font-body);
   cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 8px;
-  box-shadow: 0 4px 12px rgba(74, 98, 184, 0.3);
+  transition: background-color 0.15s;
+}
+
+:root:not([data-tema='dia']) .login-button {
+  background: #4a62b8;
 }
 
 .login-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(74, 98, 184, 0.4);
+  background: #33468f;
 }
 
 .login-button:disabled {
   opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
+  cursor: progress;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 860px) {
+  .login-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-marca {
+    display: none;
+  }
+
+  .login-logo {
+    display: block;
+  }
+
   .login-card {
-    padding: 32px 24px;
-  }
-  
-  .login-header h1 {
-    font-size: 1.5rem;
+    padding: 24px 20px;
   }
 }
-

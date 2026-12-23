@@ -275,3 +275,26 @@ button.rm-kpi:hover, .rm-kpi[aria-pressed='true'] { border-color: var(--brand); 
   .rm-pag--flecha::first-letter { font-size: 16px; }
 }
 .rm-lista, .rm-grilla { scroll-margin-top: 24px; }
+
+/* ==== Celular ==== */
+@media (max-width: 720px) {
+  .rm-pagina { padding: 10px 12px 32px; }
+  .rm-cabecera { margin: 16px 0 14px; }
+  .rm-cabecera .pista-carrera { display: none; }
+  .rm-acciones { width: 100%; }
+  .rm-acciones .rm-btn { flex: 1 1 auto; }
+  .rm-btn:not(.rm-btn--chico) { min-height: 44px; }
+  /* Los indicadores en una tira que se desliza: la lista queda a la vista sin bajar. */
+  .rm-kpis { display: flex; gap: 8px !important; margin-inline: -12px; padding: 2px 12px 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 12px; scrollbar-width: none; }
+  .rm-kpis > .rm-kpi { flex: 0 0 min(40vw, 170px); scroll-snap-align: start; padding: 12px 14px; }
+  .rm-filtros > input[type='search'] { flex-basis: 100%; }
+  .rm-tablero, .rm-tablero--taller { grid-auto-columns: min(82vw, 320px); margin-inline: -12px; padding-inline: 12px; scroll-snap-type: x proximity; scroll-padding: 12px; }
+  .rm-columna { scroll-snap-align: start; }
+  /* Las fichas suben desde abajo a todo el ancho. */
+  .rm-dialogo, .rm-dialogo--ancho { width: 100%; max-width: none; max-height: 94dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .rm-dialogo > header { padding: 10px 10px 10px 16px; }
+  .rm-cuerpo, .rm-form-cuerpo { padding: 16px; }
+  .rm-form > footer { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .rm-form > footer .rm-sep { display: none; }
+  .rm-form > footer .rm-btn { flex: 1 1 auto; }
+}

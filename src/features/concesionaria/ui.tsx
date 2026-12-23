@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
-import { adminStaffHomeRoute } from '../../utils/adminStaffHome'
+import { NavLink } from 'react-router-dom'
 import { borrarDemo, MODO_DEMO, useSesion } from './almacen'
 import { puedeLeer } from './permisos'
 import type { Coleccion } from './tipos'
@@ -20,14 +19,16 @@ const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
 ]
 
 export function Pagina({ titulo, acciones, error, children }: { titulo: string; acciones?: ReactNode; error?: string; children: ReactNode }) {
-  const navigate = useNavigate()
   const { rol } = useSesion()
+  const nav = useRef<HTMLElement>(null)
+  // En el celular las secciones no entran: la barra se corre hasta la actual.
+  useEffect(() => {
+    const actual = nav.current?.querySelector<HTMLElement>('.active')
+    if (nav.current && actual) nav.current.scrollLeft = actual.offsetLeft - (nav.current.clientWidth - actual.clientWidth) / 2
+  }, [])
   return (
     <div className="rm-pagina">
-      <nav className="rm-nav" aria-label="Concesionaria">
-        <button type="button" className="rm-nav-inicio" onClick={() => navigate(adminStaffHomeRoute(rol) ?? '/')}>
-          <img src="/rubia-icono.png" alt="" /> Panel
-        </button>
+      <nav ref={nav} className="rm-nav" aria-label="Concesionaria">
         {SECCIONES.filter((s) => puedeLeer(s.col, rol)).map((s) => (
           <NavLink key={s.ruta} to={s.ruta} className="rm-nav-item">
             {s.label}

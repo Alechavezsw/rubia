@@ -19,6 +19,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Rubia Motors" />
     <title>Rubia Motors</title>
+    <script>
+      if (/^\/web(\/|$)/.test(location.pathname)) document.documentElement.classList.add('es-web');
+    </script>
     <style>
       body {
         margin: 0;
@@ -47,6 +50,9 @@
         animation: spin 1s linear infinite;
         margin-bottom: 16px;
       }
+      /* La web pública es clara: carga en blanco, sin el fondo oscuro del sistema. */
+      html.es-web body, html.es-web #loading-fallback { background: #fff; color: #54565f; }
+      html.es-web .spinner { border-color: #dfe0e8; border-top-color: #243064; }
       @keyframes spin {
         to { transform: rotate(360deg); }
       }

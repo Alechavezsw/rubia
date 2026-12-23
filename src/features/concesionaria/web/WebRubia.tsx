@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowRight, Clock, Heart, Mail, MapPin, Menu, Phone, Search, Share2, SlidersHorizontal, X } from 'lucide-react'
 import { enviarConsulta, enviarTasacion, leerWeb } from '../almacen'
 import { filtrarVehiculos, formatoFecha, formatoMonto, linkWhatsApp, nombreVehiculo, type FiltroVehiculos } from '../logica'
 import type { EntregaPublica, Moneda, VehiculoPublico } from '../tipos'
+import { BotonCerrar, Dialogo, Galeria, IconoWhatsApp, irAFoto, Visor } from './piezas'
 import { TallerInicio, TallerSeguimiento } from './TallerWeb'
 import './web.css'
 
 const TELEFONO = '+54 9 264 548-8440'
 const MAIL = 'rubiamotors.ventas@gmail.com'
 const DIRECCION = 'Av. España Sur 1251, Capital, San Juan'
+const HORARIO = 'Todos los días de 9 a 18'
 const MAPA = 'https://maps.app.goo.gl/6BdwrzuU1B6Q3X1DA'
 const REDES = [
   ['Instagram', 'https://www.instagram.com/rubiamotors/'],
@@ -17,10 +20,28 @@ const REDES = [
 ] as const
 const CLAVE_FAV = 'rubia:favoritos'
 const POR_PAGINA = 24
+const TITULOS: Record<string, string> = {
+  '/web': 'Rubia Motors | Usados y 0 km en San Juan',
+  '/web/stock': 'Vehículos en stock | Rubia Motors',
+  '/web/0km': 'Catálogo de 0 km | Rubia Motors',
+  '/web/favoritos': 'Favoritos | Rubia Motors',
+  '/web/entregas': 'Entregas | Rubia Motors',
+  '/web/contacto': 'Contacto | Rubia Motors',
+  '/web/vende': 'Vendé tu auto | Rubia Motors',
+  '/web/taller': 'Taller | Rubia Motors'
+}
 
 const wa = (texto: string) => linkWhatsApp(TELEFONO, texto)!
+const WA_GENERAL = wa('Hola, quiero hacer una consulta.')
 const textoConsulta = (v: VehiculoPublico) => `Hola, quiero consultar por ${nombreVehiculo(v)}.`
 const ruta = (v: VehiculoPublico) => `/web/vehiculo/${encodeURIComponent(v.id)}`
+const kilometros = (v: VehiculoPublico) => (v.km ? `${v.km.toLocaleString('es-AR')} km` : v.condicion === '0km' ? '0 km' : null)
+/** El catálogo viene en mayúsculas: "PICK UP" → "Pick up". Las siglas quedan como están. */
+const legible = (s: string | null) => {
+  if (!s || s.length <= 3) return s
+  const x = s.toLowerCase()
+  return x[0].toUpperCase() + x.slice(1).replace(/(\d) ?p\b/g, '$1 puertas').replace(/\((.+)\)/, '$1')
+}
 
 type Catalogo = { vehiculos: VehiculoPublico[]; entregas: EntregaPublica[]; cargando: boolean; error: boolean }
 type Datos = Catalogo & { favoritos: string[]; alternar: (id: string) => void }
@@ -34,10 +55,31 @@ function leerFavoritos(): string[] {
   }
 }
 
+/** Página nueva: arranca arriba. Al volver atrás: queda donde estaba, para no perder el lugar en el listado. */
+const alturas = new Map<string, number>()
+function useAltura() {
+  const { key, pathname } = useLocation()
+  const tipo = useNavigationType()
+  useLayoutEffect(() => {
+    if (tipo !== 'POP') window.scrollTo(0, 0)
+    else if (alturas.has(key)) window.scrollTo(0, alturas.get(key)!)
+    // Solo al cambiar de página: los filtros también cambian la URL y no tienen que mover nada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname])
+  useLayoutEffect(() => {
+    const guardar = () => void alturas.set(key, window.scrollY)
+    guardar()
+    window.addEventListener('scroll', guardar, { passive: true })
+    return () => window.removeEventListener('scroll', guardar)
+  }, [key])
+}
+
 export default function WebRubia() {
   const [c, setC] = useState<Catalogo>({ vehiculos: [], entregas: [], cargando: true, error: false })
   const [favoritos, setFavoritos] = useState(leerFavoritos)
+  const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
+  useAltura()
 
   useEffect(() => {
     leerWeb().then(
@@ -45,10 +87,16 @@ export default function WebRubia() {
       () => setC((x) => ({ ...x, cargando: false, error: true }))
     )
   }, [])
-  // Con llaves: en Chrome nuevo scrollTo devuelve una promesa y React la tomaría como limpieza.
   useEffect(() => {
-    window.scrollTo(0, 0)
+    setMenu(false)
+    const titulo = TITULOS[pathname.replace(/\/$/, '')]
+    if (titulo) document.title = titulo
   }, [pathname])
+  // El sistema interno tiene fondo oscuro; la web es clara también al estirar la página.
+  useEffect(() => {
+    document.documentElement.classList.add('es-web')
+    return () => document.documentElement.classList.remove('es-web')
+  }, [])
 
   const d: Datos = {
     ...c,
@@ -64,23 +112,48 @@ export default function WebRubia() {
     }
   }
   const vivos = d.vehiculos.filter((v) => favoritos.includes(v.id)).length
+  const enlaces = (
+    <>
+      <NavLink to="/web/stock">En stock</NavLink>
+      <NavLink to="/web/0km">0 km</NavLink>
+      {d.entregas.length > 0 && <NavLink to="/web/entregas">Entregas</NavLink>}
+      <NavLink to="/web/taller">Taller</NavLink>
+      <NavLink to="/web/contacto">Contacto</NavLink>
+    </>
+  )
 
   return (
-    <div className="rw">
+    <div className="rw" data-ficha={pathname.startsWith('/web/vehiculo/')}>
+      <a className="rw-saltar" href="#contenido">Ir al contenido</a>
       <header className="rw-barra">
-        <Link to="/web" className="rw-logo"><img src="/rubia-logo.png" alt="Rubia Motors" /></Link>
-        <nav aria-label="Principal">
-          <NavLink end to="/web">Inicio</NavLink>
-          <NavLink to="/web/stock">Vehículos en stock</NavLink>
-          <NavLink to="/web/0km">Catálogo de 0 km</NavLink>
-          {d.entregas.length > 0 && <NavLink to="/web/entregas">Entregas</NavLink>}
-          <NavLink to="/web/taller">Taller</NavLink>
-          <NavLink to="/web/contacto">Contacto</NavLink>
-          <NavLink to="/web/favoritos">Favoritos{vivos > 0 && ` (${vivos})`}</NavLink>
-        </nav>
+        <Link to="/web" className="rw-logo"><img src="/rubia-logo.png" alt="Rubia Motors, inicio" /></Link>
+        <nav aria-label="Principal">{enlaces}</nav>
+        <NavLink to="/web/favoritos" className="rw-icono rw-barra-fav" aria-label={`Favoritos${vivos ? `: ${vivos}` : ''}`}>
+          <Heart size={22} aria-hidden="true" />
+          {vivos > 0 && <b>{vivos}</b>}
+        </NavLink>
         <Link to="/web/vende" className="rw-btn rw-btn--negro">Vendé tu auto</Link>
+        <button type="button" className="rw-icono rw-barra-menu" aria-label="Abrir el menú" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+          <Menu size={26} aria-hidden="true" />
+        </button>
       </header>
-      <main>
+      {menu && (
+        <Dialogo etiqueta="Menú" clase="rw-menu" onCerrar={() => setMenu(false)}>
+          <div className="rw-menu-tope">
+            <img src="/rubia-logo.png" alt="" />
+            <BotonCerrar onClick={() => setMenu(false)} />
+          </div>
+          {/* Si se toca la página en la que ya está, la ruta no cambia y hay que cerrar igual. */}
+          <nav aria-label="Menú" onClick={(e) => (e.target as HTMLElement).closest('a') && setMenu(false)}>
+            <NavLink end to="/web">Inicio</NavLink>
+            {enlaces}
+            <NavLink to="/web/favoritos">Favoritos{vivos > 0 && ` (${vivos})`}</NavLink>
+            <Link to="/web/vende" className="rw-btn rw-btn--azul">Vendé tu auto</Link>
+          </nav>
+          <DatosContacto />
+        </Dialogo>
+      )}
+      <main id="contenido">
         {d.error && (
           <p className="rw-vacio">
             No pudimos cargar el catálogo. <a href={wa('Hola, quiero consultar por un vehículo.')}>Escribinos por WhatsApp</a> o probá de nuevo en un rato.
@@ -103,21 +176,31 @@ export default function WebRubia() {
       <footer className="rw-pie">
         <div>
           <img src="/rubia-logo-blanco.png" alt="Rubia Motors" />
-          <p>
-            <a href={MAPA} target="_blank" rel="noreferrer">{DIRECCION}</a><br />
-            Todos los días de 9 a 18
-          </p>
+          <p>Usados y 0 km de todas las marcas y taller en San Juan.</p>
+          <p className="rw-redes">{REDES.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</p>
         </div>
-        <p>
-          <a href={wa('Hola, quiero hacer una consulta.')}>{TELEFONO}</a><br />
-          <a href={`mailto:${MAIL}`}>{MAIL}</a>
-        </p>
-        <p>{REDES.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</p>
+        <nav aria-label="Secciones">
+          {enlaces}
+          <Link to="/web/vende">Vendé tu auto</Link>
+        </nav>
+        <DatosContacto />
       </footer>
-      <a className="rw-flotante" href={wa('Hola, quiero hacer una consulta.')} target="_blank" rel="noreferrer">WhatsApp</a>
+      <a className="rw-flotante" href={WA_GENERAL} target="_blank" rel="noreferrer" aria-label="Escribir por WhatsApp">
+        <IconoWhatsApp tam={26} /><span>WhatsApp</span>
+      </a>
     </div>
   )
 }
+
+/** Dirección, horario, teléfono y mail. */
+const DatosContacto = () => (
+  <ul className="rw-datos">
+    <li><MapPin size={20} aria-hidden="true" /><a href={MAPA} target="_blank" rel="noreferrer">{DIRECCION}</a></li>
+    <li><Clock size={20} aria-hidden="true" />{HORARIO}</li>
+    <li><Phone size={20} aria-hidden="true" /><a href={`tel:${TELEFONO.replace(/[^+\d]/g, '')}`}>{TELEFONO}</a></li>
+    <li><Mail size={20} aria-hidden="true" /><a href={`mailto:${MAIL}`}>{MAIL}</a></li>
+  </ul>
+)
 
 function Tarjeta({ v, d }: { v: VehiculoPublico; d: Datos }) {
   const fav = d.favoritos.includes(v.id)
@@ -125,14 +208,12 @@ function Tarjeta({ v, d }: { v: VehiculoPublico; d: Datos }) {
     <article className="rw-tarjeta">
       <Link to={ruta(v)}>
         <div className="rw-foto">
-          {v.fotos[0] ? <img src={v.fotos[0]} alt={nombreVehiculo(v)} loading="lazy" /> : <span>Foto a pedido</span>}
+          {v.fotos[0] ? <img src={v.fotos[0]} alt="" loading="lazy" /> : <span>Foto a pedido</span>}
           {v.estado === 'reservado' && <b>Reservado</b>}
         </div>
-        <h3>{v.marca} {v.modelo}</h3>
+        <h3><small>{v.marca}</small> {v.modelo}</h3>
+        <p className="rw-mini">{[v.anio, kilometros(v), legible(v.tipo)].filter(Boolean).join(' · ')}</p>
         <p className="rw-precio">{formatoMonto(v.precio, v.moneda)}</p>
-        <p className="rw-mini">
-          {[v.anio, v.km ? `${v.km.toLocaleString('es-AR')} km` : v.condicion === '0km' && '0 km', v.tipo].filter(Boolean).join(' · ')}
-        </p>
       </Link>
       <button
         type="button"
@@ -141,9 +222,7 @@ function Tarjeta({ v, d }: { v: VehiculoPublico; d: Datos }) {
         aria-label={fav ? `Quitar ${v.modelo} de favoritos` : `Guardar ${v.modelo} en favoritos`}
         onClick={() => d.alternar(v.id)}
       >
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        </svg>
+        <Heart size={20} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" />
       </button>
     </article>
   )
@@ -153,11 +232,18 @@ const Grilla = ({ lista, d }: { lista: VehiculoPublico[]; d: Datos }) => (
   <div className="rw-grilla">{lista.map((v) => <Tarjeta key={v.id} v={v} d={d} />)}</div>
 )
 
+/** Siluetas con la medida de las tarjetas, para que la página no salte cuando llega el catálogo. */
+const Cargando = ({ cantidad = 8 }: { cantidad?: number }) => (
+  <div className="rw-grilla" role="status" aria-label="Cargando vehículos">
+    {Array.from({ length: cantidad }, (_, i) => <div key={i} className="rw-tarjeta rw-silueta" aria-hidden="true"><div className="rw-foto" /><i /><i /><i /></div>)}
+  </div>
+)
+
 const Seccion = ({ titulo, enlace, children }: { titulo: string; enlace?: [string, string]; children: ReactNode }) => (
   <section className="rw-seccion">
     <header>
       <h2>{titulo}</h2>
-      {enlace && <Link to={enlace[0]}>{enlace[1]}</Link>}
+      {enlace && <Link className="rw-enlace" to={enlace[0]}>{enlace[1]} <ArrowRight size={18} aria-hidden="true" /></Link>}
     </header>
     {children}
   </section>
@@ -168,8 +254,12 @@ function Inicio({ d }: { d: Datos }) {
   const [texto, setTexto] = useState('')
   const usados = d.vehiculos.filter((v) => v.condicion === 'usado')
   const ceros = d.vehiculos.filter((v) => v.condicion === '0km' && v.fotos.length)
-  const destacados = [...usados.filter((v) => v.destacado), ...usados.filter((v) => !v.destacado)].slice(0, 8)
-  const portada = destacados.find((v) => v.fotos[0])
+  const ordenados = [...usados.filter((v) => v.destacado), ...usados.filter((v) => !v.destacado)]
+  const portada = ordenados.find((v) => v.fotos[0])
+  const destacados = ordenados.filter((v) => v !== portada).slice(0, 8)
+  const porTipo = new Map<string, number>()
+  for (const v of usados) if (v.tipo) porTipo.set(v.tipo, (porTipo.get(v.tipo) ?? 0) + 1)
+  const tipos = [...porTipo].sort((a, b) => b[1] - a[1]).slice(0, 4)
   const buscar = (e: FormEvent) => {
     e.preventDefault()
     navigate(`/web/stock?q=${encodeURIComponent(texto.trim())}`)
@@ -177,32 +267,42 @@ function Inicio({ d }: { d: Datos }) {
   return (
     <>
       <section className="rw-portada">
-        <div>
+        <div className="rw-portada-texto">
           <h1>Tu próximo auto está en San Juan</h1>
           <p>Usados y 0 km de todas las marcas. Tomamos tu usado en parte de pago.</p>
           <form onSubmit={buscar} role="search">
-            <input type="search" aria-label="Buscar por marca o modelo" placeholder="Marca, modelo o año" value={texto} onChange={(e) => setTexto(e.target.value)} />
-            <button className="rw-btn rw-btn--negro">Buscar</button>
+            <input type="search" enterKeyHint="search" aria-label="Buscar por marca, modelo o año" placeholder="Marca, modelo o año" value={texto} onChange={(e) => setTexto(e.target.value)} />
+            <button className="rw-btn rw-btn--negro"><Search size={20} aria-hidden="true" /><span>Buscar</span></button>
           </form>
+          <div className="rw-portada-tipos">
+            {tipos.map(([t, n]) => <Link key={t} to={`/web/stock?tipo=${encodeURIComponent(t)}`}>{legible(t)} <span>{n}</span></Link>)}
+          </div>
         </div>
-        {portada && (
+        {portada ? (
           <Link to={ruta(portada)} className="rw-portada-foto">
-            <img src={portada.fotos[0]} alt={nombreVehiculo(portada)} />
+            <img src={portada.fotos[0]} alt="" fetchPriority="high" />
             <span>{nombreVehiculo(portada)} <b>{formatoMonto(portada.precio, portada.moneda)}</b></span>
           </Link>
-        )}
+        ) : d.cargando && <div className="rw-portada-foto" />}
       </section>
-      {d.cargando ? <p className="rw-vacio">Cargando vehículos…</p> : (
+      {d.cargando ? <section className="rw-seccion"><Cargando /></section> : (
         <>
-          <Seccion titulo="Recién llegados" enlace={['/web/stock', `Ver los ${usados.length} del stock`]}>
-            <Grilla lista={destacados} d={d} />
-          </Seccion>
-          <section className="rw-vende-tira">
-            <div>
+          {destacados.length > 0 && (
+            <Seccion titulo="Recién llegados" enlace={['/web/stock', `Ver los ${usados.length} del stock`]}>
+              <Grilla lista={destacados} d={d} />
+            </Seccion>
+          )}
+          <section className="rw-seccion rw-accesos">
+            <Link to="/web/vende">
               <h2>¿Querés vender o cambiar tu usado?</h2>
               <p>Contanos qué auto tenés y te pasamos una tasación.</p>
-            </div>
-            <Link to="/web/vende" className="rw-btn rw-btn--blanco">Tasar mi auto</Link>
+              <span>Tasar mi auto <ArrowRight size={18} aria-hidden="true" /></span>
+            </Link>
+            <Link to="/web/taller">
+              <h2>Traelo al taller</h2>
+              <p>Pedí turno online y seguí la reparación desde el celular.</p>
+              <span>Pedir turno <ArrowRight size={18} aria-hidden="true" /></span>
+            </Link>
           </section>
           {ceros.length > 0 && (
             <Seccion titulo="0 km" enlace={['/web/0km', 'Ver el catálogo completo']}>
@@ -217,17 +317,17 @@ function Inicio({ d }: { d: Datos }) {
 
 function Listado({ d, condicion, titulo }: { d: Datos; condicion: 'usado' | '0km'; titulo: string }) {
   const [params, setParams] = useSearchParams()
-  const [cantidad, setCantidad] = useState(POR_PAGINA)
   const [abiertos, setAbiertos] = useState(false)
   const base = useMemo(() => d.vehiculos.filter((v) => v.condicion === condicion), [d.vehiculos, condicion])
   const valor = (k: string) => params.get(k) ?? ''
-  // Los filtros viven en la URL: se pueden compartir y sobreviven al volver de una ficha.
+  // Los filtros y cuántos se ven viven en la URL: se pueden compartir y sobreviven al volver de una ficha.
+  const cantidad = Math.max(POR_PAGINA, Number(valor('ver')) || 0)
   const poner = (k: string, x: string) => {
     const p = new URLSearchParams(params)
     if (x) p.set(k, x)
     else p.delete(k)
+    if (k !== 'ver') p.delete('ver')
     setParams(p, { replace: true })
-    setCantidad(POR_PAGINA)
   }
   const digitos = (x: string, max: number) => x.replace(/\D/g, '').slice(0, max)
   const conPuntos = (k: string) => (valor(k) ? Number(valor(k)).toLocaleString('es-AR') : '')
@@ -238,106 +338,189 @@ function Listado({ d, condicion, titulo }: { d: Datos; condicion: 'usado' | '0km
   })
   const unicos = (k: 'marca' | 'tipo') => [...new Set(base.map((v) => v[k]).filter(Boolean) as string[])].sort()
   const usado = condicion === 'usado'
-  const puestos = ['marca', 'tipo', 'anio', 'km', 'moneda', 'hasta'].filter(valor).length
-  return (
-    <section className="rw-seccion">
-      <header>
-        <h1>{titulo}</h1>
-        {!d.cargando && <span>{lista.length} vehículos</span>}
-      </header>
-      <div className="rw-filtros">
-        <input type="search" aria-label="Buscar" placeholder="Marca, modelo o año" value={valor('q')} onChange={(e) => poner('q', e.target.value)} />
-        <button type="button" className="rw-btn rw-btn--azul rw-solo-movil" aria-expanded={abiertos} onClick={() => setAbiertos(!abiertos)}>
-          Filtros{puestos > 0 && ` (${puestos})`}
-        </button>
-        <div className="rw-filtros-resto" data-abierto={abiertos}>
-          <select aria-label="Marca" value={valor('marca')} onChange={(e) => poner('marca', e.target.value)}>
-            <option value="">Marca</option>
-            {unicos('marca').map((m) => <option key={m}>{m}</option>)}
+  const etiquetas: Array<[string, string]> = [
+    ['marca', valor('marca')], ['tipo', legible(valor('tipo')) ?? ''], ['anio', `Desde ${valor('anio')}`], ['km', `Hasta ${conPuntos('km')} km`],
+    ['moneda', valor('moneda') === 'USD' ? 'En dólares' : 'En pesos'], ['hasta', `Hasta ${valor('moneda') === 'USD' ? 'USD' : '$'} ${conPuntos('hasta')}`]
+  ]
+  const puestos = etiquetas.filter(([k]) => valor(k))
+  const limpiar = () => setParams({}, { replace: true })
+  const cuantos = `${lista.length} ${lista.length === 1 ? 'vehículo' : 'vehículos'}`
+  const campos = (
+    <>
+      <label>Marca
+        <select value={valor('marca')} onChange={(e) => poner('marca', e.target.value)}>
+          <option value="">Todas</option>
+          {unicos('marca').map((m) => <option key={m}>{m}</option>)}
+        </select>
+      </label>
+      {unicos('tipo').length > 1 && (
+        <label>Tipo
+          <select value={valor('tipo')} onChange={(e) => poner('tipo', e.target.value)}>
+            <option value="">Todos</option>
+            {unicos('tipo').map((m) => <option key={m} value={m}>{legible(m)}</option>)}
           </select>
-          {unicos('tipo').length > 1 && (
-            <select aria-label="Tipo" value={valor('tipo')} onChange={(e) => poner('tipo', e.target.value)}>
-              <option value="">Tipo</option>
-              {unicos('tipo').map((m) => <option key={m}>{m}</option>)}
-            </select>
-          )}
-          {usado && <input inputMode="numeric" aria-label="Año desde" placeholder="Año desde" value={valor('anio')} onChange={(e) => poner('anio', digitos(e.target.value, 4))} />}
-          {usado && <input inputMode="numeric" aria-label="Kilómetros hasta" placeholder="Km hasta" value={conPuntos('km')} onChange={(e) => poner('km', digitos(e.target.value, 7))} />}
-          <select aria-label="Moneda" value={valor('moneda')} onChange={(e) => poner('moneda', e.target.value)}>
-            <option value="">Pesos y dólares</option><option value="ARS">En pesos</option><option value="USD">En dólares</option>
-          </select>
-          <input inputMode="numeric" aria-label="Precio hasta" placeholder={valor('moneda') === 'USD' ? 'Hasta USD' : 'Hasta $'} value={conPuntos('hasta')} onChange={(e) => poner('hasta', digitos(e.target.value, 11))} />
-          <select aria-label="Ordenar" value={valor('orden')} onChange={(e) => poner('orden', e.target.value)}>
-            <option value="">Más recientes</option><option value="precio_asc">Menor precio</option><option value="precio_desc">Mayor precio</option>
-            {usado && <option value="km_asc">Menos km</option>}
-          </select>
-          {(puestos > 0 || valor('q')) && <button type="button" className="rw-limpiar" onClick={() => setParams({}, { replace: true })}>Limpiar</button>}
-        </div>
-      </div>
-      {d.cargando ? <p className="rw-vacio">Cargando vehículos…</p> : lista.length ? <Grilla lista={lista.slice(0, cantidad)} d={d} /> : !d.error && (
-        <p className="rw-vacio">
-          No tenemos uno así en este momento. <a href={wa(`Hola, busco ${valor('q') || 'un auto'}. ¿Me avisan si entra alguno?`)}>Contanos qué buscás</a> y te escribimos cuando entre.
-        </p>
+        </label>
       )}
-      {lista.length > cantidad && <button type="button" className="rw-btn rw-btn--azul rw-mas" onClick={() => setCantidad(cantidad + POR_PAGINA)}>Ver más</button>}
+      {usado && <label>Año desde<input inputMode="numeric" placeholder="2015" value={valor('anio')} onChange={(e) => poner('anio', digitos(e.target.value, 4))} /></label>}
+      {usado && <label>Km hasta<input inputMode="numeric" placeholder="100.000" value={conPuntos('km')} onChange={(e) => poner('km', digitos(e.target.value, 7))} /></label>}
+      <label>Moneda
+        <select value={valor('moneda')} onChange={(e) => poner('moneda', e.target.value)}>
+          <option value="">Todas</option><option value="ARS">Pesos</option><option value="USD">Dólares</option>
+        </select>
+      </label>
+      <label>Precio hasta
+        <input inputMode="numeric" placeholder={valor('moneda') === 'USD' ? 'USD' : '$'} value={conPuntos('hasta')} onChange={(e) => poner('hasta', digitos(e.target.value, 11))} />
+      </label>
+    </>
+  )
+  return (
+    <section className="rw-seccion rw-listado">
+      <h1>{titulo}</h1>
+      <div className="rw-buscador">
+        <label>
+          <Search size={20} aria-hidden="true" />
+          <input type="search" enterKeyHint="search" aria-label="Buscar" placeholder="Marca, modelo o año" value={valor('q')} onChange={(e) => poner('q', e.target.value)} />
+        </label>
+        <button type="button" className="rw-btn rw-solo-movil" aria-haspopup="dialog" onClick={() => setAbiertos(true)}>
+          <SlidersHorizontal size={20} aria-hidden="true" /> Filtros{puestos.length > 0 && <b>{puestos.length}</b>}
+        </button>
+      </div>
+      <div className="rw-filtros rw-solo-ancho">{campos}</div>
+      {abiertos && (
+        <Dialogo etiqueta="Filtros" clase="rw-hoja" onCerrar={() => setAbiertos(false)}>
+          <header><h2>Filtros</h2><BotonCerrar onClick={() => setAbiertos(false)} /></header>
+          <div className="rw-filtros">{campos}</div>
+          <footer>
+            <button type="button" className="rw-btn" disabled={!puestos.length && !valor('q')} onClick={limpiar}>Limpiar</button>
+            <button type="button" className="rw-btn rw-btn--azul" onClick={() => setAbiertos(false)}>Ver {cuantos}</button>
+          </footer>
+        </Dialogo>
+      )}
+      <div className="rw-resultados">
+        <p role="status">{d.cargando ? 'Cargando…' : cuantos}</p>
+        {puestos.map(([k, t]) => (
+          <button key={k} type="button" className="rw-puesto" aria-label={`Quitar filtro: ${t}`} onClick={() => poner(k, '')}>{t}<X size={16} aria-hidden="true" /></button>
+        ))}
+        {puestos.length > 1 && <button type="button" className="rw-limpiar" onClick={limpiar}>Limpiar todo</button>}
+        <select aria-label="Ordenar" value={valor('orden')} onChange={(e) => poner('orden', e.target.value)}>
+          <option value="">Más recientes</option><option value="precio_asc">Menor precio</option><option value="precio_desc">Mayor precio</option>
+          {usado && <option value="km_asc">Menos km</option>}
+        </select>
+      </div>
+      {d.cargando ? <Cargando /> : lista.length ? <Grilla lista={lista.slice(0, cantidad)} d={d} /> : !d.error && (
+        <div className="rw-vacio">
+          <h2>No tenemos uno así en este momento</h2>
+          <p>Contanos qué buscás y te escribimos cuando entre.</p>
+          <div className="rw-botones">
+            <a className="rw-btn rw-btn--wa" href={wa(`Hola, busco ${valor('q') || 'un auto'}. ¿Me avisan si entra alguno?`)} target="_blank" rel="noreferrer"><IconoWhatsApp /> Avisame cuando entre</a>
+            <button type="button" className="rw-btn" onClick={limpiar}>Quitar los filtros</button>
+          </div>
+        </div>
+      )}
+      {lista.length > cantidad && (
+        <div className="rw-mas">
+          <p>Viste {cantidad} de {lista.length}</p>
+          <button type="button" className="rw-btn" onClick={() => poner('ver', String(cantidad + POR_PAGINA))}>Ver más</button>
+        </div>
+      )}
     </section>
   )
 }
 
 function Ficha({ d }: { d: Datos }) {
   const { id } = useParams()
-  const [foto, setFoto] = useState(0)
-  useEffect(() => setFoto(0), [id])
   const v = d.vehiculos.find((x) => x.id === id)
+  if (d.cargando) return <section className="rw-ficha" role="status" aria-label="Cargando vehículo"><div className="rw-galeria rw-silueta" /></section>
+  if (!v)
+    return (
+      <div className="rw-vacio">
+        <h1>Este vehículo ya no está publicado</h1>
+        <p>Puede que se haya vendido. Mirá los que tenemos disponibles.</p>
+        <Link className="rw-btn rw-btn--azul" to="/web/stock">Ver el stock</Link>
+      </div>
+    )
+  return <FichaVehiculo key={v.id} v={v} d={d} />
+}
+
+function FichaVehiculo({ v, d }: { v: VehiculoPublico; d: Datos }) {
+  const pista = useRef<HTMLDivElement>(null)
+  const [foto, setFoto] = useState(0)
+  const [ampliada, setAmpliada] = useState(false)
+  const [copiado, setCopiado] = useState(false)
+  const nombre = nombreVehiculo(v)
   useEffect(() => {
-    if (!v) return
-    const antes = document.title
-    document.title = `${nombreVehiculo(v)} | Rubia Motors`
-    return () => {
-      document.title = antes
+    document.title = `${nombre} | Rubia Motors`
+  }, [nombre])
+  // La galería sigue en la foto que quedó en el visor. Recién cuando se cerró: al devolver el foco la corre.
+  const cerrarVisor = (i: number) => {
+    setAmpliada(false)
+    window.setTimeout(() => {
+      irAFoto(pista.current, i, false)
+      ;(pista.current?.children[i] as HTMLElement | undefined)?.focus({ preventScroll: true })
+    })
+  }
+  const compartir = async () => {
+    try {
+      if (navigator.share) return await navigator.share({ title: nombre, url: window.location.href })
+      await navigator.clipboard.writeText(window.location.href)
+      setCopiado(true)
+      window.setTimeout(() => setCopiado(false), 2500)
+    } catch {
+      // Cerró el menú de compartir o el navegador no deja copiar.
     }
-  }, [v])
-  if (d.cargando) return <p className="rw-vacio">Cargando…</p>
-  if (!v) return <p className="rw-vacio">Este vehículo ya no está publicado. <Link to="/web/stock">Ver los disponibles</Link></p>
+  }
   const similares = d.vehiculos
     .filter((x) => x.id !== v.id && x.condicion === v.condicion && x.fotos.length && (v.tipo ? x.tipo === v.tipo : x.marca === v.marca))
     .slice(0, 4)
   const datos: Array<[string, string | number | null]> = [
     ['Año', v.anio], ['Kilómetros', v.km ? v.km.toLocaleString('es-AR') : null], ['Condición', v.condicion === '0km' ? '0 km' : 'Usado'],
-    ['Tipo', v.tipo], ['Color', v.color], ['Combustible', v.combustible], ['Transmisión', v.transmision]
+    ['Tipo', legible(v.tipo)], ['Color', legible(v.color)], ['Combustible', legible(v.combustible)], ['Transmisión', legible(v.transmision)]
   ]
   const fav = d.favoritos.includes(v.id)
+  const precio = formatoMonto(v.precio, v.moneda)
+  const [rutaLista, nombreLista] = v.condicion === '0km' ? ['/web/0km', 'Catálogo de 0 km'] : ['/web/stock', 'Vehículos en stock']
   return (
     <>
+      <nav className="rw-migas" aria-label="Estás en"><Link to={rutaLista}>{nombreLista}</Link><span aria-hidden="true">/</span><span>{v.marca} {v.modelo}</span></nav>
       <section className="rw-ficha">
         <div>
-          <div className="rw-foto rw-foto--grande">
-            {v.fotos.length ? <img src={v.fotos[foto] ?? v.fotos[0]} alt={`${nombreVehiculo(v)}, foto ${foto + 1}`} /> : <span>Pedinos las fotos por WhatsApp</span>}
-          </div>
+          {v.fotos.length ? (
+            <Galeria fotos={v.fotos} nombre={nombre} indice={foto} onIndice={setFoto} pista={pista} onAmpliar={() => setAmpliada(true)} />
+          ) : <div className="rw-foto rw-galeria"><span>Pedinos las fotos por WhatsApp</span></div>}
           {v.fotos.length > 1 && (
             <div className="rw-miniaturas">
               {v.fotos.map((f, i) => (
-                <button key={f} type="button" aria-label={`Ver foto ${i + 1}`} aria-current={i === foto} onClick={() => setFoto(i)}>
+                <button key={f} type="button" aria-label={`Ver foto ${i + 1}`} aria-current={i === foto} onClick={() => irAFoto(pista.current, i)}>
                   <img src={f} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
           )}
-          {v.descripcion && <p className="rw-descripcion">{v.descripcion}</p>}
         </div>
-        <div>
-          <h1>{v.marca} {v.modelo}</h1>
-          <p className="rw-precio">{formatoMonto(v.precio, v.moneda)}</p>
-          {v.estado === 'reservado' && <p>Está reservado. Escribinos y te avisamos si se libera.</p>}
-          <dl>{datos.filter(([, x]) => x).map(([k, x]) => [<dt key={k}>{k}</dt>, <dd key={`${k}v`}>{x}</dd>])}</dl>
+        <div className="rw-ficha-datos">
+          <h1><small>{v.marca}</small> {v.modelo}</h1>
+          <p className="rw-precio">{precio}</p>
+          {v.estado === 'reservado' && <p className="rw-aviso">Está reservado. Escribinos y te avisamos si se libera.</p>}
+          <dl>{datos.filter(([, x]) => x).map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+          {v.descripcion && <p className="rw-descripcion">{v.descripcion}</p>}
           <div className="rw-botones">
-            <a className="rw-btn rw-btn--wa" href={wa(textoConsulta(v))} target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
-            <button type="button" className="rw-btn" aria-pressed={fav} onClick={() => d.alternar(v.id)}>{fav ? 'En favoritos' : 'Guardar'}</button>
+            <a className="rw-btn rw-btn--wa" href={wa(textoConsulta(v))} target="_blank" rel="noreferrer"><IconoWhatsApp /> Consultar por WhatsApp</a>
+            <button type="button" className="rw-btn" aria-pressed={fav} onClick={() => d.alternar(v.id)}>
+              <Heart size={20} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" /> {fav ? 'Guardado' : 'Guardar'}
+            </button>
+            <button type="button" className="rw-btn" onClick={compartir}><Share2 size={20} aria-hidden="true" /> <span role="status">{copiado ? 'Link copiado' : 'Compartir'}</span></button>
           </div>
-          <FormConsulta key={v.id} vehiculo={v} />
+          <FormConsulta vehiculo={v} />
         </div>
       </section>
       {similares.length > 0 && <Seccion titulo="Parecidos"><Grilla lista={similares} d={d} /></Seccion>}
+      <div className="rw-fija">
+        <p><span>{v.marca} {v.modelo}</span><b>{precio}</b></p>
+        <a className="rw-btn rw-btn--wa" href={wa(textoConsulta(v))} target="_blank" rel="noreferrer"><IconoWhatsApp /> Consultar</a>
+      </div>
+      {ampliada && (
+        <Visor fotos={v.fotos} nombre={nombre} inicial={foto} onCerrar={cerrarVisor} />
+      )}
     </>
   )
 }
@@ -347,7 +530,13 @@ function Favoritos({ d }: { d: Datos }) {
   return (
     <section className="rw-seccion">
       <header><h1>Favoritos</h1></header>
-      {lista.length ? <Grilla lista={lista} d={d} /> : <p className="rw-vacio">Tocá el corazón de un auto para guardarlo acá. <Link to="/web/stock">Ver el stock</Link></p>}
+      {d.cargando ? <Cargando cantidad={4} /> : lista.length ? <Grilla lista={lista} d={d} /> : !d.error && (
+        <div className="rw-vacio">
+          <h2>Todavía no guardaste ninguno</h2>
+          <p>Tocá el corazón de un auto para guardarlo acá.</p>
+          <Link className="rw-btn rw-btn--azul" to="/web/stock">Ver el stock</Link>
+        </div>
+      )}
     </section>
   )
 }
@@ -365,7 +554,7 @@ function Entregas({ d }: { d: Datos }) {
             </figure>
           ))}
         </div>
-      ) : !d.cargando && <p className="rw-vacio">Pronto vas a ver acá las entregas.</p>}
+      ) : d.cargando ? <Cargando cantidad={4} /> : <p className="rw-vacio">Pronto vas a ver acá las entregas.</p>}
     </section>
   )
 }
@@ -397,11 +586,18 @@ const numero = (f: FormData, k: string) => {
   return d ? Number(d) : null
 }
 
-type PropsCampo = { label: string; name: string; tipo?: string; requerido?: boolean; auto?: string; numerico?: boolean }
-const Campo = ({ label, name, tipo = 'text', requerido, auto, numerico }: PropsCampo) => (
-  <label>
+/** numerico: el valor es el máximo de cifras; con más de 4 se muestran los puntos de miles. */
+type PropsCampo = { label: string; name: string; tipo?: string; requerido?: boolean; auto?: string; numerico?: number; ancho?: boolean }
+const Campo = ({ label, name, tipo = 'text', requerido, auto, numerico, ancho }: PropsCampo) => (
+  <label className={ancho ? 'rw-ancho' : undefined}>
     {label}
-    <input name={name} type={tipo} required={requerido} autoComplete={auto} inputMode={numerico ? 'numeric' : undefined} maxLength={120} />
+    <input
+      name={name} type={tipo} required={requerido} autoComplete={auto} inputMode={numerico ? 'numeric' : undefined} maxLength={120}
+      onInput={numerico ? (e) => {
+        const x = e.currentTarget.value.replace(/\D/g, '').slice(0, numerico)
+        e.currentTarget.value = x && numerico > 4 ? Number(x).toLocaleString('es-AR') : x
+      } : undefined}
+    />
   </label>
 )
 /** Trampa para robots: las personas no lo ven. */
@@ -417,7 +613,7 @@ function FormConsulta({ vehiculo }: { vehiculo?: VehiculoPublico }) {
       <h2>{vehiculo ? 'O dejanos tu teléfono' : 'Dejanos tu consulta'}</h2>
       <Campo label="Nombre" name="nombre" requerido auto="name" />
       <Campo label="Teléfono" name="telefono" tipo="tel" requerido auto="tel" />
-      <Campo label="Email (opcional)" name="email" tipo="email" auto="email" />
+      <Campo label="Email (opcional)" name="email" tipo="email" auto="email" ancho />
       <label className="rw-ancho">Mensaje<textarea name="mensaje" rows={3} maxLength={1500} required={!vehiculo} /></label>
       <Trampa />
       {error && <p className="rw-error" role="alert">{error}</p>}
@@ -431,12 +627,11 @@ function Contacto() {
     <section className="rw-seccion rw-contacto">
       <div>
         <h1>Vení a vernos</h1>
-        <p><a href={MAPA} target="_blank" rel="noreferrer">{DIRECCION}</a></p>
-        <p>Abrimos todos los días de 9 a 18.</p>
-        <p><a href={wa('Hola, quiero hacer una consulta.')}>{TELEFONO}</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
+        <p>Pasá por el salón a ver los autos, o escribinos y te respondemos.</p>
+        <DatosContacto />
         <div className="rw-botones">
-          <a className="rw-btn rw-btn--wa" href={wa('Hola, quiero hacer una consulta.')} target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
-          <a className="rw-btn" href={MAPA} target="_blank" rel="noreferrer">Cómo llegar</a>
+          <a className="rw-btn rw-btn--wa" href={WA_GENERAL} target="_blank" rel="noreferrer"><IconoWhatsApp /> Escribir por WhatsApp</a>
+          <a className="rw-btn" href={MAPA} target="_blank" rel="noreferrer"><MapPin size={20} aria-hidden="true" /> Cómo llegar</a>
         </div>
       </div>
       <FormConsulta />
@@ -456,17 +651,22 @@ function Vende() {
     <section className="rw-seccion rw-contacto">
       <div>
         <h1>Vendé con nosotros</h1>
-        <p>Completá los datos de tu auto. Te contactamos para coordinar la tasación, para venderlo o tomarlo como parte de pago.</p>
+        <p>Lo vendemos por vos o lo tomamos como parte de pago.</p>
+        <ol className="rw-pasos">
+          <li><b>Completás los datos</b><span>De tu auto y un teléfono para ubicarte.</span></li>
+          <li><b>Coordinamos la tasación</b><span>Te contactamos para ver el auto.</span></li>
+          <li><b>Elegís qué hacer</b><span>Venderlo o entregarlo por otro.</span></li>
+        </ol>
       </div>
       {estado === 'listo' ? <p className="rw-gracias" role="status">Recibimos los datos de tu auto. Te contactamos para coordinar la tasación.</p> : (
         <form className="rw-form" onSubmit={onSubmit}>
           <h2>Tu auto</h2>
           <Campo label="Marca" name="marca" requerido />
           <Campo label="Modelo y versión" name="modelo" requerido />
-          <Campo label="Año" name="anio" requerido numerico />
-          <Campo label="Kilómetros" name="km" requerido numerico />
+          <Campo label="Año" name="anio" requerido numerico={4} />
+          <Campo label="Kilómetros" name="km" requerido numerico={7} />
           <label>Moneda<select name="moneda"><option value="ARS">Pesos</option><option value="USD">Dólares</option></select></label>
-          <Campo label="Precio que pedís" name="precio" requerido numerico />
+          <Campo label="Precio que pedís" name="precio" requerido numerico={11} />
           <label className="rw-ancho">Estado del auto<textarea name="notas" rows={3} maxLength={1500} /></label>
           <h2>Tus datos</h2>
           <Campo label="Nombre" name="nombre" requerido auto="name" />
