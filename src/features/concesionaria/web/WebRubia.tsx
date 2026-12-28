@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Heart, Mail, MapPin, Menu, Phone, Search, Share2, Sl
 import { enviarConsulta, enviarTasacion, leerWeb } from '../almacen'
 import { filtrarVehiculos, formatoFecha, formatoMonto, linkWhatsApp, nombreVehiculo, type FiltroVehiculos } from '../logica'
 import type { EntregaPublica, Moneda, VehiculoPublico } from '../tipos'
+import { foto as achicar, useFotosDeRespaldo, useLiviana } from './liviano'
 import { BotonCerrar, Dialogo, Galeria, IconoWhatsApp, irAFoto, Visor } from './piezas'
 import { Abanico, adelantarFoto, Apertura, Frase, Mitades, recortados, Recorrido, Taller, useBarra, Vitrina } from './Portada'
 import { TallerInicio, TallerSeguimiento } from './TallerWeb'
@@ -84,6 +85,7 @@ export default function WebRubia() {
   const portada = /^\/web\/?$/.test(pathname)
   const { oscura, baja } = useBarra(portada)
   if (portada) adelantarFoto()
+  useFotosDeRespaldo()
 
   useEffect(() => {
     leerWeb().then(
@@ -156,7 +158,7 @@ export default function WebRubia() {
           </nav>
           <DatosContacto />
           <div className="rw-menu-fotos" aria-hidden="true">
-            {d.vehiculos.filter((v) => v.condicion === 'usado' && /\.jpe?g$/i.test(v.fotos[0] ?? '') && !/moto|bici|scooter/i.test(`${v.tipo ?? ''} ${v.modelo}`)).slice(3, 7).map((v) => <img key={v.id} src={v.fotos[0]} alt="" />)}
+            {d.vehiculos.filter((v) => v.condicion === 'usado' && /\.jpe?g$/i.test(v.fotos[0] ?? '') && !/moto|bici|scooter/i.test(`${v.tipo ?? ''} ${v.modelo}`)).slice(3, 7).map((v) => <img key={v.id} src={achicar(v.fotos[0], 240)} alt="" decoding="async" />)}
           </div>
         </Dialogo>
       )}
@@ -215,7 +217,7 @@ function Tarjeta({ v, d }: { v: VehiculoPublico; d: Datos }) {
     <article className="rw-tarjeta">
       <Link to={ruta(v)}>
         <div className="rw-foto">
-          {v.fotos[0] ? <img src={v.fotos[0]} alt="" loading="lazy" /> : <span>Foto a pedido</span>}
+          {v.fotos[0] ? <img src={achicar(v.fotos[0], 400)} alt="" loading="lazy" decoding="async" /> : <span>Foto a pedido</span>}
           {v.estado === 'reservado' && <b>Reservado</b>}
         </div>
         <h3><small>{v.marca}</small> {v.modelo}</h3>
@@ -257,6 +259,7 @@ const Seccion = ({ titulo, enlace, children }: { titulo: string; enlace?: [strin
 )
 
 function Inicio({ d }: { d: Datos }) {
+  const { liviana, aliviada } = useLiviana()
   const usados = d.vehiculos.filter((v) => v.condicion === 'usado')
   const ordenados = [...usados.filter((v) => v.destacado), ...usados.filter((v) => !v.destacado)]
   // Las escenas ocupan la pantalla: solo autos con foto propia (las placas de «ingresando» son .png).
@@ -274,21 +277,23 @@ function Inicio({ d }: { d: Datos }) {
   }
   const marcas = contar((v) => v.marca, d.vehiculos).slice(0, 8).map(([m]) => m)
   return (
-    <div className="rp">
+    <div className="rp" data-liviana={liviana || undefined} data-aliviada={aliviada || undefined}>
       <Apertura
+        liviana={liviana}
+        aliviada={aliviada}
         auto={cortes[0] ?? fotogenicos[0]}
         ruta={ruta}
         marcas={marcas.length ? `${marcas.join(' · ')} ·` : 'San Juan ·'}
         cantidades={usados.length ? `${usados.length} usados en stock · ${d.vehiculos.length - usados.length} modelos 0 km ·` : 'Usados y 0 km ·'}
       />
-      <Frase pie={contar((v) => v.tipo, usados).slice(0, 5).map(([t, n]) => <Link key={t} to={`/web/stock?tipo=${encodeURIComponent(t)}`}>{legible(t)} <span>{n}</span></Link>)}>
+      <Frase liviana={liviana} pie={contar((v) => v.tipo, usados).slice(0, 5).map(([t, n]) => <Link key={t} to={`/web/stock?tipo=${encodeURIComponent(t)}`}>{legible(t)} <span>{n}</span></Link>)}>
         *Usados* y 0 km de todas las marcas. Tomamos tu auto en *parte* *de* *pago.*
       </Frase>
-      {fotogenicos.length > 0 && <Recorrido autos={fotogenicos.slice(0, 9)} ruta={ruta} total={usados.length} />}
-      <Mitades autos={cortes} />
-      <Taller auto={fotogenicos[2] ?? fotogenicos[0]} />
+      {fotogenicos.length > 0 && <Recorrido liviana={liviana} aliviada={aliviada} autos={fotogenicos.slice(0, 9)} ruta={ruta} total={usados.length} />}
+      <Mitades liviana={liviana} autos={cortes} />
+      <Taller liviana={liviana} auto={fotogenicos[2] ?? fotogenicos[0]} />
       {cortes.length > 0 && <Vitrina autos={cortes.slice(0, 12)} ruta={ruta} total={d.vehiculos.length - usados.length} />}
-      <Abanico fotos={d.entregas.length >= 5 ? d.entregas.map((e) => e.foto) : fotogenicos.slice(3, 10).map((v) => v.fotos[0])} href={REDES[0][1]} />
+      <Abanico liviana={liviana} fotos={d.entregas.length >= 5 ? d.entregas.map((e) => e.foto) : fotogenicos.slice(3, 10).map((v) => v.fotos[0])} href={REDES[0][1]} />
     </div>
   )
 }
@@ -469,7 +474,7 @@ function FichaVehiculo({ v, d }: { v: VehiculoPublico; d: Datos }) {
             <div className="rw-miniaturas">
               {v.fotos.map((f, i) => (
                 <button key={f} type="button" aria-label={`Ver foto ${i + 1}`} aria-current={i === foto} onClick={() => irAFoto(pista.current, i)}>
-                  <img src={f} alt="" loading="lazy" />
+                  <img src={achicar(f, 120)} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
@@ -527,7 +532,7 @@ function Entregas({ d }: { d: Datos }) {
         <div className="rw-grilla">
           {d.entregas.map((e) => (
             <figure key={e.id} className="rw-tarjeta">
-              <div className="rw-foto"><img src={e.foto} alt={`Entrega de ${e.vehiculo}`} loading="lazy" /></div>
+              <div className="rw-foto"><img src={achicar(e.foto, 400)} alt={`Entrega de ${e.vehiculo}`} loading="lazy" decoding="async" /></div>
               <figcaption><h3>{e.vehiculo}</h3><p className="rw-mini">{formatoFecha(e.fecha)}</p></figcaption>
             </figure>
           ))}

@@ -9,9 +9,8 @@
 .rw .rp-boton:hover, .rw a:hover > .rp-boton, .rw a:hover > div > .rp-boton { background: #a91522; }
 .rp-boton svg { transition: translate .25s ease-out; }
 a:hover .rp-boton svg, a.rp-boton:hover svg { translate: 4px 0; }
-/* Las curvas toman el color de la escena y derivan despacio. */
-.rp-curvas { position: absolute; inset: -6%; z-index: 0; background: currentColor; opacity: .16; -webkit-mask: url('./curvas.svg') center / cover, linear-gradient(transparent 5%, #000 20% 80%, transparent 95%); -webkit-mask-composite: source-in; mask: url('./curvas.svg') center / cover, linear-gradient(transparent 5%, #000 20% 80%, transparent 95%); mask-composite: intersect; pointer-events: none; animation: rp-deriva 40s ease-in-out infinite alternate; }
-@keyframes rp-deriva { to { transform: translate3d(3%, -3%, 0) rotate(2deg); } }
+/* Las curvas toman el color de la escena. Van quietas: animar una máscara de este tamaño traba los equipos modestos. */
+.rp-curvas { position: absolute; inset: -6%; z-index: 0; background: currentColor; opacity: .16; -webkit-mask: url('./curvas.svg') center / cover, linear-gradient(transparent 5%, #000 20% 80%, transparent 95%); -webkit-mask-composite: source-in; mask: url('./curvas.svg') center / cover, linear-gradient(transparent 5%, #000 20% 80%, transparent 95%); mask-composite: intersect; pointer-events: none; }
 
 /* Barra: flota sobre las escenas, con lo mínimo */
 .rw .rw-barra[data-portada] { position: fixed; left: 0; right: 0; border: 0; background: none; pointer-events: none; }
@@ -53,7 +52,8 @@ a:hover .rp-boton svg, a.rp-boton:hover svg { translate: 4px 0; }
 .rw .rp-chapa:hover { background: #d3212f; }
 .rp-chapa:hover small { color: #fff; }
 .rp-carteles { position: absolute; inset: 0; display: grid; align-content: center; gap: .04em; font-size: clamp(64px, 11.5vw, 190px); line-height: .92; white-space: nowrap; transform: skewX(calc(var(--v, 0) * -16deg)); }
-.rp-carteles p { display: flex; width: max-content; margin: 0; animation: rp-cinta 26s linear infinite; }
+.rp-carteles p { display: flex; width: max-content; margin: 0; animation: rp-cinta 26s linear infinite paused; }
+.rp-apertura[data-corre] .rp-carteles p { animation-play-state: running; }
 .rp-carteles p:first-child { color: var(--coral); font-family: 'Bodoni Moda', Didot, serif; font-weight: 500; font-stretch: 100%; font-variation-settings: 'opsz' 20; }
 .rp-carteles p:last-child { color: #e8ebf7; }
 .rp-carteles p[data-inversa] { animation-direction: reverse; animation-duration: 19s; }
@@ -175,7 +175,7 @@ a:hover .rp-boton svg, a.rp-boton:hover svg { translate: 4px 0; }
 @media (max-height: 640px) and (min-width: 861px) { .rw .rp-chapa { display: none; } }
 /* Sin movimiento: todo quieto y a la vista. */
 @media (prefers-reduced-motion: reduce) {
-  .rp-curvas, .rp-carteles p, .rw .rp-frente h1, .rp-frente h1 em { animation: none; }
+  .rp-carteles p, .rw .rp-frente h1, .rp-frente h1 em { animation: none; }
   .rp-rafaga { display: none; }
   .rp-apertura { --a: 0; --s: 0; height: auto; }
   .rp-frente { opacity: 1; }
@@ -183,3 +183,18 @@ a:hover .rp-boton svg, a.rp-boton:hover svg { translate: 4px 0; }
   .rp-carril { width: auto; overflow-x: auto; transform: none; }
 }
 .rp-filtro { position: absolute; width: 0; height: 0; }
+
+/* Equipo modesto (ver liviano.ts): lo mismo que sin movimiento, y además sin lienzos ni mezclas que se recalculen. */
+[data-liviana] :is(.rp-carteles p, .rp-frente h1, .rp-frente h1 em) { animation: none !important; }
+[data-liviana] .rp-carteles, [data-liviana] .rp-estrella, :is([data-liviana], [data-aliviada]) .rp-rafaga { display: none; }
+[data-liviana] .rp-apertura { --a: 0; --s: 0; height: auto; }
+[data-liviana] .rp-frente { opacity: 1; }
+[data-liviana] .rp-panel { background: var(--papel); }
+[data-liviana] .rp-panel > img { visibility: visible; filter: none; mix-blend-mode: multiply; }
+[data-liviana] .rp-fija { position: relative; }
+[data-liviana] .rp-recorrido { height: auto; background: var(--noche); color: #fff; }
+[data-liviana] .rp-carril { width: auto; overflow-x: auto; transform: none; will-change: auto; }
+/* El equipo resultó lento con la página ya abierta: se apagan los adornos sin cambiar ninguna altura. */
+[data-aliviada] .rp-curvas { display: none; }
+[data-aliviada] .rp-carteles p { animation-play-state: paused !important; }
+:is([data-liviana], [data-aliviada]) .rp-carril > a:nth-child(3n + 3) img { mix-blend-mode: normal; opacity: 1; }

@@ -29,6 +29,13 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "vite",
+  "images": {
+    "sizes": [256, 480, 828, 1200, 1920],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [{ "protocol": "https", "hostname": "gestion.rubiamotors.com", "pathname": "/images/**" }]
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
@@ -51,7 +58,7 @@
       "destination": "/lector-afip/index.html"
     },
     {
-      "source": "/((?!api/|assets/|lector-afip/|.*\\..*).*)",
+      "source": "/((?!api/|_vercel/|assets/|lector-afip/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],
@@ -74,7 +81,7 @@
       ]
     },
     {
-      "source": "/((?!embed/|tablet-reloj|totem|escanear-op|lector-afip).*)",
+      "source": "/((?!_vercel/|embed/|tablet-reloj|totem|escanear-op|lector-afip).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",

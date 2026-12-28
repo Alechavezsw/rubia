@@ -6,11 +6,14 @@ import { sinMovimiento } from '../../../animaciones/motor'
 export type Punto = { x: number; y: number; r: number; nace: number; giro: number }
 export type Cuadro = { ctx: CanvasRenderingContext2D; ancho: number; alto: number; ahora: number; puntos: Punto[] }
 
+/** Cuánto dura el paseo del rastro, en ms. */
+const PASEO = 7000
+
 /** Mancha de borde irregular. Con la misma semilla sale siempre la misma forma. */
 export function mancha(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, giro: number) {
   ctx.beginPath()
-  for (let i = 0; i <= 44; i++) {
-    const a = (i / 44) * Math.PI * 2
+  for (let i = 0; i <= 28; i++) {
+    const a = (i / 28) * Math.PI * 2
     const radio = r * (1 + 0.16 * Math.sin(a * 3 + giro) + 0.09 * Math.sin(a * 5 - giro * 2))
     ctx.lineTo(x + Math.cos(a) * radio, y + Math.sin(a) * radio)
   }
@@ -35,11 +38,12 @@ export const tamanio = (p: Punto, ahora: number, vida: number): number => {
 
 /**
  * Lienzo que sigue al puntero. Solo trabaja mientras está a la vista, y deja de dibujar cuando no cambia nada.
- * Mientras `solo` sea verdadero, el rastro se pasea por su cuenta si nadie mueve el puntero.
+ * Cuando `solo` pasa a verdadero, el rastro da un paseo por su cuenta para mostrar qué se puede hacer, y para.
+ * Con `activo` en falso queda el dibujo quieto, sin rastro.
  * `dibujar` devuelve true si necesita otro cuadro aunque no haya rastro.
  */
-export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, vida, solo, dibujar }: {
-  radio: number; vida: number; solo?: RefObject<boolean>; dibujar: (c: Cuadro) => boolean
+export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, vida, solo, activo = true, dibujar }: {
+  radio: number; vida: number; solo?: RefObject<boolean>; activo?: boolean; dibujar: (c: Cuadro) => boolean
 }) {
   const pintar = useRef(dibujar)
   useEffect(() => {
@@ -55,28 +59,30 @@ export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, 
     let pedido = 0
     let visible = false
     let tocado = -Infinity
-    const paseo = Boolean(solo) && !sinMovimiento()
+    const paseo = Boolean(solo) && activo && !sinMovimiento()
+    let empezo = 0
     let ancho = 0
     let alto = 0
 
     const cuadro = (ahora: number) => {
       pedido = 0
       puntos = puntos.filter((p) => ahora - p.nace < vida)
-      const libre = paseo && solo?.current && ahora - tocado > 2500
-      if (libre) {
+      if (solo?.current) empezo ||= ahora
+      const pasea = paseo && tocado < 0 && (!empezo || ahora - empezo < PASEO)
+      if (pasea && empezo) {
         const t = ahora / 1900
         agregar(ancho * (0.5 + 0.3 * Math.sin(t)), alto * (0.6 + 0.15 * Math.sin(t * 1.7 + 1)))
       }
       ctx.globalCompositeOperation = 'source-over'
       ctx.clearRect(0, 0, ancho, alto)
       const sigue = pintar.current({ ctx, ancho, alto, ahora, puntos })
-      if ((sigue || paseo || puntos.length) && visible) pedido = requestAnimationFrame(cuadro)
+      if ((sigue || pasea || puntos.length) && visible) pedido = requestAnimationFrame(cuadro)
     }
     const pedir = () => {
       if (!pedido && visible) pedido = requestAnimationFrame(cuadro)
     }
     const medir = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
       ancho = zona.clientWidth
       alto = zona.clientHeight
       cv.width = Math.round(ancho * dpr)
@@ -86,7 +92,7 @@ export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, 
     }
     const agregar = (x: number, y: number) => {
       const r = radio * Math.min(1, ancho / 700 + 0.25)
-      const paso = r * 0.14
+      const paso = r * 0.22
       const d = ultimo ? Math.hypot(x - ultimo.x, y - ultimo.y) : Infinity
       if (d < paso) return
       // Un movimiento rápido deja huecos: se completan con puntos intermedios.
@@ -99,7 +105,7 @@ export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, 
         const giro = (px + py) / 140
         puntos.push({ x: px, y: py, r: r * (1 + 0.2 * Math.sin(giro * 1.7)), nace: performance.now(), giro })
       }
-      if (puntos.length > 700) puntos = puntos.slice(-700)
+      if (puntos.length > 260) puntos = puntos.slice(-260)
       ultimo = { x, y }
     }
     const mover = (e: PointerEvent) => {
@@ -121,9 +127,8 @@ export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, 
       pedir()
     })
     vista.observe(zona)
-    zona.addEventListener('pointermove', mover, { passive: true })
+    if (activo) zona.addEventListener('pointermove', mover, { passive: true })
     zona.addEventListener('pointerleave', salir)
-    window.addEventListener('scroll', pedir, { passive: true })
     zona.addEventListener('load', pedir, true)
     return () => {
       cancelAnimationFrame(pedido)
@@ -131,26 +136,26 @@ export function useRastro(lienzo: RefObject<HTMLCanvasElement | null>, { radio, 
       vista.disconnect()
       zona.removeEventListener('pointermove', mover)
       zona.removeEventListener('pointerleave', salir)
-      window.removeEventListener('scroll', pedir)
       zona.removeEventListener('load', pedir, true)
     }
-  }, [lienzo, radio, vida, solo])
+  }, [lienzo, radio, vida, solo, activo])
 }
 
 /**
  * Avance de 0 a 1 en la variable CSS `--p`. Por defecto, el de una escena fija más alta que la pantalla;
  * con `paso`, el de un bloque común desde que asoma hasta que llega al centro.
  */
-export function useAvance(ref: RefObject<HTMLElement | null>, { paso = false, alAvanzar }: { paso?: boolean; alAvanzar?: (p: number, el: HTMLElement) => void } = {}) {
+export function useAvance(ref: RefObject<HTMLElement | null>, { paso = false, activo = true, alAvanzar }: { paso?: boolean; activo?: boolean; alAvanzar?: (p: number, el: HTMLElement) => void } = {}) {
   const avisar = useRef(alAvanzar)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (sinMovimiento()) {
+    if (!activo || sinMovimiento()) {
       el.style.setProperty('--p', '1')
       return
     }
     let pedido = 0
+    let puesto = -1
     const medir = () => {
       pedido = 0
       const c = el.getBoundingClientRect()
@@ -158,6 +163,9 @@ export function useAvance(ref: RefObject<HTMLElement | null>, { paso = false, al
       const tramo = c.height - vh
       const crudo = paso ? (vh * 0.95 - c.top) / (vh * 0.45 + c.height / 2) : tramo > 0 ? -c.top / tramo : 1
       const p = Math.min(1, Math.max(0, crudo))
+      // Una escena fuera de pantalla queda en 0 o en 1: no se recalcula su estilo en cada paso del scroll.
+      if (p === puesto) return
+      puesto = p
       el.style.setProperty('--p', p.toFixed(4))
       avisar.current?.(p, el)
     }
@@ -173,17 +181,18 @@ export function useAvance(ref: RefObject<HTMLElement | null>, { paso = false, al
       window.removeEventListener('scroll', pedir)
       tam.disconnect()
     }
-  }, [ref, paso])
+  }, [ref, paso, activo])
 }
 
 /**
  * Velocidad del scroll: deja en la escena `--v` (−1 a 1, con signo) y `--u` (0 a 1), y acelera las cintas
  * marcadas con `data-cinta`. Se apaga sola al frenar.
  */
-export function useVelocidad(ref: RefObject<HTMLElement | null>) {
+export function useVelocidad(ref: RefObject<HTMLElement | null>, activo = true) {
   useEffect(() => {
     const el = ref.current
-    if (!el || sinMovimiento()) return
+    if (!el || !activo || sinMovimiento()) return
+    let visible = false
     let pedido = 0
     let v = 0
     let y = window.scrollY
@@ -202,14 +211,22 @@ export function useVelocidad(ref: RefObject<HTMLElement | null>) {
       pedido = quieto ? 0 : requestAnimationFrame(cuadro)
     }
     const pedir = () => {
-      if (pedido) return
+      if (pedido || !visible) return
       antes = performance.now()
+      y = window.scrollY
       pedido = requestAnimationFrame(cuadro)
     }
     window.addEventListener('scroll', pedir, { passive: true })
+    const vista = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+    })
+    vista.observe(el)
     return () => {
       cancelAnimationFrame(pedido)
+      vista.disconnect()
       window.removeEventListener('scroll', pedir)
+      el.style.removeProperty('--v')
+      el.style.removeProperty('--u')
     }
-  }, [ref])
+  }, [ref, activo])
 }

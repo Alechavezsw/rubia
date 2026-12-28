@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { foto } from './liviano'
 
 /** Piezas compartidas por las páginas de la web pública. */
 
@@ -67,7 +68,7 @@ export function Galeria({ fotos, nombre, indice, onIndice, pista, onAmpliar }: P
         onScroll={(e) => onIndice(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
       >
         {fotos.map((f, i) => {
-          const img = <img src={f} alt={`${nombre}, foto ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+          const img = <img src={foto(f, Math.min(window.innerWidth, onAmpliar ? 800 : 1920))} alt={`${nombre}, foto ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
           return onAmpliar
             ? <button key={f} type="button" tabIndex={i === indice ? 0 : -1} aria-label={`Ampliar foto ${i + 1}`} onClick={onAmpliar}>{img}</button>
             : <div key={f}>{img}</div>

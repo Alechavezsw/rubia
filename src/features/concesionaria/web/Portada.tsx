@@ -6,6 +6,7 @@ import { sinMovimiento } from '../../../animaciones/motor'
 import { formatoMonto, nombreVehiculo } from '../logica'
 import type { VehiculoPublico } from '../tipos'
 import { calcar, mancha, tamanio, useAvance, useRastro, useVelocidad } from './escena'
+import { foto } from './liviano'
 import './portada.css'
 
 /**
@@ -18,9 +19,10 @@ const RECORTES = [
   '1781615581.png', '1786376352.jpg', '1774647642.jpg', '1776273841.jpg', '1774616261.webp', '1776273358.jpg', '1775853318.png',
   '1776273539.jpg', '1784762116.webp', '1789769758.png', '1776266208.png', '1782237350.jpg', '1794572801.png'
 ]
+const fotoApertura = (url: string) => foto(url, Math.min(1200, window.innerWidth))
 /** La foto que abre la portada se pide ya, sin esperar a que responda el catálogo. */
 export const adelantarFoto = () =>
-  preload(`https://gestion.rubiamotors.com/images/catalogo/${RECORTES[0]}`, { as: 'image', fetchPriority: 'high' })
+  preload(fotoApertura(`https://gestion.rubiamotors.com/images/catalogo/${RECORTES[0]}`), { as: 'image', fetchPriority: 'high' })
 
 /** Mira hacia la derecha: es el que entra desde la izquierda en la escena de dos mitades. */
 const MIRA_DERECHA = '1794572801.png'
@@ -44,18 +46,21 @@ const Marquesina = ({ children, inversa }: { children: string; inversa?: boolean
 )
 
 /** El auto al centro; el puntero abre ventanas a su plano. Al bajar se achica sobre los carteles y se dibuja la estrella. */
-export function Apertura({ auto, ruta, marcas, cantidades }: { auto?: VehiculoPublico; ruta: Ruta; marcas: string; cantidades: string }) {
+export function Apertura({ auto, ruta, marcas, cantidades, liviana, aliviada }: { auto?: VehiculoPublico; ruta: Ruta; marcas: string; cantidades: string; liviana: boolean; aliviada: boolean }) {
   const navigate = useNavigate()
   const [texto, setTexto] = useState('')
   const escena = useRef<HTMLElement>(null)
   const lienzo = useRef<HTMLCanvasElement>(null)
-  const foto = useRef<HTMLImageElement>(null)
+  const imagen = useRef<HTMLImageElement>(null)
   const largada = useRef(0)
   const llego = useRef(false)
 
-  useVelocidad(escena)
+  useVelocidad(escena, !liviana && !aliviada)
   useAvance(escena, {
+    activo: !liviana,
     alAvanzar: (p, el) => {
+      // Los carteles están tapados por el panel hasta que empieza a achicarse: recién ahí corren.
+      el.toggleAttribute('data-corre', p > 0.05 && p < 1)
       el.toggleAttribute('data-oscuro', p > 0.24)
       el.toggleAttribute('data-pasada', p > 0.12)
     }
@@ -64,8 +69,9 @@ export function Apertura({ auto, ruta, marcas, cantidades }: { auto?: VehiculoPu
     radio: 105,
     vida: 2400,
     solo: llego,
+    activo: !liviana && !aliviada,
     dibujar: ({ ctx, ancho, alto, ahora, puntos }) => {
-      const img = foto.current
+      const img = imagen.current
       ctx.fillStyle = '#f5f6fa'
       ctx.fillRect(0, 0, ancho, alto)
       lienzo.current?.parentElement?.setAttribute('data-listo', '')
@@ -112,22 +118,22 @@ export function Apertura({ auto, ruta, marcas, cantidades }: { auto?: VehiculoPu
   }
   return (
     <section ref={escena} className="rp-apertura">
-      <svg className="rp-filtro" aria-hidden="true">
+      {!liviana && <svg className="rp-filtro" aria-hidden="true">
         <filter id="rp-lineas" colorInterpolationFilters="sRGB">
           <feColorMatrix type="saturate" values="0" />
           <feGaussianBlur stdDeviation="0.8" />
           <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" />
           <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  6 6 6 0 -.3" />
         </filter>
-      </svg>
+      </svg>}
       <div className="rp-fija">
         <div className="rp-carteles" aria-hidden="true">
           <Marquesina>{marcas}</Marquesina>
           <Marquesina inversa>{cantidades}</Marquesina>
         </div>
         <div className="rp-panel">
-          {auto && <img ref={foto} src={auto.fotos[0]} alt="" fetchPriority="high" />}
-          <canvas ref={lienzo} aria-hidden="true" />
+          {auto && <img ref={imagen} src={fotoApertura(auto.fotos[0])} alt="" decoding="async" fetchPriority="high" />}
+          {!liviana && <canvas ref={lienzo} aria-hidden="true" />}
           <i className="rp-curvas" />
         </div>
         <svg className="rp-estrella" viewBox="0 0 620 330" aria-hidden="true">
@@ -153,9 +159,9 @@ export function Apertura({ auto, ruta, marcas, cantidades }: { auto?: VehiculoPu
 }
 
 /** Frase grande que se enciende palabra por palabra. Entre asteriscos, lo que va en serif. */
-export function Frase({ children, pie }: { children: string; pie: ReactNode }) {
+export function Frase({ children, pie, liviana }: { children: string; pie: ReactNode; liviana: boolean }) {
   const ref = useRef<HTMLElement>(null)
-  useAvance(ref, { paso: true })
+  useAvance(ref, { paso: true, activo: !liviana })
   const palabras = children.split(' ')
   return (
     <section ref={ref} className="rp-frase" data-oscuro>
@@ -172,11 +178,11 @@ export function Frase({ children, pie }: { children: string; pie: ReactNode }) {
 }
 
 /** Los usados pasan de costado mientras se baja; el fondo va de azul a papel. En celular se desliza con el dedo. */
-export function Recorrido({ autos, ruta, total }: { autos: VehiculoPublico[]; ruta: Ruta; total: number }) {
+export function Recorrido({ autos, ruta, total, liviana, aliviada }: { autos: VehiculoPublico[]; ruta: Ruta; total: number; liviana: boolean; aliviada: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const carril = useRef<HTMLDivElement>(null)
-  useAvance(ref, { alAvanzar: (p, el) => el.toggleAttribute('data-oscuro', p < 0.5) })
-  useVelocidad(ref)
+  useAvance(ref, { activo: !liviana, alAvanzar: (p, el) => el.toggleAttribute('data-oscuro', p < 0.5) })
+  useVelocidad(ref, !liviana && !aliviada)
   useEffect(() => {
     const c = carril.current
     if (!c) return
@@ -213,7 +219,7 @@ export function Recorrido({ autos, ruta, total }: { autos: VehiculoPublico[]; ru
           {autos.map((v) => (
             <Link key={v.id} to={ruta(v)} onFocus={(e) => enfocar(e.currentTarget)}>
               <small>{nombreVehiculo(v)}</small>
-              <span><img src={v.fotos[0]} alt="" loading="lazy" /></span>
+              <span><img src={foto(v.fotos[0], window.innerWidth > 860 ? 640 : 300)} alt="" loading="lazy" decoding="async" /></span>
               <b>{precio(v)}</b>
             </Link>
           ))}
@@ -228,16 +234,16 @@ export function Recorrido({ autos, ruta, total }: { autos: VehiculoPublico[]; ru
 }
 
 /** Dos caminos enfrentados, cada uno con su auto entrando desde el borde. */
-export function Mitades({ autos }: { autos: VehiculoPublico[] }) {
+export function Mitades({ autos, liviana }: { autos: VehiculoPublico[]; liviana: boolean }) {
   const ref = useRef<HTMLElement>(null)
-  useAvance(ref, { paso: true })
+  useAvance(ref, { paso: true, activo: !liviana })
   const izq = autos.find((v) => archivo(v) === MIRA_DERECHA)
   const der = autos.find((v, i) => i > 0 && v !== izq)
   return (
     <section ref={ref} className="rp-mitades">
       <i className="rp-curvas" />
       <Link to="/web/vende">
-        {izq && <img src={izq.fotos[0]} alt="" loading="lazy" />}
+        {izq && <img src={foto(izq.fotos[0], window.innerWidth > 860 ? 700 : 400)} alt="" loading="lazy" decoding="async" />}
         <div>
           <Titulo sans="Vendé" serif="tu usado" />
           <p>Contanos qué auto tenés y te pasamos una tasación.</p>
@@ -245,7 +251,7 @@ export function Mitades({ autos }: { autos: VehiculoPublico[] }) {
         </div>
       </Link>
       <Link to="/web/0km">
-        {der && <img src={der.fotos[0]} alt="" loading="lazy" />}
+        {der && <img src={foto(der.fotos[0], window.innerWidth > 860 ? 700 : 400)} alt="" loading="lazy" decoding="async" />}
         <div>
           <Titulo sans="Estrená" serif="un 0 km" />
           <p>Mirá los modelos del catálogo y consultanos por el tuyo.</p>
@@ -268,7 +274,7 @@ export function Vitrina({ autos, ruta, total }: { autos: VehiculoPublico[]; ruta
         {autos.map((v) => (
           <li key={v.id}>
             <Link to={ruta(v)} aria-label={`${nombreVehiculo(v)}, ${precio(v)}`}>
-              <span><img src={v.fotos[0]} alt="" loading="lazy" /></span>
+              <span><img src={foto(v.fotos[0], window.innerWidth > 860 ? 320 : 180)} alt="" loading="lazy" decoding="async" /></span>
               <small>{corto(v)} <b>{precio(v)}</b></small>
             </Link>
           </li>
@@ -280,16 +286,16 @@ export function Vitrina({ autos, ruta, total }: { autos: VehiculoPublico[]; ruta
 }
 
 /** Fotos en abanico, camino a Instagram. */
-export function Abanico({ fotos, href }: { fotos: string[]; href: string }) {
+export function Abanico({ fotos, href, liviana }: { fotos: string[]; href: string; liviana: boolean }) {
   const ref = useRef<HTMLElement>(null)
-  useAvance(ref, { paso: true })
+  useAvance(ref, { paso: true, activo: !liviana })
   return (
     <section ref={ref} className="rp-abanico">
       <i className="rp-curvas" />
       <a href={href} target="_blank" rel="noreferrer">
         <Titulo sans="Seguinos" serif="en Instagram" />
         <div aria-hidden="true">
-          {fotos.slice(0, 7).map((f, i, t) => <img key={f} src={f} alt="" loading="lazy" style={{ '--n': i - (t.length - 1) / 2, zIndex: 9 - Math.abs(Math.round(i - (t.length - 1) / 2)) } as CSSProperties} />)}
+          {fotos.slice(0, 7).map((f, i, t) => <img key={f} src={foto(f, 480)} alt="" loading="lazy" decoding="async" style={{ '--n': i - (t.length - 1) / 2, zIndex: 9 - Math.abs(Math.round(i - (t.length - 1) / 2)) } as CSSProperties} />)}
         </div>
       </a>
     </section>
@@ -324,14 +330,15 @@ function polvo(ancho: number, alto: number): HTMLCanvasElement {
 }
 
 /** El taller: un auto con polvo que se limpia pasando el mouse o el dedo. */
-export function Taller({ auto }: { auto?: VehiculoPublico }) {
+export function Taller({ auto, liviana }: { auto?: VehiculoPublico; liviana: boolean }) {
   const lienzo = useRef<HTMLCanvasElement>(null)
   const capa = useRef<HTMLCanvasElement | null>(null)
   const [tocado, setTocado] = useState(false)
-  const quieto = sinMovimiento()
+  const quieto = liviana
   useRastro(lienzo, {
     radio: 80,
     vida: 20_000,
+    activo: !liviana,
     dibujar: ({ ctx, ancho, alto, ahora, puntos }) => {
       if (quieto || !ancho || !alto) return false
       if (capa.current?.width !== Math.round(ancho) || capa.current.height !== Math.round(alto)) capa.current = polvo(ancho, alto)
@@ -353,8 +360,8 @@ export function Taller({ auto }: { auto?: VehiculoPublico }) {
   return (
     <section className="rp-taller" data-oscuro>
       <div className="rp-lavado">
-        {auto && <img src={auto.fotos[0]} alt="" loading="lazy" />}
-        <canvas ref={lienzo} aria-hidden="true" />
+        {auto && <img src={foto(auto.fotos[0], window.innerWidth > 860 ? window.innerWidth : 600)} alt="" loading="lazy" decoding="async" />}
+        {!liviana && <canvas ref={lienzo} aria-hidden="true" />}
         {!quieto && auto && <p data-tocado={tocado || undefined} aria-hidden="true">Limpialo vos</p>}
       </div>
       <Link to="/web/taller">
