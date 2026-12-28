@@ -395,3 +395,13 @@
   }
 }
 
+
+.usuarios-areas-ayuda { max-width: 70ch; margin: 0 0 20px; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
+.usuarios-areas-ayuda strong { display: block; margin-top: 6px; color: #fca5a5; }
+.usuarios-grid { align-items: start; }
+.usuario-areas, .usuario-areas-todo { margin: 12px 0; color: #ffffff; font-size: 15px; line-height: 1.4; }
+.usuario-areas summary { min-height: 44px; padding: 10px 0; box-sizing: border-box; font-weight: 600; cursor: pointer; }
+.usuario-areas fieldset { margin: 8px 0 0; padding: 0; border: 0; }
+.usuario-areas legend { padding: 0; color: rgba(255, 255, 255, 0.75); font-size: 14px; font-weight: 600; }
+.usuario-areas label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.usuario-areas input { width: 18px; height: 18px; margin: 0; }

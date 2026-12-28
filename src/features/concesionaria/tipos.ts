@@ -1,3 +1,5 @@
+import type { AreaOrden } from './areas'
+
 /** Modelo de la concesionaria. Los nombres de campo son los de las tablas rm_* (supabase/001_concesionaria.sql). */
 
 export type Moneda = 'ARS' | 'USD'
@@ -194,6 +196,8 @@ export type Recepcion = { combustible: number | null; danios: string; objetos: s
 
 export type OrdenTaller = {
   id: string
+  /** Área que tiene el vehículo ahora: las del Taller o Equipamiento. */
+  area: AreaOrden
   numero: string
   /** Código de la página pública de seguimiento: quien lo tiene ve la orden. */
   codigo: string

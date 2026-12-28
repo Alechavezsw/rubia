@@ -129,7 +129,7 @@ describe('varios', () => {
 
 it('la copia del servidor es idéntica', async () => {
   const { readFileSync } = await import('node:fs')
-  for (const f of ['tipos', 'logica', 'permisos', 'taller'])
+  for (const f of ['areas', 'tipos', 'logica', 'permisos', 'taller'])
     assert.equal(readFileSync(`api/_lib/concesionaria/${f}.ts`, 'utf8'), readFileSync(`src/features/concesionaria/${f}.ts`, 'utf8'), f)
 })
 

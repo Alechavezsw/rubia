@@ -1,18 +1,10 @@
 import type { Usuario } from '../../hooks/useAuth'
 import { PLOT_CENTER_DESIGN_TOOLS } from '../../constants/plotCenterDesignTools'
+import { AREAS_TALLER, enAlgunaArea, ETIQUETA_AREA, limitadoPorArea, type AreaId, type DepartamentoId } from '../../features/concesionaria/areas'
 import { moduloVisible } from '../../constants/rubiaModulos'
+import { areasDeRuta } from '../../utils/accesoAreas'
 import { VENTAS } from '../../utils/ventasRoutes'
 import { usuarioTieneAlgunRol } from '../../utils/usuarioRolesExtra'
-
-export type AdminModuleCategory =
-  | 'concesionaria'
-  | 'produccion'
-  | 'ventas'
-  | 'finanzas'
-  | 'compras'
-  | 'rrhh'
-  | 'logistica'
-  | 'sistemas'
 
 export type AdminModuleDef = {
   id: string
@@ -20,7 +12,12 @@ export type AdminModuleDef = {
   description: string
   icon: string
   path: string
-  category: AdminModuleCategory
+  /** Dónde aparece en los menús: un área, un departamento entero o General. */
+  grupo: AreaId | DepartamentoId | 'general'
+  /** Áreas que lo usan, si no alcanza con las de su dirección (utils/accesoAreas). */
+  areas?: readonly AreaId[]
+  /** Tener asignada el área alcanza, aunque el rol no esté en la lista. */
+  porArea?: boolean
   /** Roles con acceso. 'all' = cualquier usuario staff. 'admin' = administración y gerencia. */
   roles: Usuario['rol'][] | 'all' | 'admin'
   accent: string
@@ -30,52 +27,6 @@ export type AdminModuleDef = {
   openInNewTab?: boolean
   /** Acción especial en lugar de navegar. */
   action?: 'plotai' | 'backup' | 'pdf' | 'refresh'
-}
-
-export const CATEGORY_META: Record<
-  AdminModuleCategory,
-  { label: string; color: string; description: string }
-> = {
-  concesionaria: {
-    label: 'Concesionaria',
-    color: '#243064',
-    description: 'Stock de vehículos, operaciones, tasaciones y gestoría'
-  },
-  produccion: {
-    label: 'Preparación de unidades',
-    color: '#4a62b8',
-    description: 'Tablero de taller, estética y publicación'
-  },
-  ventas: {
-    label: 'Ventas',
-    color: '#6366f1',
-    description: 'Ventas, cobros, clientes y cuenta corriente'
-  },
-  finanzas: {
-    label: 'Finanzas & Caja',
-    color: '#10b981',
-    description: 'Caja, ERP, conciliaciones y tesorería'
-  },
-  compras: {
-    label: 'Compras & Stock',
-    color: '#8b5cf6',
-    description: 'Pedidos, proveedores e inventario'
-  },
-  rrhh: {
-    label: 'Recursos Humanos',
-    color: '#f59e0b',
-    description: 'Personal, incidencias y capacitaciones'
-  },
-  logistica: {
-    label: 'Logística',
-    color: '#06b6d4',
-    description: 'Flota propia e inventarios'
-  },
-  sistemas: {
-    label: 'Administración & Sistemas',
-    color: '#f43f5e',
-    description: 'Usuarios, reportes, herramientas y configuración'
-  }
 }
 
 export const ROLE_LABELS: Record<Usuario['rol'], string> = {
@@ -99,7 +50,7 @@ export const ROLE_LABELS: Record<Usuario['rol'], string> = {
 const ADMIN_ROLES: Usuario['rol'][] = ['administracion', 'gerencia']
 
 export function canUserAccessModule(
-  usuario: Pick<Usuario, 'nombre' | 'rol'> | Usuario['rol'] | null | undefined,
+  usuario: Pick<Usuario, 'nombre' | 'rol' | 'areas'> | Usuario['rol'] | null | undefined,
   module: AdminModuleDef
 ): boolean {
   if (!usuario) return false
@@ -110,6 +61,9 @@ export function canUserAccessModule(
     return usuarioTieneAlgunRol({ nombre: '', rol: usuario }, module.roles)
   }
   if (ADMIN_ROLES.includes(usuario.rol)) return true
+  const areas = module.areas ?? areasDeRuta(module.path)
+  if (areas.length && !enAlgunaArea(usuario, areas)) return false
+  if (module.porArea && limitadoPorArea(usuario)) return true
   if (module.roles === 'all') return true
   if (module.roles === 'admin') return false
   return usuarioTieneAlgunRol(usuario, module.roles)
@@ -126,6 +80,8 @@ export function resolveModuleNavigatePath(module: AdminModuleDef): string {
   return module.path
 }
 
+const ROLES_TALLER: Usuario['rol'][] = ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia', 'instalaciones', 'metalurgica', 'compras']
+
 const MODULOS: AdminModuleDef[] = [
   {
     id: 'vehiculos',
@@ -133,7 +89,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Stock de usados, consignación y 0 km con fotos, costos y documentación',
     icon: '🚗',
     path: '/vehiculos',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: 'all',
     accent: '#243064',
     featured: true
@@ -144,7 +100,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Reserva, permuta, financiación, documentación y entrega',
     icon: '🔑',
     path: '/operaciones',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia'],
     accent: '#4a62b8',
     featured: true
@@ -155,7 +111,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Interesados de la web, WhatsApp y salón',
     icon: '💬',
     path: '/consultas',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia'],
     accent: '#0ea5e9',
     featured: true
@@ -166,20 +122,47 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Usados que ofrecen en permuta o para vender',
     icon: '🔎',
     path: '/tasaciones',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: ['presupuestos', 'asesor-tecnico', 'mostrador', 'administracion', 'gerencia'],
     accent: '#0f766e',
     featured: true
   },
   {
     id: 'taller',
-    title: 'Taller',
+    title: 'Todo el taller',
     description: 'Órdenes de trabajo, presupuestos que aprueba el cliente y seguimiento online',
     icon: '🔧',
     path: '/taller',
-    category: 'concesionaria',
-    roles: ['mostrador', 'presupuestos', 'asesor-tecnico', 'caja', 'administracion', 'gerencia', 'instalaciones', 'metalurgica', 'compras'],
+    grupo: 'taller',
+    roles: ROLES_TALLER,
+    porArea: true,
     accent: '#c2410c',
+    featured: true
+  },
+  ...AREAS_TALLER.map(
+    (area): AdminModuleDef => ({
+      id: `taller-${area}`,
+      title: ETIQUETA_AREA[area],
+      description: `Órdenes de ${ETIQUETA_AREA[area].toLowerCase()} en el taller`,
+      icon: '🔧',
+      path: `/taller?area=${area}`,
+      grupo: 'taller',
+      areas: [area],
+      roles: ROLES_TALLER,
+      porArea: true,
+      accent: '#c2410c'
+    })
+  ),
+  {
+    id: 'equipamiento',
+    title: 'Órdenes de equipamiento',
+    description: 'Accesorios: polarizado, alarmas, audio, sensores y enganches',
+    icon: '🔌',
+    path: '/equipamiento',
+    grupo: 'equipamiento',
+    roles: ROLES_TALLER,
+    porArea: true,
+    accent: '#0f766e',
     featured: true
   },
   {
@@ -188,7 +171,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Transferencias, informes, verificación y prendas',
     icon: '📋',
     path: '/gestoria',
-    category: 'concesionaria',
+    grupo: 'documentacion',
     roles: ['instalaciones', 'administracion', 'gerencia'],
     accent: '#7c3aed',
     featured: true
@@ -199,7 +182,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Pruebas de manejo, entregas y turnos del Registro',
     icon: '📆',
     path: '/agenda',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: 'all',
     accent: '#b45309'
   },
@@ -209,7 +192,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Cuotas y anticipo según las circulares de VW, Renault y Ford',
     icon: '🧮',
     path: '/financiacion',
-    category: 'concesionaria',
+    grupo: 'ventas',
     roles: 'all',
     accent: '#0f766e'
   },
@@ -219,7 +202,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Catálogo que ven los clientes',
     icon: '🌐',
     path: '/web',
-    category: 'concesionaria',
+    grupo: 'marketing',
     roles: 'all',
     accent: '#13141a'
   },
@@ -229,7 +212,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Órdenes de trabajo en columnas, drag & drop y seguimiento en vivo',
     icon: '🏁',
     path: '/tablero',
-    category: 'produccion',
+    grupo: 'taller',
     roles: 'all',
     accent: '#4a62b8',
     featured: true
@@ -240,7 +223,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Métricas y rendimiento del tablero',
     icon: '📈',
     path: '/statistics',
-    category: 'produccion',
+    grupo: 'taller',
     roles: 'admin',
     accent: '#ef4444'
   },
@@ -250,7 +233,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Trabajos a cotizar antes de abrir la orden',
     icon: '🔧',
     path: '/asesor-presupuestos',
-    category: 'produccion',
+    grupo: 'taller',
     roles: ['asesor-tecnico', 'presupuestos', 'administracion'],
     accent: '#f59e0b'
   },
@@ -260,7 +243,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Bolsa de trabajos de diseño gráfico',
     icon: '🎨',
     path: '/plot-design',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: ['diseno', 'presupuestos', 'administracion', 'operario-diseno'],
     accent: '#a855f7'
   },
@@ -270,7 +253,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Web pública Bolsa de diseño para diseñadores externos',
     icon: 'φ',
     path: 'https://phi-omega-one.vercel.app/',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: 'all',
     accent: '#c026d3',
     openInNewTab: true
@@ -281,7 +264,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Trabajos de instalaciones y metalúrgica',
     icon: '🔩',
     path: '/bolsa-plot',
-    category: 'produccion',
+    grupo: 'taller',
     roles: ['instalaciones', 'metalurgica', 'presupuestos', 'administracion', 'operario-bolsa'],
     accent: '#6366f1'
   },
@@ -291,7 +274,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Panel del sector diseño gráfico',
     icon: '✏️',
     path: '/diseno/dashboard',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: ['diseno', 'administracion'],
     accent: '#ec4899'
   },
@@ -301,7 +284,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Herramientas creativas con Gemini: imágenes, video, chat y más',
     icon: '✨',
     path: '/diseno/plot-ai',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: ['diseno', 'administracion', 'operario-diseno'],
     accent: '#4a62b8'
   },
@@ -312,7 +295,7 @@ const MODULOS: AdminModuleDef[] = [
       description: tool.description,
       icon: tool.icon,
       path: tool.url,
-      category: 'produccion',
+      grupo: 'marketing',
       roles: ['diseno', 'administracion', 'operario-diseno'],
       accent: '#f97316',
       openInNewTab: true
@@ -324,7 +307,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Entregas y vencimientos de OPs',
     icon: '📅',
     path: '/calendario',
-    category: 'produccion',
+    grupo: 'taller',
     roles: 'all',
     accent: '#14b8a6'
   },
@@ -334,7 +317,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Portfolio y referencias visuales',
     icon: '🖼️',
     path: '/galeria',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: 'all',
     accent: '#d946ef'
   },
@@ -344,7 +327,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Solicitudes de diseño por atender',
     icon: '📝',
     path: '/briefs-pendientes',
-    category: 'produccion',
+    grupo: 'marketing',
     roles: ['diseno', 'mostrador', 'administracion'],
     accent: '#f472b6'
   },
@@ -354,7 +337,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Buscar, alta, frecuentes y cuenta corriente',
     icon: '👥',
     path: '/clientes/dashboard',
-    category: 'ventas',
+    grupo: 'ventas',
     roles: 'all',
     accent: '#1d4ed8',
     featured: true
@@ -365,7 +348,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Ventas, cobros, clientes y cuenta corriente',
     icon: '🏎️',
     path: VENTAS,
-    category: 'ventas',
+    grupo: 'ventas',
     roles: ['mostrador', 'caja', 'presupuestos', 'diseno', 'administracion', 'gerencia'],
     accent: '#6366f1',
     featured: true
@@ -376,7 +359,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Remito X con entregas parciales y saldo pendiente',
     icon: '📦',
     path: '/remitos',
-    category: 'ventas',
+    grupo: 'ventas',
     roles: ['mostrador', 'caja', 'presupuestos', 'administracion', 'gerencia'],
     accent: '#0ea5e9',
     featured: false
@@ -387,7 +370,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Dashboard de atención y entregas',
     icon: '🏪',
     path: '/mostrador/dashboard',
-    category: 'ventas',
+    grupo: 'ventas',
     roles: ['mostrador', 'caja', 'presupuestos', 'diseno', 'administracion', 'gerencia'],
     accent: '#3b82f6'
   },
@@ -397,7 +380,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Cobranzas CC, aging y perfil de clientes',
     icon: '💳',
     path: '/clientes/cuenta-corriente',
-    category: 'ventas',
+    grupo: 'contable',
     roles: ['mostrador', 'caja', 'diseno', 'administracion', 'gerencia'],
     accent: '#0ea5e9'
   },
@@ -407,7 +390,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Cola y turnos de atención',
     icon: '🙋',
     path: '/atencion-publico',
-    category: 'ventas',
+    grupo: 'ventas',
     roles: 'all',
     accent: '#22d3ee'
   },
@@ -417,7 +400,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Bandeja de mensajes, compras, pedidos y presupuestos del portal',
     icon: '🌐',
     path: '/clientes-web/bandeja',
-    category: 'ventas',
+    grupo: 'marketing',
     roles: 'admin',
     accent: '#8b5cf6'
   },
@@ -427,7 +410,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Movimientos, arqueos y cierre de caja',
     icon: '💵',
     path: '/caja/dashboard/admin',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: ['caja', 'mostrador', 'diseno', 'administracion', 'gerencia'],
     accent: '#10b981',
     featured: true
@@ -438,7 +421,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Facturación, contabilidad y tesorería',
     icon: '🏭',
     path: '/erp',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: 'admin',
     accent: '#059669',
     featured: true
@@ -449,7 +432,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Generador ITF RG 1702 para comprobantes (CAI/CAE)',
     icon: '🧾',
     path: '/generador-codigo-barras-afip',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: ['administracion', 'gerencia', 'mostrador', 'caja'],
     accent: '#0f766e',
     featured: true
@@ -460,7 +443,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Escanear con la cámara códigos de barras de comprobantes',
     icon: '📷',
     path: '/lector-afip/',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: ['administracion', 'gerencia', 'mostrador', 'caja'],
     accent: '#0369a1',
     featured: true,
@@ -472,7 +455,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Match de extractos y movimientos',
     icon: '🏦',
     path: '/compras/conciliacion-bancaria',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: ['compras', 'administracion', 'gerencia'],
     accent: '#34d399'
   },
@@ -482,7 +465,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Cobros MP vs. sistema',
     icon: '📱',
     path: '/compras/conciliacion-mercadopago',
-    category: 'finanzas',
+    grupo: 'contable',
     roles: ['compras', 'caja', 'administracion'],
     accent: '#2dd4bf'
   },
@@ -492,7 +475,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Pedidos, presupuestos y proveedores',
     icon: '🛒',
     path: '/compras/dashboard',
-    category: 'compras',
+    grupo: 'compras',
     roles: ['compras', 'administracion'],
     accent: '#8b5cf6',
     featured: true
@@ -503,7 +486,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Inventario y movimientos de materiales',
     icon: '📦',
     path: '/compras/gestion-stock',
-    category: 'compras',
+    grupo: 'compras',
     roles: ['compras', 'administracion'],
     accent: '#a78bfa'
   },
@@ -513,7 +496,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Catálogo y condiciones comerciales',
     icon: '🤝',
     path: '/compras/proveedores',
-    category: 'compras',
+    grupo: 'compras',
     roles: ['compras', 'administracion'],
     accent: '#7c3aed'
   },
@@ -523,7 +506,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Dashboard de recursos humanos',
     icon: '🧑‍💼',
     path: '/rrhh/dashboard',
-    category: 'rrhh',
+    grupo: 'rrhh',
     roles: ['recursos-humanos', 'administracion', 'gerencia'],
     accent: '#f59e0b',
     featured: true
@@ -534,7 +517,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Ingreso y seguimiento de candidatos',
     icon: '📨',
     path: '/rrhh/postulaciones',
-    category: 'rrhh',
+    grupo: 'rrhh',
     roles: ['recursos-humanos', 'administracion'],
     accent: '#fbbf24'
   },
@@ -544,7 +527,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Reclamos y novedades de personal',
     icon: '⚠️',
     path: '/rrhh/incidencias',
-    category: 'rrhh',
+    grupo: 'rrhh',
     roles: ['recursos-humanos', 'administracion'],
     accent: '#fcd34d'
   },
@@ -554,7 +537,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Comedor y menú del día',
     icon: '🍽️',
     path: '/menu-diario',
-    category: 'rrhh',
+    grupo: 'rrhh',
     roles: 'all',
     accent: '#fde047'
   },
@@ -564,7 +547,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Vehículos de uso interno, salidas y mantenimiento',
     icon: '🚚',
     path: '/flota',
-    category: 'logistica',
+    grupo: 'compras',
     roles: 'admin',
     accent: '#06b6d4'
   },
@@ -574,7 +557,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Dashboard e inventario del taller',
     icon: '🖨️',
     path: '/taller-grafico/dashboard',
-    category: 'logistica',
+    grupo: 'taller',
     roles: ['taller-grafico', 'administracion'],
     accent: '#22d3ee'
   },
@@ -584,7 +567,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Casilleros A–Z de entregas del taller de imprenta',
     icon: '🧰',
     path: '/taller-imprenta/panol',
-    category: 'logistica',
+    grupo: 'taller',
     roles: ['imprenta', 'administracion', 'gerencia'],
     accent: '#F472B6'
   },
@@ -594,7 +577,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Inventario y producción metalúrgica',
     icon: '🔧',
     path: '/metalurgica/inventario',
-    category: 'logistica',
+    grupo: 'marketing',
     roles: ['metalurgica', 'administracion'],
     accent: '#0891b2'
   },
@@ -604,7 +587,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Estado y ocupación de equipos',
     icon: '🖨️',
     path: '/impresoras',
-    category: 'logistica',
+    grupo: 'marketing',
     roles: ['taller-grafico', 'imprenta', 'administracion'],
     accent: '#67e8f9'
   },
@@ -614,7 +597,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Todo lo configurable de Rubia Motors en un solo lugar',
     icon: '⚙️',
     path: '/erp/admin/configuracion',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#10b981'
   },
@@ -624,7 +607,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Gestión de cuentas y roles del sistema',
     icon: '👥',
     path: '/usuarios',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#f43f5e'
   },
@@ -634,7 +617,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Quién abrió Rubia Motors, dispositivo, horario y pantallas visitadas',
     icon: '📡',
     path: '/admin/actividad-usuarios',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#fb7185',
     featured: true
@@ -645,7 +628,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Informes y métricas del tablero',
     icon: '📊',
     path: '/statistics',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#e11d48'
   },
@@ -655,7 +638,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Auditoría y restauración de fichas',
     icon: '🗑️',
     path: '/op-eliminadas',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#be123c'
   },
@@ -665,7 +648,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Guía actualizada de Rubia Motors con índice y búsqueda',
     icon: '📖',
     path: '/manual',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'all',
     accent: '#f59e0b',
     featured: true
@@ -676,7 +659,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Asistente inteligente con contexto del tablero',
     icon: '🤖',
     path: '#plotai',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'all',
     accent: '#a855f7',
     action: 'plotai',
@@ -688,7 +671,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Mensajería entre sectores',
     icon: '💬',
     path: '/chat',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'all',
     accent: '#818cf8'
   },
@@ -698,7 +681,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Comunicaciones y notificaciones',
     icon: '📧',
     path: '/mensajeria',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'all',
     accent: '#6366f1'
   },
@@ -708,7 +691,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Bases y procedimientos operativos',
     icon: '📚',
     path: '/protocolos-bases',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'all',
     accent: '#94a3b8'
   },
@@ -718,7 +701,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Resumen gerencial (admin.html)',
     icon: '📈',
     path: '/admin.html',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#f97316',
     openInNewTab: true
@@ -729,7 +712,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Exportar órdenes, historial y usuarios',
     icon: '💾',
     path: '#backup',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#34d399',
     action: 'backup'
@@ -740,7 +723,7 @@ const MODULOS: AdminModuleDef[] = [
     description: 'Exportar tablero Kanban a PDF',
     icon: '📑',
     path: '#pdf',
-    category: 'sistemas',
+    grupo: 'general',
     roles: 'admin',
     accent: '#fb7185',
     action: 'pdf'

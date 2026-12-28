@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createClient } from '@supabase/supabase-js'
+import { leerAreas } from '../_lib/areasUsuario'
 import {
   getSupabaseServerKey,
   getSupabaseServerUrl,
@@ -82,13 +83,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (errorSync) console.error('sync_usuario_notificacion:', errorSync.message)
 
   try {
+    const areas = await leerAreas(row.id)
     const token = signStaffJwt({ id: row.id, nombre: row.nombre, rol: row.rol })
     const paseBase = firmarPaseSupabase(row.id, verifyStaffJwt(token)!.exp)
     res.status(200).json({
       success: true,
       token,
       paseBase,
-      usuario: { id: row.id, nombre: row.nombre, rol: row.rol }
+      usuario: { id: row.id, nombre: row.nombre, rol: row.rol, areas }
     })
   } catch (e) {
     console.error('staff-login sign:', e)

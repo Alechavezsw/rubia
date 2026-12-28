@@ -1,3 +1,4 @@
+import { AREA_INICIAL, type AreaOrden } from './areas'
 import { diasEntre, hoy } from './logica'
 import type { EstadoOrden, ItemOrden, NovedadOrden, OrdenPublica, OrdenTaller, Recepcion } from './tipos'
 
@@ -167,14 +168,16 @@ export function siguienteNumeroOrden(existentes: Array<{ numero: string }>): str
 export const recepcionVacia = (): Recepcion => ({ combustible: null, danios: '', objetos: '' })
 
 export const ordenVacia = (): Omit<OrdenTaller, 'id' | 'numero' | 'codigo' | 'creado_en' | 'version'> => ({
-  estado: 'recibido', tipo: 'cliente', vehiculo_id: null, marca: '', modelo: '', anio: null, dominio: null, km: null,
+  area: AREA_INICIAL, estado: 'recibido', tipo: 'cliente', vehiculo_id: null, marca: '', modelo: '', anio: null, dominio: null, km: null,
   cliente_nombre: '', cliente_telefono: null, cliente_email: null, motivo: '', diagnostico: null, mecanico: null,
   fecha_turno: null, fecha_prometida: null, recepcion: recepcionVacia(), fotos: [], moneda: 'ARS', items: [], pagos: [],
   historial: [], notas: null, fecha_entrega: null
 })
 
-/** Trabajos frecuentes para cargar el presupuesto con un toque. */
-export const TRABAJOS_FRECUENTES: Array<Pick<ItemOrden, 'tipo' | 'descripcion'>> = [
+type Trabajo = Pick<ItemOrden, 'tipo' | 'descripcion'>
+const manoObra = (...x: string[]): Trabajo[] => x.map((descripcion) => ({ tipo: 'mano_obra', descripcion }))
+/** Trabajos frecuentes de cada área para cargar el presupuesto con un toque. */
+const MECANICA: Trabajo[] = [
   { tipo: 'mano_obra', descripcion: 'Service completo (aceite y filtros)' },
   { tipo: 'mano_obra', descripcion: 'Cambio de pastillas de freno' },
   { tipo: 'mano_obra', descripcion: 'Alineación y balanceo' },
@@ -186,5 +189,12 @@ export const TRABAJOS_FRECUENTES: Array<Pick<ItemOrden, 'tipo' | 'descripcion'>>
   { tipo: 'repuesto', descripcion: 'Filtro de aire' },
   { tipo: 'repuesto', descripcion: 'Pastillas de freno' }
 ]
+export const TRABAJOS_FRECUENTES: Record<AreaOrden, Trabajo[]> = {
+  mecanica: MECANICA,
+  'chapa-pintura': manoObra('Pintura de un paño', 'Reparación de paragolpes', 'Desabolladura', 'Cambio de óptica', 'Preparación y pintura completa'),
+  lavadero: manoObra('Lavado exterior', 'Lavado completo', 'Lavado de motor', 'Limpieza de tapizados'),
+  detailing: manoObra('Pulido', 'Tratamiento cerámico', 'Encerado', 'Restauración de ópticas', 'Limpieza profunda de interior'),
+  equipamiento: manoObra('Polarizado', 'Colocación de alarma', 'Instalación de audio', 'Sensores de estacionamiento', 'Cámara de retroceso', 'Colocación de enganche')
+}
 
 export const ETIQUETA_COMBUSTIBLE = ['Reserva', '1/4', '1/2', '3/4', 'Lleno'] as const

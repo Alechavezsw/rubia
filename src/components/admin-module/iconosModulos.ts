@@ -1,12 +1,13 @@
 import {
-  Activity, BarChart3, BookOpen, Bot, Calculator, Calendar, Car, ClipboardList, Clock, CreditCard, Database, FileDown, FileText, Globe, Handshake,
+  Activity, BarChart3, Droplets, PaintRoller, PlugZap, Sparkles, BookOpen, Bot, Calculator, Calendar, Car, ClipboardList, Clock, CreditCard, Database, FileDown, FileText, Globe, Handshake,
   KanbanSquare, Key, LayoutGrid, Mail, MessageCircle, Package, Receipt, Settings, ShoppingCart, Store, Trash2, Truck, UserCog, UserSearch, Users,
   Wallet, Wrench, type LucideIcon
 } from 'lucide-react'
 import type { AdminModuleDef } from './adminModuleCatalog'
 
 const ICONOS: Record<string, LucideIcon> = {
-  vehiculos: Car, operaciones: Key, 'consultas-web': MessageCircle, tasaciones: UserSearch, taller: Wrench, gestoria: ClipboardList,
+  vehiculos: Car, operaciones: Key, 'consultas-web': MessageCircle, tasaciones: UserSearch, taller: Wrench,
+  'taller-chapa-pintura': PaintRoller, 'taller-mecanica': Wrench, 'taller-lavadero': Droplets, 'taller-detailing': Sparkles, equipamiento: PlugZap, gestoria: ClipboardList,
   agenda: Calendar, financiacion: Calculator, 'web-publica': Globe, tablero: KanbanSquare, estadisticas: BarChart3, calendario: Calendar,
   'asesor-presupuestos': FileText, clientes: Users, ventas: Receipt, remitos: FileText, mostrador: Store, 'cuenta-corriente': CreditCard,
   'atencion-publico': Handshake, 'clientes-web': Globe, caja: Wallet, erp: Calculator, 'conciliacion-bancaria': CreditCard,

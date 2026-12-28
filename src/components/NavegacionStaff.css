@@ -49,7 +49,9 @@
 .menu-staff__cerrar:hover { background: var(--surface-muted); }
 .menu-staff__cuerpo { flex: 1; overflow-y: auto; padding: 0 24px 24px; }
 .menu-staff section { padding-top: 16px; }
-.menu-staff h2 { margin: 0 0 6px; color: var(--text-secondary); font: 700 15px/1.3 var(--font-display); }
+.menu-staff section + section { margin-top: 16px; border-top: 1px solid var(--surface-border); }
+.menu-staff h2 { margin: 0 0 6px; color: var(--text-primary); font: 700 18px/1.3 var(--font-display); }
+.menu-staff h3 { margin: 12px 0 2px; color: var(--text-secondary); font: 600 14px/1.3 var(--font-body); }
 .menu-staff ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .menu-staff li a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 9px; color: var(--text-primary); font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; }
 .menu-staff li a svg { flex: none; color: var(--brand); }

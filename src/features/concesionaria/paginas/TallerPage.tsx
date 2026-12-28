@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { AREAS_ORDEN, areasOrdenDe, esAreaOrden, ETIQUETA_AREA, type AreaOrden } from '../areas'
 import { borrar, guardar, pasar, useColeccion, useSesion } from '../almacen'
 import { formatoFecha, formatoMonto, hoy, linkWhatsApp, nombreVehiculo, nuevoId, sumarDias } from '../logica'
 import { puedeBorrar, puedeEscribir } from '../permisos'
@@ -37,11 +38,26 @@ function mensajeCliente(o: OrdenTaller): string {
   return `Hola ${nombre}, podés seguir el estado de tu ${auto} en el taller de Rubia Motors acá: ${link}`
 }
 
-export default function TallerPage() {
-  const { filas, cargando, error } = useColeccion('ordenes')
+/** Tablero de órdenes. El Taller se divide en áreas; Equipamiento es un departamento con el mismo sistema. */
+export default function TallerPage({ equipamiento = false }: { equipamiento?: boolean }) {
+  const { filas: todas, cargando, error } = useColeccion('ordenes')
   const { filas: vehiculos } = useColeccion('vehiculos')
   const sesion = useSesion()
   const [params, setParams] = useSearchParams()
+  const propias = areasOrdenDe(sesion).filter((a) => (a === 'equipamiento') === equipamiento)
+  const pedida = params.get('area')
+  const area = esAreaOrden(pedida) && propias.includes(pedida) ? pedida : ''
+  const filas = useMemo(() => todas.filter((o) => (area ? o.area === area : (o.area === 'equipamiento') === equipamiento)), [todas, area, equipamiento])
+  const ir = (x: { area?: string; id?: string }) => setParams({ ...(x.area ? { area: x.area } : {}), ...(x.id ? { id: x.id } : {}) })
+  const abrir = (id?: string) => ir({ area, id })
+  const barraAreas = useRef<HTMLDivElement>(null)
+  // En el celular los botones de área no entran: la barra se corre hasta el elegido.
+  useEffect(() => {
+    const barra = barraAreas.current
+    const elegido = barra?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (barra && elegido) barra.scrollLeft += elegido.getBoundingClientRect().left - barra.getBoundingClientRect().left - (barra.clientWidth - elegido.clientWidth) / 2
+  }, [area])
+  const nuevaEn = area || (propias.includes('mecanica') ? 'mecanica' : propias[0])
   const [texto, setTexto] = useState('')
   const [mecanico, setMecanico] = useState('')
   const [vista, setVista] = useState<'tablero' | 'historial'>('tablero')
@@ -53,9 +69,9 @@ export default function TallerPage() {
     const id = params.get('vehiculo')
     if (!id || !vehiculos.length) return
     const v = vehiculos.find((x) => x.id === id)
-    if (v) setEditando(desdeStock(v))
+    if (v) setEditando({ ...desdeStock(v), area: nuevaEn })
     setParams({}, { replace: true })
-  }, [params, vehiculos, setParams])
+  }, [params, vehiculos, setParams, nuevaEn])
 
   const mecanicos = useMemo(() => [...new Set(filas.map((o) => o.mecanico).filter((x): x is string => !!x))].sort(), [filas])
   const lista = useMemo(() => {
@@ -68,7 +84,7 @@ export default function TallerPage() {
     })
   }, [filas, texto, mecanico, filtroKpi])
   const historial = lista.filter((o) => !ordenActiva(o.estado))
-  const paginas = usePaginas(historial, undefined, `${texto}|${mecanico}|${filtroKpi}`)
+  const paginas = usePaginas(historial, undefined, `${texto}|${mecanico}|${filtroKpi}|${area}`)
 
   const activas = filas.filter((o) => ordenActiva(o.estado))
   const turnos = activas.filter((o) => o.estado === 'turno').length
@@ -78,12 +94,12 @@ export default function TallerPage() {
   const kpi = (clave: typeof filtroKpi, label: string, valor: number, nota?: string) => ({
     label, valor, nota, activo: filtroKpi === clave, onClick: () => { setFiltroKpi(filtroKpi === clave ? '' : clave); setVista('tablero') }
   })
-  const abierta = filas.find((o) => o.id === params.get('id'))
-  const escribe = puedeEscribir('ordenes', sesion.rol)
+  const abierta = todas.find((o) => o.id === params.get('id'))
+  const escribe = puedeEscribir('ordenes', sesion) && propias.length > 0
 
   return (
     <Pagina
-      titulo="Taller"
+      titulo={equipamiento ? 'Equipamiento' : area ? `Taller: ${ETIQUETA_AREA[area]}` : 'Taller'}
       error={error}
       acciones={
         <>
@@ -91,13 +107,22 @@ export default function TallerPage() {
           <button type="button" className="rm-btn" aria-pressed={vista === 'historial'} onClick={() => setVista(vista === 'tablero' ? 'historial' : 'tablero')}>
             {vista === 'tablero' ? 'Ver entregados' : 'Ver tablero'}
           </button>
-          {escribe && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando({ ...ordenVacia(), mecanico: null })}>Recibir vehículo</button>}
+          {escribe && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando({ ...ordenVacia(), area: nuevaEn })}>Recibir vehículo</button>}
         </>
       }
     >
+      {propias.length > 1 && (
+        <div ref={barraAreas} className="rm-areas" role="group" aria-label="Área del taller">
+          {(['', ...propias] as const).map((a) => (
+            <button key={a} type="button" aria-pressed={area === a} onClick={() => { ir({ area: a }); setMecanico('') }}>
+              {a ? ETIQUETA_AREA[a] : 'Todas'} <span>{todas.filter((o) => (a ? o.area === a : o.area !== 'equipamiento') && ordenActiva(o.estado)).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <Kpis
         datos={[
-          { label: 'En el taller', valor: activas.filter((o) => o.estado !== 'turno').length, nota: turnos === 1 ? '1 turno por venir' : `${turnos} turnos por venir` },
+          { label: equipamiento ? 'En equipamiento' : area ? `En ${ETIQUETA_AREA[area].toLowerCase()}` : 'En el taller', valor: activas.filter((o) => o.estado !== 'turno').length, nota: turnos === 1 ? '1 turno por venir' : `${turnos} turnos por venir` },
           kpi('presupuesto', 'Esperan aprobación', filas.filter((o) => o.estado === 'presupuesto').length, 'presupuestos enviados'),
           kpi('atrasadas', 'Atrasadas', filas.filter((o) => ordenAtrasada(o)).length, 'pasó la fecha prometida'),
           kpi('listo', 'Para retirar', filas.filter((o) => o.estado === 'listo').length, 'avisá al cliente'),
@@ -107,16 +132,16 @@ export default function TallerPage() {
       <div className="rm-filtros">
         <input type="search" aria-label="Buscar orden" placeholder="Buscar cliente, vehículo, dominio o número" value={texto} onChange={(e) => setTexto(e.target.value)} />
         {mecanicos.length > 0 && (
-          <select aria-label="Mecánico" value={mecanico} onChange={(e) => setMecanico(e.target.value)}>
-            <option value="">Todos los mecánicos</option>{mecanicos.map((m) => <option key={m}>{m}</option>)}
+          <select aria-label="Responsable" value={mecanico} onChange={(e) => setMecanico(e.target.value)}>
+            <option value="">Responsables</option>{mecanicos.map((m) => <option key={m}>{m}</option>)}
           </select>
         )}
       </div>
 
-      {cargando ? <Vacio>Cargando el taller…</Vacio> : vista === 'historial' ? (
+      {cargando ? <Vacio>Cargando las órdenes…</Vacio> : vista === 'historial' ? (
         <div className="rm-lista">
           {paginas.visibles.map((o) => (
-            <button key={o.id} type="button" className="rm-fila" onClick={() => setParams({ id: o.id })}>
+            <button key={o.id} type="button" className="rm-fila" onClick={() => abrir(o.id)}>
               <span><b>{o.marca} {o.modelo}</b><small>{o.numero} · {o.cliente_nombre}</small></span>
               <span>{o.motivo.slice(0, 80)}<small>{o.fecha_entrega ? `Entregado ${formatoFecha(o.fecha_entrega)}` : ''}</small></span>
               <span className="rm-num">{formatoMonto(cuentaOrden(o).total, o.moneda)}</span>
@@ -127,24 +152,24 @@ export default function TallerPage() {
           <Paginador paginas={paginas} nombre={['trabajo entregado', 'trabajos entregados']} />
         </div>
       ) : !activas.length && !filtroKpi && !texto ? (
-        <Vacio>El taller está vacío. Tocá «Recibir vehículo» para abrir la primera orden, o compartí la página para clientes para que pidan turno.</Vacio>
+        <Vacio>{equipamiento || area ? 'No hay vehículos en esta área. Tocá «Recibir vehículo» para abrir una orden.' : 'El taller está vacío. Tocá «Recibir vehículo» para abrir la primera orden, o compartí la página para clientes para que pidan turno.'}</Vacio>
       ) : (
         <div className="rm-tablero rm-tablero--taller">
           {COLUMNAS_TALLER.map((e) => {
             const col = lista.filter((o) => o.estado === e)
             if (!col.length && (e === 'repuestos' || e === 'control')) return null
             return (
-              <section key={e} className="rm-columna" data-estado={e}>
+              <section key={e} className="rm-columna" data-estado={e} data-vacia={!col.length || undefined}>
                 <h2>{ETIQUETA_ORDEN[e]} <span>{col.length}</span></h2>
-                {col.map((o) => <TarjetaOrden key={o.id} o={o} onAbrir={() => setParams({ id: o.id })} />)}
+                {col.map((o) => <TarjetaOrden key={o.id} o={o} conArea={!equipamiento && !area && propias.length > 1} onAbrir={() => abrir(o.id)} />)}
               </section>
             )
           })}
         </div>
       )}
-      {abierta && !editando && <Detalle o={abierta} onCerrar={() => setParams({})} onEditar={() => setEditando(abierta)} />}
+      {abierta && !editando && <Detalle o={abierta} onCerrar={() => abrir()} onEditar={() => setEditando(abierta)} />}
       {editando && (
-        <Edicion inicial={editando} vehiculos={vehiculos} mecanicos={mecanicos} onCerrar={() => setEditando(null)} onCreada={(id) => setParams({ id })} />
+        <Edicion inicial={editando} vehiculos={vehiculos} mecanicos={mecanicos} onCerrar={() => setEditando(null)} areas={propias} onCreada={(id, a) => ir({ area: area && a, id })} />
       )}
     </Pagina>
   )
@@ -157,13 +182,13 @@ function desdeStock(v: Vehiculo): Borrador {
   }
 }
 
-function TarjetaOrden({ o, onAbrir }: { o: OrdenTaller; onAbrir: () => void }) {
+function TarjetaOrden({ o, conArea, onAbrir }: { o: OrdenTaller; conArea: boolean; onAbrir: () => void }) {
   const c = cuentaOrden(o)
   const dias = diasEnTaller(o)
   const atrasada = ordenAtrasada(o)
   return (
     <button type="button" className="rm-tarjeta rm-ot" data-atrasada={atrasada} onClick={onAbrir}>
-      <small>{o.numero}{o.mecanico && ` · ${o.mecanico}`}</small>
+      <small>{[o.numero, conArea && ETIQUETA_AREA[o.area], o.mecanico].filter(Boolean).join(' · ')}</small>
       <b>{o.marca} {o.modelo}</b>
       <span>{[o.dominio, o.cliente_nombre].filter(Boolean).join(' · ')}</span>
       <small className="rm-ot-motivo">{o.motivo}</small>
@@ -190,7 +215,15 @@ function Detalle({ o, onCerrar, onEditar }: { o: OrdenTaller; onCerrar: () => vo
   const [copiado, setCopiado] = useState(false)
   const [foto, setFoto] = useState(0)
   const c = cuentaOrden(o)
-  const edita = puedeEscribir('ordenes', sesion.rol)
+  const edita = puedeEscribir('ordenes', sesion)
+  const cambiarArea = (area: AreaOrden) => {
+    const pierde = !areasOrdenDe(sesion).includes(area)
+    if (pierde && !window.confirm(`Al pasarla a ${ETIQUETA_AREA[area]} dejás de ver esta orden. ¿Seguir?`)) return
+    void correr(async () => {
+      await guardar('ordenes', { id: o.id, version: o.version, area }, sesion)
+      if (pierde) onCerrar()
+    })
+  }
   const siguientes = proximosEstadosOrden(o.estado).filter((e) => e !== 'cancelado')
   const [principal, ...otros] = siguientes
   const traba = principal && impedimentoOrden(o, principal)
@@ -234,12 +267,20 @@ function Detalle({ o, onCerrar, onEditar }: { o: OrdenTaller; onCerrar: () => vo
             <div className="rm-bloque"><h3>Qué pidió el cliente</h3><p>{o.motivo}</p></div>
             {o.diagnostico && <div className="rm-bloque"><h3>Diagnóstico</h3><p>{o.diagnostico}</p></div>}
             <dl className="rm-datos">
+              <dt>Área</dt>
+              <dd>
+                {edita && ordenActiva(o.estado) ? (
+                  <select className="rm-ot-area" aria-label="Área que tiene el vehículo" value={o.area} disabled={ocupado} onChange={(e) => cambiarArea(e.target.value as AreaOrden)}>
+                    {AREAS_ORDEN.map((a) => <option key={a} value={a}>{ETIQUETA_AREA[a]}</option>)}
+                  </select>
+                ) : ETIQUETA_AREA[o.area]}
+              </dd>
               <dt>Cliente</dt><dd>{o.cliente_nombre}</dd>
               {o.cliente_telefono && <><dt>Teléfono</dt><dd>{o.cliente_telefono}</dd></>}
               {o.dominio && <><dt>Dominio</dt><dd>{o.dominio}</dd></>}
               {o.anio && <><dt>Año</dt><dd>{o.anio}</dd></>}
               {o.km != null && <><dt>Km al ingresar</dt><dd>{o.km.toLocaleString('es-AR')}</dd></>}
-              {o.mecanico && <><dt>Mecánico</dt><dd>{o.mecanico}</dd></>}
+              {o.mecanico && <><dt>Responsable</dt><dd>{o.mecanico}</dd></>}
               <dt>Ingresó</dt><dd>{formatoFecha(o.creado_en.slice(0, 10))} ({diasEnTaller(o)} días)</dd>
               {o.fecha_prometida && <><dt>Prometido para</dt><dd>{formatoFecha(o.fecha_prometida)}{ordenAtrasada(o) && ' · atrasada'}</dd></>}
               {o.fecha_entrega && <><dt>Entregado</dt><dd>{formatoFecha(o.fecha_entrega)}</dd></>}
@@ -350,8 +391,8 @@ function Detalle({ o, onCerrar, onEditar }: { o: OrdenTaller; onCerrar: () => vo
   )
 }
 
-function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
-  inicial: Borrador; vehiculos: Vehiculo[]; mecanicos: string[]; onCerrar: () => void; onCreada: (id: string) => void
+function Edicion({ inicial, vehiculos, mecanicos, areas, onCerrar, onCreada }: {
+  inicial: Borrador; vehiculos: Vehiculo[]; mecanicos: string[]; areas: AreaOrden[]; onCerrar: () => void; onCreada: (id: string, area: AreaOrden) => void
 }) {
   const sesion = useSesion()
   const [o, setO] = useState(inicial)
@@ -367,7 +408,7 @@ function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
     if (o.items.some((i) => !i.descripcion.trim())) throw new Error('Hay un ítem del presupuesto sin descripción.')
     if (o.pagos.some((p) => !p.monto)) throw new Error('Hay un pago sin monto.')
     const r = await guardar('ordenes', o, sesion)
-    if (!inicial.id) onCreada(r.id)
+    if (!inicial.id) onCreada(r.id, r.area)
   }
 
   return (
@@ -382,7 +423,7 @@ function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
           <>
             {!inicial.id && (
               <div className="rm-checks">
-                <label className="rm-check"><input type="radio" name="tipo" checked={o.tipo === 'cliente'} onChange={() => poner({ ...ordenVacia(), tipo: 'cliente', estado: o.estado })} /> Vehículo de un cliente</label>
+                <label className="rm-check"><input type="radio" name="tipo" checked={o.tipo === 'cliente'} onChange={() => poner({ ...ordenVacia(), area: o.area, tipo: 'cliente', estado: o.estado })} /> Vehículo de un cliente</label>
                 <label className="rm-check"><input type="radio" name="tipo" checked={o.tipo === 'stock'} onChange={() => poner({ tipo: 'stock', cliente_nombre: 'Rubia Motors (stock)', motivo: o.motivo || 'Reacondicionamiento para la venta' })} /> Unidad del stock (reacondicionamiento)</label>
                 {o.tipo === 'cliente' && <label className="rm-check"><input type="checkbox" checked={o.estado === 'turno'} onChange={(e) => poner({ estado: e.target.checked ? 'turno' : 'recibido' })} /> Es un turno: el vehículo todavía no llegó</label>}
               </div>
@@ -391,7 +432,7 @@ function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
             {o.tipo === 'stock' && !inicial.id && (
               <label className="rm-campo rm-campo--ancho">
                 <span>Unidad del stock</span>
-                <select value={o.vehiculo_id ?? ''} onChange={(e) => { const v = stock.find((x) => x.id === e.target.value); if (v) setO({ ...desdeStock(v), motivo: o.motivo || desdeStock(v).motivo }) }}>
+                <select value={o.vehiculo_id ?? ''} onChange={(e) => { const v = stock.find((x) => x.id === e.target.value); if (v) setO({ ...desdeStock(v), area: o.area, motivo: o.motivo || desdeStock(v).motivo }) }}>
                   <option value="">Elegí la unidad</option>
                   {stock.map((v) => <option key={v.id} value={v.id}>{nombreVehiculo(v)}{v.dominio ? ` · ${v.dominio}` : ''}</option>)}
                 </select>
@@ -411,9 +452,10 @@ function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
               </>
             )}
             <h3>Trabajo</h3>
+            {!inicial.id && areas.length > 1 && <Opciones<AreaOrden> label="Área" valor={o.area} onCambio={(area) => poner({ area })} opciones={areas.map((id) => ({ id, label: ETIQUETA_AREA[id] }))} />}
             <Texto label="Qué pide el cliente" requerido filas={2} valor={o.motivo} onCambio={(motivo) => poner({ motivo })} />
             <Texto label="Diagnóstico (lo ve el cliente)" filas={2} valor={o.diagnostico} onCambio={(x) => poner({ diagnostico: x || null })} />
-            <Texto label="Mecánico" valor={o.mecanico} lista={mecanicos} onCambio={(x) => poner({ mecanico: x || null })} />
+            <Texto label="Responsable" valor={o.mecanico} lista={mecanicos} onCambio={(x) => poner({ mecanico: x || null })} />
             {o.estado === 'turno' && <Texto label="Día del turno" tipo="date" valor={o.fecha_turno} onCambio={(x) => poner({ fecha_turno: x || null })} />}
             <Texto label="Prometido para" tipo="date" valor={o.fecha_prometida} ayuda="El cliente ve esta fecha" onCambio={(x) => poner({ fecha_prometida: x || null })} />
             {!inicial.id && !o.fecha_prometida && (
@@ -452,7 +494,7 @@ function Edicion({ inicial, vehiculos, mecanicos, onCerrar, onCreada }: {
               ))}
               <div className="rm-ot-rapidos">
                 <button type="button" className="rm-btn rm-btn--chico" onClick={() => agregarItem()}>Agregar ítem</button>
-                {TRABAJOS_FRECUENTES.filter((t) => !o.items.some((i) => i.descripcion === t.descripcion)).slice(0, 6).map((t) => (
+                {TRABAJOS_FRECUENTES[o.area].filter((t) => !o.items.some((i) => i.descripcion === t.descripcion)).slice(0, 6).map((t) => (
                   <button key={t.descripcion} type="button" className="rm-btn rm-btn--chico rm-ot-sugerido" onClick={() => agregarItem(t)}>+ {t.descripcion}</button>
                 ))}
               </div>

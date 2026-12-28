@@ -11,7 +11,7 @@ const ESTADOS: Record<EstadoTramite, string> = { pendiente: 'Sin empezar', en_cu
 
 export default function GestoriaPage() {
   const { filas, cargando, error } = useColeccion('tramites')
-  const { rol } = useSesion()
+  const sesion = useSesion()
   const [params, setParams] = useSearchParams()
   const [estado, setEstado] = useState<EstadoTramite | '' | 'vence'>('')
   const [nuevo, setNuevo] = useState(false)
@@ -22,7 +22,7 @@ export default function GestoriaPage() {
   const actual = filas.find((t) => t.id === params.get('id'))
   const paginas = usePaginas(lista, undefined, estado)
   return (
-    <Pagina titulo="Gestoría" error={error} acciones={puedeEscribir('tramites', rol) && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setNuevo(true)}>Nuevo trámite</button>}>
+    <Pagina titulo="Gestoría" error={error} acciones={puedeEscribir('tramites', sesion) && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setNuevo(true)}>Nuevo trámite</button>}>
       <Kpis
         datos={[
           ...aOpciones(ESTADOS).map(({ id, label }) => ({ label, valor: filas.filter((t) => t.estado === id).length, activo: estado === id, onClick: () => setEstado(estado === id ? '' : id) })),

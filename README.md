@@ -33,7 +33,20 @@ Sin base de datos, los módulos de la concesionaria usan el catálogo de ejemplo
 | `/agenda` | Pruebas de manejo, entregas y turnos |
 | `/web` | Catálogo público, favoritos, consulta y "Vendé tu auto" |
 
-El código está en `src/features/concesionaria/`. Las reglas (`tipos.ts`, `logica.ts` y `permisos.ts`) tienen una copia idéntica en `api/_lib/concesionaria/`: al cambiar una hay que copiarla. Una prueba lo controla.
+El código está en `src/features/concesionaria/`. Las reglas (`areas.ts`, `tipos.ts`, `logica.ts`, `taller.ts` y `permisos.ts`) tienen una copia idéntica en `api/_lib/concesionaria/`: al cambiar una hay que copiarla. Una prueba lo controla.
+
+## Agregar un auto con revisión 3D
+
+«Agregar auto» (arriba en Inicio y en Vehículos) abre un auto 3D con cinco vistas (por fuera, interior, mecánica, motor y electricidad): se tocan las partes, se marcan para revisar o reparar y al guardar se abre una orden por área. El código está en `src/features/concesionaria/ingreso/`: `revision.ts` tiene las partes, sus fallas y el área que las resuelve; `carroceria.ts` calcula la geometría del auto, su interior, la mecánica y la electricidad, `motor3d.ts` la del motor (no hay archivos de modelo; una prueba controla que cada parte se pueda tocar) y `auto3d.ts` maneja la escena. Una parte nueva va en `revision.ts` y necesita su pieza en `carroceria.ts` o `motor3d.ts`.
+
+## Departamentos y áreas
+
+- **Comercial:** Ventas, Marketing, Documentación
+- **Administración:** Contable, Recursos Humanos, Compras
+- **Taller** (`/taller`): Chapa y pintura, Mecánica, Lavadero, Detailing
+- **Equipamiento** (`/equipamiento`): accesorios, con el mismo sistema de órdenes
+
+Se definen en `areas.ts`; qué áreas usan cada pantalla, en `src/utils/accesoAreas.ts`. En `/usuarios` se asignan áreas a cada persona: sin áreas vale solo el rol. El servidor controla las áreas en la concesionaria y las órdenes; en el resto del ERP se cortan las pantallas y la base sigue controlando por rol. Necesita `supabase/010_areas.sql`.
 
 ## Conectar la base de datos
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { borrarDemo, MODO_DEMO, useSesion } from './almacen'
+import { rutaPermitida } from '../../utils/accesoAreas'
 import { puedeLeer } from './permisos'
 import type { Coleccion } from './tipos'
 import './concesionaria.css'
@@ -12,6 +13,7 @@ const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
   { ruta: '/consultas', label: 'Consultas', col: 'consultas' },
   { ruta: '/tasaciones', label: 'Tasaciones', col: 'tasaciones' },
   { ruta: '/taller', label: 'Taller', col: 'ordenes' },
+  { ruta: '/equipamiento', label: 'Equipamiento', col: 'ordenes' },
   { ruta: '/gestoria', label: 'Gestoría', col: 'tramites' },
   { ruta: '/agenda', label: 'Agenda', col: 'agenda' },
   // La calculadora no guarda nada: la ve quien puede ver las operaciones.
@@ -19,7 +21,7 @@ const SECCIONES: Array<{ ruta: string; label: string; col: Coleccion }> = [
 ]
 
 export function Pagina({ titulo, acciones, error, children }: { titulo: string; acciones?: ReactNode; error?: string; children: ReactNode }) {
-  const { rol } = useSesion()
+  const sesion = useSesion()
   const nav = useRef<HTMLElement>(null)
   // En el celular las secciones no entran: la barra se corre hasta la actual.
   useEffect(() => {
@@ -29,7 +31,7 @@ export function Pagina({ titulo, acciones, error, children }: { titulo: string; 
   return (
     <div className="rm-pagina">
       <nav ref={nav} className="rm-nav" aria-label="Concesionaria">
-        {SECCIONES.filter((s) => puedeLeer(s.col, rol)).map((s) => (
+        {SECCIONES.filter((s) => puedeLeer(s.col, sesion) && rutaPermitida(sesion, s.ruta)).map((s) => (
           <NavLink key={s.ruta} to={s.ruta} className="rm-nav-item">
             {s.label}
           </NavLink>
@@ -81,7 +83,7 @@ export function Kpis({ datos }: { datos: Array<{ label: string; valor: ReactNode
 }
 
 /** Diálogo nativo: foco atrapado, Esc y fondo los maneja el navegador. */
-export function Dialogo({ titulo, onCerrar, ancho, children }: { titulo: string; onCerrar: () => void; ancho?: boolean; children: ReactNode }) {
+export function Dialogo({ titulo, onCerrar, ancho, clase, children }: { titulo: string; onCerrar: () => void; ancho?: boolean; clase?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const d = ref.current
@@ -90,7 +92,7 @@ export function Dialogo({ titulo, onCerrar, ancho, children }: { titulo: string;
   return (
     <dialog
       ref={ref}
-      className={`rm-dialogo${ancho ? ' rm-dialogo--ancho' : ''}`}
+      className={`rm-dialogo${ancho ? ' rm-dialogo--ancho' : ''}${clase ? ` ${clase}` : ''}`}
       aria-label={titulo}
       onCancel={(e) => {
         // «cancel» de un selector de archivos burbujea hasta acá: solo interesa el del propio diálogo.

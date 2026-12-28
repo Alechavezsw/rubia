@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { aPublico, esVisibleEnWeb, nombreVehiculo, nuevoId, resolverPaso, siguienteNumero, vehiculoVacio } from './logica'
-import { prepararGuardado, puedeBorrar, puedeVerCostos, sinCostos } from './permisos'
+import { AREA_INICIAL, type AreaId } from './areas'
+import { prepararGuardado, puedeBorrar, puedeLeer, puedeVerCostos, puedeVerOrden, sinCostos } from './permisos'
 import { aPublicoOrden, nuevoCodigo, ordenVacia, pasarOrden, responderPresupuesto, siguienteNumeroOrden } from './taller'
 import type {
   Coleccion, Colecciones, Consulta, EntregaPublica, EstadoOperacion, EstadoOrden, Operacion, OrdenPublica, OrdenTaller, Tasacion, Vehiculo,
@@ -50,7 +51,11 @@ async function catalogoInicial(): Promise<Vehiculo[]> {
 
 async function leerDemo<C extends Coleccion>(col: C): Promise<Colecciones[C][]> {
   const guardado = localStorage.getItem(CLAVE(col))
-  if (guardado) return JSON.parse(guardado)
+  if (guardado) {
+    const filas = JSON.parse(guardado)
+    // Órdenes guardadas antes de que existieran las áreas.
+    return col === 'ordenes' ? filas.map((o: OrdenTaller) => ({ ...o, area: o.area ?? AREA_INICIAL })) : filas
+  }
   if (col !== 'vehiculos') return []
   const inicial = await catalogoInicial()
   escribirDemo('vehiculos', inicial)
@@ -91,12 +96,14 @@ const API = '/api/concesionaria'
 
 const avisar = () => window.dispatchEvent(new Event(EVENTO))
 
-export type Sesion = { rol: string; quien: string }
+export type Sesion = { rol: string; quien: string; areas?: AreaId[] }
 
 // ---------- Operaciones sobre los datos ----------
 export async function leer<C extends Coleccion>(col: C, s: Sesion): Promise<Colecciones[C][]> {
   if (!MODO_DEMO) return (await pedir<{ filas: Colecciones[C][] }>(`${API}?col=${col}`)).filas
+  if (!puedeLeer(col, s)) throw new Error('Tu usuario no puede ver esto.')
   const filas = await leerDemo(col)
+  if (col === 'ordenes') return (filas as OrdenTaller[]).filter((o) => puedeVerOrden(o, s)) as Colecciones[C][]
   return col === 'vehiculos' && !puedeVerCostos(s.rol) ? ((filas as Vehiculo[]).map(sinCostos) as Colecciones[C][]) : filas
 }
 
@@ -169,6 +176,7 @@ export async function pasar(id: string, destino: EstadoOrden, s: Sesion): Promis
     const filas = await leerDemo('ordenes')
     const o = filas.find((x) => x.id === id)
     if (!o) throw new Error('Esa orden ya no existe.')
+    if (!puedeVerOrden(o, s)) throw new Error('Esa orden es de otra área.')
     out = { ...pasarOrden(o, destino, s.quien), version: o.version + 1 }
     escribirDemo('ordenes', filas.map((x) => (x.id === id ? out : x)))
   }
@@ -193,21 +201,22 @@ export async function subirFoto(archivo: File): Promise<string> {
 // ---------- Hooks ----------
 export function useSesion(): Sesion {
   const { usuario, nombreVisible } = useAuth()
-  return { rol: usuario?.rol ?? '', quien: nombreVisible || usuario?.nombre || 'Equipo' }
+  return { rol: usuario?.rol ?? '', quien: nombreVisible || usuario?.nombre || 'Equipo', areas: usuario?.areas }
 }
 
 export function useColeccion<C extends Coleccion>(col: C, activo = true) {
-  const { rol, quien } = useSesion()
+  const { rol, quien, areas } = useSesion()
+  const claveAreas = areas?.join() ?? ''
   const [estado, setEstado] = useState<{ filas: Colecciones[C][]; cargando: boolean; error: string }>({ filas: [], cargando: true, error: '' })
   const recargar = useCallback(async () => {
     if (!activo) return
     try {
-      const filas = await leer(col, { rol, quien })
+      const filas = await leer(col, { rol, quien, areas: claveAreas ? (claveAreas.split(',') as AreaId[]) : undefined })
       setEstado({ filas, cargando: false, error: '' })
     } catch (e) {
       setEstado((x) => ({ ...x, cargando: false, error: (e as Error).message }))
     }
-  }, [col, rol, quien, activo])
+  }, [col, rol, quien, claveAreas, activo])
   useEffect(() => {
     void recargar()
     const otraPestania = (e: StorageEvent) => e.key === CLAVE(col) && void recargar()

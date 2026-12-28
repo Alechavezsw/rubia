@@ -869,7 +869,7 @@ button:not(:disabled):active {
   color: #fff;
 }
 
-:root[data-tema='dia'] .rm-pagina .rm-btn--pri {
+:root[data-tema='dia'] :is(.rm-pagina, .rm-dialogo) .rm-btn--pri {
   background: linear-gradient(135deg, #3a4f9f, #243064 60%, #1a2450);
   color: #fff;
   border-color: rgba(36, 48, 100, 0.4);

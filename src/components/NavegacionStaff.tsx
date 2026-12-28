@@ -3,10 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { House, LayoutGrid, LogOut, Search, X } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { Dialogo } from '../features/concesionaria/web/piezas'
+import { inicioPorArea } from '../utils/accesoAreas'
 import { adminStaffHomeRoute } from '../utils/adminStaffHome'
-import {
-  ADMIN_MODULE_CATALOG, CATEGORY_META, canUserAccessModule, resolveModuleNavigatePath, type AdminModuleCategory
-} from './admin-module/adminModuleCatalog'
+import { ADMIN_MODULE_CATALOG, canUserAccessModule, resolveModuleNavigatePath } from './admin-module/adminModuleCatalog'
+import { agruparModulos } from './admin-module/gruposModulos'
 import { abreAparte, iconoModulo } from './admin-module/iconosModulos'
 import TemaToggle from './TemaToggle'
 import './NavegacionStaff.css'
@@ -23,7 +23,8 @@ const FIJOS: Array<{ id: string; label: string; rutas: string[] }> = [
   { id: 'caja', label: 'Caja', rutas: ['/caja'] },
   { id: 'erp', label: 'Contable', rutas: ['/erp'] },
   { id: 'compras', label: 'Compras', rutas: ['/compras'] },
-  { id: 'rrhh', label: 'RRHH', rutas: ['/rrhh'] }
+  { id: 'rrhh', label: 'RRHH', rutas: ['/rrhh'] },
+  { id: 'equipamiento', label: 'Equipar', rutas: ['/equipamiento'] }
 ]
 
 const SIN_NAVEGACION = ['/app-campo', '/operario-externo']
@@ -41,7 +42,7 @@ export default function NavegacionStaff({ onLogout }: { onLogout: () => void }) 
 
   if (!usuario || isOperarioExterno || SIN_NAVEGACION.some((r) => dentroDe(pathname, r))) return null
 
-  const inicio = adminStaffHomeRoute(usuario.rol) ?? '/'
+  const inicio = adminStaffHomeRoute(usuario.rol) ?? inicioPorArea(usuario) ?? '/'
   const fijos = FIJOS.flatMap((f) => {
     const m = modulos.find((x) => x.id === f.id)
     return m ? [{ ...f, ruta: resolveModuleNavigatePath(m), Icono: iconoModulo(f.id) }] : []
@@ -86,19 +87,26 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
   nombre: string; modulos: typeof ADMIN_MODULE_CATALOG; onCerrar: () => void; onLogout: () => void
 }) {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const [texto, setTexto] = useState('')
   const palabras = sinAcentos(texto).split(/\s+/).filter(Boolean)
-  const lista = modulos.filter((m) => {
-    const pajar = sinAcentos(`${m.title} ${m.description} ${CATEGORY_META[m.category].label}`)
-    return palabras.every((p) => pajar.includes(p))
-  })
-  const categorias = (Object.keys(CATEGORY_META) as AdminModuleCategory[])
-    .map((c) => ({ c, items: lista.filter((m) => m.category === c) }))
-    .filter((g) => g.items.length)
+  const grupos = agruparModulos(modulos)
+    .map((g) => ({
+      ...g,
+      subgrupos: g.subgrupos
+        .map((s) => ({
+          ...s,
+          items: s.items.filter((m) => {
+            const pajar = sinAcentos(`${m.title} ${m.description} ${g.titulo} ${s.titulo ?? ''}`)
+            return palabras.every((p) => pajar.includes(p))
+          })
+        }))
+        .filter((s) => s.items.length)
+    }))
+    .filter((g) => g.subgrupos.length)
   const buscar = (e: FormEvent) => {
     e.preventDefault()
-    const m = palabras.length ? lista[0] : undefined
+    const m = palabras.length ? grupos[0]?.subgrupos[0].items[0] : undefined
     if (!m) return
     if (abreAparte(m)) window.open(m.path, '_blank', 'noopener,noreferrer')
     else navigate(resolveModuleNavigatePath(m))
@@ -114,11 +122,14 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
         <button type="button" className="menu-staff__cerrar" aria-label="Cerrar" onClick={onCerrar}><X size={24} aria-hidden="true" /></button>
       </header>
       <div className="menu-staff__cuerpo">
-        {categorias.map(({ c, items }) => (
-          <section key={c}>
-            <h2>{CATEGORY_META[c].label}</h2>
+        {grupos.map((g) => (
+          <section key={g.id}>
+            <h2>{g.titulo}</h2>
+            {g.subgrupos.map((s) => (
+            <div key={s.id}>
+            {s.titulo && <h3>{s.titulo}</h3>}
             <ul>
-              {items.map((m) => {
+              {s.items.map((m) => {
                 const Icono = iconoModulo(m.id)
                 const nuevo = abreAparte(m)
                 const ruta = nuevo ? m.path : resolveModuleNavigatePath(m)
@@ -126,7 +137,7 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
                   <li key={m.id}>
                     <Link
                       to={ruta} reloadDocument={nuevo} target={nuevo ? '_blank' : undefined} rel={nuevo ? 'noreferrer' : undefined}
-                      title={m.description} aria-current={pathname === ruta ? 'page' : undefined} onClick={onCerrar}
+                      title={m.description} aria-current={(ruta.includes('?') ? pathname + search : pathname) === ruta ? 'page' : undefined} onClick={onCerrar}
                     >
                       <Icono size={20} aria-hidden="true" />{m.title}
                     </Link>
@@ -134,9 +145,11 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
                 )
               })}
             </ul>
+            </div>
+            ))}
           </section>
         ))}
-        {!categorias.length && <p>No hay ningún módulo con ese nombre.</p>}
+        {!grupos.length && <p>No hay ningún módulo con ese nombre.</p>}
       </div>
       <footer>
         <b>{nombre}</b>

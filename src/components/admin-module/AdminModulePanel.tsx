@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, CircleCheck, RefreshCw } from 'lucide-react'
+import { ArrowRight, CircleCheck, Plus, RefreshCw } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import { useColeccion } from '../../features/concesionaria/almacen'
+import BotonAgregarAuto from '../../features/concesionaria/ingreso/BotonAgregarAuto'
 import { ETIQUETA_OPERACION, formatoFecha, formatoMonto, hoy, nombreVehiculo, sumarDias } from '../../features/concesionaria/logica'
 import type { EstadoOperacion, TipoEvento } from '../../features/concesionaria/tipos'
-import {
-  ADMIN_MODULE_CATALOG, CATEGORY_META, canUserAccessModule, resolveModuleNavigatePath, type AdminModuleCategory, type AdminModuleDef
-} from './adminModuleCatalog'
+import { ADMIN_MODULE_CATALOG, canUserAccessModule, resolveModuleNavigatePath, type AdminModuleDef } from './adminModuleCatalog'
 import AdminPanelUtilBar from './AdminPanelUtilBar'
+import { agruparModulos } from './gruposModulos'
 import { abreAparte, iconoModulo } from './iconosModulos'
 import { enTaller, pendientesInicio, proximasCitas, type KpisTablero } from './pendientes'
 import './AdminModulePanel.css'
@@ -76,10 +76,7 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
     { label: 'autos en el taller', valor: cifra(ordenes, enTaller(ordenes.filas)), ruta: '/taller' }
   ]
 
-  const modulos = ADMIN_MODULE_CATALOG.filter((m) => canUserAccessModule(usuario, m))
-  const grupos = (Object.keys(CATEGORY_META) as AdminModuleCategory[])
-    .map((c) => ({ c, items: modulos.filter((m) => m.category === c) }))
-    .filter((g) => g.items.length)
+  const grupos = agruparModulos(ADMIN_MODULE_CATALOG.filter((m) => canUserAccessModule(usuario, m)))
   const acciones: Partial<Record<NonNullable<AdminModuleDef['action']>, { hacer?: () => void; ocupado?: boolean }>> = {
     plotai: { hacer: onPlotAI },
     backup: { hacer: onBackup, ocupado: backupLoading },
@@ -93,6 +90,11 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
 
   return (
     <main className="ini">
+      <BotonAgregarAuto className="ini-agregar">
+        <Plus size={26} aria-hidden="true" />
+        <span><b>Agregar auto</b><small>Revisalo en 3D y mandalo al taller</small></span>
+        <ArrowRight size={22} aria-hidden="true" />
+      </BotonAgregarAuto>
       <header className="ini-portada">
         {portada && (
           <button type="button" className="ini-foto" onClick={() => navigate(`/vehiculos?id=${encodeURIComponent(portada.id)}`)}>
@@ -190,13 +192,16 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
       )}
 
       <section className="ini-seccion">
-        <h2>Todos los módulos</h2>
+        <h2>Departamentos</h2>
         <div className="ini-modulos">
-          {grupos.map(({ c, items }) => (
-            <div key={c}>
-              <h3>{CATEGORY_META[c].label}</h3>
+          {grupos.map((g) => (
+            <div key={g.id}>
+              <h3>{g.titulo}</h3>
+              {g.subgrupos.map((s) => (
+              <div key={s.id}>
+              {s.titulo && <h4>{s.titulo}</h4>}
               <ul>
-                {items.map((m) => {
+                {s.items.map((m) => {
                   const Icono = iconoModulo(m.id)
                   const accion = m.action && acciones[m.action]
                   const aparte = abreAparte(m)
@@ -215,6 +220,8 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
                   )
                 })}
               </ul>
+              </div>
+              ))}
             </div>
           ))}
         </div>

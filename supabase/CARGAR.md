@@ -21,6 +21,8 @@ Aplicar cada archivo como una migración, en este orden y sin cambiar su conteni
 8. `supabase/006_cierre_publico.sql`
 9. `supabase/007_avisos_en_vivo.sql`
 10. `supabase/008_correcciones_ventas.sql`
+11. `supabase/009_taller.sql`
+12. `supabase/010_areas.sql`
 
 Los archivos `…_vuelta_atras.sql` no se cargan: sirven para deshacer el del mismo número.
 

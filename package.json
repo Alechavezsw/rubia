@@ -30,7 +30,7 @@
     "migrate:postulantes:db": "node scripts/importar-postulantes-anon.mjs",
     "migrate:postulantes:cvs": "node scripts/subir-cvs-legacy.mjs",
     "manual:pdf:espejo": "node scripts/print-manual-espejo-pdf.mjs",
-    "test:concesionaria": "npx tsx --test src/features/concesionaria/logica.node.test.ts src/features/concesionaria/financiacion.node.test.ts src/features/concesionaria/taller.node.test.ts src/components/admin-module/pendientes.node.test.ts",
+    "test:concesionaria": "npx tsx --test src/features/concesionaria/logica.node.test.ts src/features/concesionaria/financiacion.node.test.ts src/features/concesionaria/taller.node.test.ts src/features/concesionaria/areas.node.test.ts src/features/concesionaria/ingreso/revision.node.test.ts src/features/concesionaria/ingreso/modelo.node.test.ts src/components/admin-module/pendientes.node.test.ts",
     "test:caja": "npx tsx --test src/features/control-cajas/cajaOperativa.node.test.ts src/features/control-cajas/cajaLogica.node.test.ts src/features/control-cajas/ingresosAcumulados.node.test.ts src/features/control-cajas/calendarioCajasGrid.node.test.ts src/utils/devolucionVentaLogica.node.test.ts src/features/control-cajas/fondoInicial.node.test.ts",
     "test:facturacion": "npx tsx --test src/utils/afipFacturaUi.node.test.ts src/utils/facturaVigenteVenta.node.test.ts src/utils/certificadoAfip.node.test.ts src/utils/disenoPdfFactura.node.test.ts src/utils/pdfFactura.node.test.ts src/utils/compartirFactura.node.test.ts src/utils/facturaAfipPdf.node.test.ts src/utils/facturaAfipPdfLayout.node.test.ts src/utils/codigoBarrasAfip.node.test.ts src/utils/unidadPrecio.node.test.ts api/_lib/afip/mapFactura.node.test.ts api/_lib/afip/fechas.node.test.ts api/_lib/afip/client.node.test.ts api/_lib/afip/certificado.node.test.ts api/_lib/afip/pdf.node.test.ts api/_lib/afip/pdfCoherencia.node.test.ts api/_lib/afip/pdfHtml.node.test.ts",
     "test:kpis": "npx tsx --test api/_lib/clasificacion/reglas.node.test.ts api/_lib/clasificacion/clasificar.node.test.ts",
@@ -44,7 +44,7 @@
     "test:copiar": "npx tsx --test src/features/copiar/plantillasCopia.node.test.ts",
     "afip:cert-prod": "node --env-file=.env.local scripts/afip-create-cert-prod.mjs",
     "test:publico": "node scripts/probar-acceso-publico.mjs",
-    "test:acceso": "npx tsx --test src/routes/accesoPantallas.node.test.ts api/_lib/supabasePase.node.test.ts api/_lib/ingresoEndpoints.node.test.ts",
+    "test:acceso": "npx tsx --test src/routes/accesoPantallas.node.test.ts api/_lib/supabasePase.node.test.ts api/_lib/ingresoEndpoints.node.test.ts api/_lib/areasServidor.node.test.ts",
     "clave:firma": "node scripts/clave-firma.mjs",
     "db:aplicar": "node scripts/aplicar-base.mjs",
     "usuario:crear": "node scripts/crear-usuario.mjs"

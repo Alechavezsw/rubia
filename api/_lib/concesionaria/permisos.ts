@@ -1,3 +1,4 @@
+import { AREA_INICIAL, AREAS_ORDEN, areasOrdenDe, enAlgunaArea, esAreaOrden, ETIQUETA_AREA, limitadoPorArea, type AreaId, type Quien } from './areas'
 import { cuenta, formatoMonto } from './logica'
 import type { Coleccion, Colecciones, NovedadOrden, Operacion, OrdenTaller, Vehiculo } from './tipos'
 
@@ -27,9 +28,26 @@ const ESCRIBEN: Record<Coleccion, string[] | 'todos'> = {
   ordenes: TALLER
 }
 
-const tiene = (lista: string[] | 'todos', rol: string) => !EXTERNOS.includes(rol) && (lista === 'todos' || lista.includes(rol))
-export const puedeLeer = (col: Coleccion, rol: string): boolean => tiene(LEEN[col], rol)
-export const puedeEscribir = (col: Coleccion, rol: string): boolean => tiene(ESCRIBEN[col], rol)
+/** Áreas que usan cada dato. Se suma al rol: a quien tiene áreas asignadas, lo de otras áreas no se le muestra. */
+const AREAS_DE: Record<Coleccion, readonly AreaId[]> = {
+  // El stock también lo usan las órdenes de reacondicionamiento.
+  vehiculos: ['ventas', 'marketing', 'documentacion', ...AREAS_ORDEN],
+  agenda: ['ventas', 'documentacion'],
+  operaciones: ['ventas', 'documentacion'],
+  tramites: ['ventas', 'documentacion'],
+  tasaciones: ['ventas'],
+  consultas: ['ventas', 'marketing'],
+  ordenes: AREAS_ORDEN
+}
+
+function tiene(lista: string[] | 'todos', col: Coleccion, q: Quien): boolean {
+  if (EXTERNOS.includes(q.rol) || !enAlgunaArea(q, AREAS_DE[col])) return false
+  // Tener asignada un área del taller o Equipamiento alcanza para trabajar con sus órdenes.
+  return lista === 'todos' || lista.includes(q.rol) || (col === 'ordenes' && limitadoPorArea(q))
+}
+export const puedeLeer = (col: Coleccion, q: Quien): boolean => tiene(LEEN[col], col, q)
+export const puedeEscribir = (col: Coleccion, q: Quien): boolean => tiene(ESCRIBEN[col], col, q)
+export const puedeVerOrden = (o: Pick<OrdenTaller, 'area'>, q: Quien): boolean => puedeLeer('ordenes', q) && areasOrdenDe(q).includes(o.area)
 export const puedeBorrar = (rol: string): boolean => rol === 'gerencia' || rol === 'administracion'
 export const puedeVerCostos = puedeBorrar
 
@@ -60,7 +78,7 @@ const COLUMNAS: { [C in Coleccion]: ReadonlyArray<keyof Colecciones[C]> } = {
   ],
   agenda: ['tipo', 'estado', 'fecha', 'hora', 'vehiculo_id', 'vehiculo_desc', 'cliente', 'telefono', 'responsable', 'notas'],
   ordenes: [
-    'estado', 'tipo', 'vehiculo_id', 'marca', 'modelo', 'anio', 'dominio', 'km', 'cliente_nombre', 'cliente_telefono', 'cliente_email',
+    'area', 'estado', 'tipo', 'vehiculo_id', 'marca', 'modelo', 'anio', 'dominio', 'km', 'cliente_nombre', 'cliente_telefono', 'cliente_email',
     'motivo', 'diagnostico', 'mecanico', 'fecha_turno', 'fecha_prometida', 'recepcion', 'fotos', 'moneda', 'items', 'pagos', 'notas'
   ]
 }
@@ -85,9 +103,9 @@ export function prepararGuardado<C extends Coleccion>(
   col: C,
   anterior: Colecciones[C] | null,
   nuevo: Partial<Colecciones[C]>,
-  ctx: { rol: string; quien: string; ahora?: Date }
+  ctx: Quien & { quien: string; ahora?: Date }
 ): Partial<Colecciones[C]> {
-  if (!puedeEscribir(col, ctx.rol)) throw new Error('Tu usuario no puede modificar esto.')
+  if (!puedeEscribir(col, ctx)) throw new Error('Tu usuario no puede modificar esto.')
   const out: Record<string, unknown> = {}
   for (const k of COLUMNAS[col]) if (k in nuevo) out[k as string] = nuevo[k]
 
@@ -140,12 +158,15 @@ function prepararOrden(
   anterior: OrdenTaller | null,
   nuevo: Partial<OrdenTaller> & { novedad?: unknown },
   out: Record<string, unknown>,
-  ctx: { quien: string; ahora?: Date }
+  ctx: Quien & { quien: string; ahora?: Date }
 ) {
+  if (anterior && !puedeVerOrden(anterior, ctx)) throw new Error('Esa orden es de otra área.')
+  if ('area' in out && !esAreaOrden(out.area)) throw new Error('Elegí el área.')
   const fecha = (ctx.ahora ?? new Date()).toISOString()
   const historial: NovedadOrden[] = [...(anterior?.historial ?? [])]
   if (anterior) {
     delete out.estado
+    if (out.area === anterior.area) delete out.area
     if (!['turno', 'recibido', 'diagnostico', 'presupuesto', 'reparacion', 'repuestos', 'control', 'listo'].includes(anterior.estado))
       for (const k of Object.keys(out)) if (!['notas', 'fotos'].includes(k)) delete out[k]
     if (anterior.estado !== 'presupuesto' && anterior.estado !== 'diagnostico' && out.items) {
@@ -159,7 +180,12 @@ function prepararOrden(
       const ahora = suma(out.pagos as OrdenTaller['pagos'])
       if (antes !== ahora) historial.push({ fecha, quien: ctx.quien, texto: `Cobrado: ${formatoMonto(antes, anterior.moneda)} → ${formatoMonto(ahora, anterior.moneda)}`, publico: false })
     }
+    if (out.area)
+      historial.push({ fecha, quien: ctx.quien, texto: `Pasó de ${ETIQUETA_AREA[anterior.area]} a ${ETIQUETA_AREA[out.area as OrdenTaller['area']]}.`, publico: false })
   } else {
+    const area = (out.area ??= AREA_INICIAL) as OrdenTaller['area']
+    // Abrir una orden es en un área propia; después se puede pasar a cualquiera.
+    if (!puedeVerOrden({ area }, ctx)) throw new Error(`No tenés asignada el área ${ETIQUETA_AREA[area]}.`)
     out.estado = out.estado === 'turno' ? 'turno' : 'recibido'
     historial.push({ fecha, quien: ctx.quien, texto: out.estado === 'turno' ? 'Turno agendado.' : 'Recibimos tu vehículo y está en la fila del taller.', publico: true })
   }

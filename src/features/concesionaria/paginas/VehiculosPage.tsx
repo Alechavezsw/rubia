@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { rutaPermitida } from '../../../utils/accesoAreas'
 import { borrar, guardar, useColeccion, useSesion } from '../almacen'
 import {
   alertasVehiculo, DIAS_STOCK_QUIETO, diasEnStock, diasEntre, ETIQUETA_ORIGEN, ETIQUETA_VEHICULO, filtrarVehiculos, formatoFecha,
   formatoMonto, hoy, margen, nivelStock, nombreVehiculo, nuevoId, TIPOS_VEHICULO, totalGastos, vehiculoVacio, type FiltroVehiculos
 } from '../logica'
 import { puedeBorrar, puedeEscribir, puedeVerCostos } from '../permisos'
+import BotonAgregarAuto from '../ingreso/BotonAgregarAuto'
 import SelectorFotos from '../SelectorFotos'
 import type { Condicion, EstadoVehiculo, Moneda, Origen, Vehiculo } from '../tipos'
 import { aOpciones, Chip, Dialogo, Formulario, Kpis, Numero, Opciones, Pagina, Paginador, Porcentaje, Texto, useAccion, usePaginas, Vacio } from '../ui'
@@ -51,8 +53,11 @@ export default function VehiculosPage() {
     <Pagina
       titulo="Vehículos"
       error={error}
-      acciones={puedeEscribir('vehiculos', sesion.rol) && (
-        <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando({ ...vehiculoVacio() })}>Ingresar vehículo</button>
+      acciones={puedeEscribir('vehiculos', sesion) && (
+        <>
+          <button type="button" className="rm-btn" onClick={() => setEditando({ ...vehiculoVacio() })}>Cargar sin revisión</button>
+          <BotonAgregarAuto className="rm-btn rm-btn--pri">Agregar auto</BotonAgregarAuto>
+        </>
       )}
     >
       <Kpis
@@ -128,10 +133,10 @@ function Ficha({ v, onCerrar, onEditar }: { v: Vehiculo; onCerrar: () => void; o
   const navigate = useNavigate()
   const [foto, setFoto] = useState(0)
   const { correr, ocupado, error } = useAccion()
-  const { filas: operaciones } = useColeccion('operaciones', puedeEscribir('operaciones', sesion.rol))
+  const { filas: operaciones } = useColeccion('operaciones', puedeEscribir('operaciones', sesion))
   const suyas = operaciones.filter((o) => o.vehiculo_id === v.id)
   const m = margen(v, v.precio)
-  const edita = puedeEscribir('vehiculos', sesion.rol)
+  const edita = puedeEscribir('vehiculos', sesion)
   const datos: Array<[string, string | number | null | false]> = [
     ['Condición', v.condicion === '0km' ? '0 km' : 'Usado'], ['Origen', ETIQUETA_ORIGEN[v.origen]], ['Año', v.anio],
     ['Kilómetros', v.km == null ? null : v.km.toLocaleString('es-AR')], ['Dominio', v.dominio], ['Tipo', v.tipo], ['Color', v.color],
@@ -158,11 +163,11 @@ function Ficha({ v, onCerrar, onEditar }: { v: Vehiculo; onCerrar: () => void; o
           {alertasVehiculo(v).map((a) => <p key={a} className="rm-aviso">{a}</p>)}
           {error && <p className="rm-error" role="alert">{error}</p>}
           <div className="rm-botonera">
-            {puedeEscribir('operaciones', sesion.rol) && (v.estado === 'disponible' || v.origen === 'catalogo') && (
+            {puedeEscribir('operaciones', sesion) && (v.estado === 'disponible' || v.origen === 'catalogo') && (
               <button type="button" className="rm-btn rm-btn--pri" onClick={() => navigate(`/operaciones?vehiculo=${encodeURIComponent(v.id)}`)}>Nueva operación</button>
             )}
             <button type="button" className="rm-btn" onClick={() => navigate(`/agenda?vehiculo=${encodeURIComponent(v.id)}`)}>Agendar prueba</button>
-            {puedeEscribir('ordenes', sesion.rol) && v.origen !== 'catalogo' && v.estado !== 'vendido' && v.estado !== 'baja' && (
+            {puedeEscribir('ordenes', sesion) && rutaPermitida(sesion, '/taller') && v.origen !== 'catalogo' && v.estado !== 'vendido' && v.estado !== 'baja' && (
               <button type="button" className="rm-btn" onClick={() => navigate(`/taller?vehiculo=${encodeURIComponent(v.id)}`)}>Mandar al taller</button>
             )}
             {edita && <button type="button" className="rm-btn" onClick={onEditar}>Editar</button>}

@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode
 } from 'react'
+import type { AreaId } from '../features/concesionaria/areas'
 import { isOperarioExternoRol, operarioExternoHomeRoute } from '../features/work-pool/workPoolOperarioExterno'
 import { esUsuarioCajaOperativa } from '../utils/ventasCajaScope'
 import {
@@ -30,6 +31,8 @@ export type Usuario = {
   nombre: string
   /** Nombre y apellido del legajo para mostrar en toda la app. */
   nombreVisible?: string
+  /** Áreas asignadas. Vacío: sin límite por área, vale solo el rol. */
+  areas?: AreaId[]
   rol:
     | 'administracion'
     | 'gerencia'

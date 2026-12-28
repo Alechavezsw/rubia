@@ -32,7 +32,7 @@ describe('imprenta incluye mostrador', () => {
       description: 'test',
       icon: 'x',
       path: '/mostrador/dashboard',
-      category: 'ventas',
+      grupo: 'ventas',
       roles: ['mostrador', 'caja'],
       accent: '#000'
     }
@@ -68,7 +68,7 @@ describe('taller gráfico incluye mostrador', () => {
       description: 'test',
       icon: 'x',
       path: '/mostrador/dashboard',
-      category: 'ventas',
+      grupo: 'ventas',
       roles: ['mostrador', 'caja'],
       accent: '#000'
     }

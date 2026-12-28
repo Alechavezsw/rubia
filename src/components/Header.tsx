@@ -5,7 +5,8 @@ import { buildHeaderQuickNavItems, type HeaderQuickNavItem } from '../utils/head
 import { usePhoneBoardLayout } from '../hooks/usePhoneBoardLayout'
 import { HeaderNavGlyph, glyphMetaForNavId } from './HeaderNavGlyph'
 import type { ActivityEvent, TeamMember } from '../types/board'
-import { useAuth } from '../hooks/useAuth'
+import { useAuth, type Usuario } from '../hooks/useAuth'
+import { rutaPermitida } from '../utils/accesoAreas'
 import { canVerActividadesOperarios } from '../features/work-pool/workPoolOperarioNotas'
 import { useCampoSectorMode } from '../hooks/useCampoSectorMode'
 import { useDmMensajeriaUnread } from '../hooks/useDmMensajeriaUnread'
@@ -22,6 +23,14 @@ import TemaToggle from './TemaToggle'
 import { VENTAS } from '../utils/ventasRoutes'
 import { CLIENTES_DASHBOARD } from '../utils/clientesRoutes'
 import './Header.css'
+
+/** Botones que navegan por función: su dirección, para saber de qué área son. */
+const RUTA_DE_ITEM: Record<string, string> = {
+  'dashboard-mostrador': '/mostrador', 'dashboard-caja': '/caja', 'dashboard-compras': '/compras', 'dashboard-rrhh': '/rrhh',
+  'dashboard-dt': '/asesor-presupuestos', 'dashboard-erp': '/erp', 'dashboard-stats': '/statistics', 'portal-web': '/clientes-web', calendario: '/calendario'
+}
+const itemPermitido = (usuario: Usuario | null, item: HeaderQuickNavItem) =>
+  !!usuario && rutaPermitida(usuario, item.href ?? RUTA_DE_ITEM[item.id] ?? '/')
 
 type HeaderProps = {
   teamMembers: TeamMember[]
@@ -138,7 +147,7 @@ const Header = ({
       onOpenPermisos,
       onSolicitarProductos
     })
-    return items.map((item) => ({
+    return items.filter((item) => itemPermitido(usuario, item)).map((item) => ({
       ...item,
       badge: quickNavBadges[item.id] ?? item.badge ?? 0
     }))
@@ -292,7 +301,7 @@ const Header = ({
     push({ id: 'mis-recibos', label: 'Mis recibos', icon: '🧾', href: '/mis-recibos' })
     push({ id: 'manual', label: 'Manual', icon: '📖', href: '/manual' })
     push({ id: 'mis-pedidos', label: 'Mis pedidos', icon: '📋', href: '/mis-pedidos' })
-    return extras.filter(moduloVisible)
+    return extras.filter((item) => moduloVisible(item) && itemPermitido(usuario, item))
   }, [
     quickNavIds,
     onNavigateToMensajeria,

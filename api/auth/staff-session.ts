@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { leerAreas } from '../_lib/areasUsuario'
 import {
   getBearerToken,
   beginCorsRequest,
@@ -33,12 +34,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return
   }
 
+  let areas: Awaited<ReturnType<typeof leerAreas>>
+  try {
+    areas = await leerAreas(payload.sub)
+  } catch (e) {
+    // Con 503 el navegador conserva la sesión y las áreas que ya tenía.
+    console.error('staff-session áreas:', (e as Error).message)
+    res.status(503).json({ error: 'No se pudieron leer las áreas' })
+    return
+  }
+
   res.status(200).json({
     success: true,
     usuario: {
       id: payload.sub,
       nombre: payload.nombre,
-      rol: payload.rol
+      rol: payload.rol,
+      areas
     },
     paseBase: firmarPaseSupabase(payload.sub, payload.exp),
     exp: payload.exp

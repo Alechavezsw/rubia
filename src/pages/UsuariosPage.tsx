@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { UsuarioRecord, UserRole } from '../types/api'
+import { AREAS, DEPARTAMENTOS, ETIQUETA_AREA, type AreaId } from '../features/concesionaria/areas'
 import apiService from '../services/api'
+import { guardarAreasUsuario, leerAreasUsuarios } from '../services/areasUsuariosApi'
 import { useAuth } from '../hooks/useAuth'
 import { nombreVisibleDesdeRecord } from '../utils/usuarioDisplayName'
 import './UsuariosPage.css'
@@ -38,6 +40,9 @@ const UsuariosPage = () => {
   const [success, setSuccess] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
   const [updatingRolId, setUpdatingRolId] = useState<number | null>(null)
+  const [areasPorUsuario, setAreasPorUsuario] = useState<Record<number, AreaId[]> | null>(null)
+  const [errorAreas, setErrorAreas] = useState<string | null>(null)
+  const [guardandoAreasId, setGuardandoAreasId] = useState<number | null>(null)
 
   useEffect(() => {
     if (!loading && !isAdmin) {
@@ -51,9 +56,36 @@ const UsuariosPage = () => {
     }
   }, [isAdmin])
 
+  const loadAreas = async () => {
+    try {
+      setAreasPorUsuario(await leerAreasUsuarios())
+      setErrorAreas(null)
+    } catch (err) {
+      setErrorAreas((err as Error).message)
+    }
+  }
+
+  const handleToggleArea = async (target: UsuarioRecord, area: AreaId) => {
+    const antes = areasPorUsuario?.[target.id] ?? []
+    const ahora = AREAS.filter((a) => (a === area ? !antes.includes(a) : antes.includes(a)))
+    if (antes.length && !ahora.length && !window.confirm(`Sin áreas, ${nombreVisibleDesdeRecord(target)} va a ver todo lo que su rol permite. ¿Seguir?`)) return
+    setError(null)
+    setSuccess(null)
+    setGuardandoAreasId(target.id)
+    try {
+      const areas = await guardarAreasUsuario(target.id, ahora)
+      setAreasPorUsuario((x) => ({ ...x, [target.id]: areas }))
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setGuardandoAreasId(null)
+    }
+  }
+
   const loadUsuarios = async () => {
     setLoadingUsuarios(true)
     setError(null)
+    void loadAreas()
     try {
       const response = await apiService.getUsuarios()
       if (response.success && response.data) {
@@ -315,6 +347,10 @@ const UsuariosPage = () => {
 
         <div className="usuarios-list">
           <h2>Usuarios del Sistema ({usuarios.length})</h2>
+          <p className="usuarios-areas-ayuda">
+            El rol define qué puede hacer cada persona; las áreas, qué parte de la empresa ve. Sin áreas asignadas ve todo lo que su rol permite.
+            {errorAreas && <strong role="alert"> No se pueden asignar áreas: {errorAreas}</strong>}
+          </p>
           
           {loadingUsuarios ? (
             <div className="loading-state">
@@ -357,6 +393,24 @@ const UsuariosPage = () => {
                       </div>
                     </div>
                   </div>
+                  {usuario.rol === 'gerencia' || usuario.rol === 'administracion' ? (
+                    <p className="usuario-areas-todo">Ve todos los departamentos.</p>
+                  ) : areasPorUsuario && (
+                    <details className="usuario-areas">
+                      <summary>Áreas: {areasPorUsuario[usuario.id]?.map((a) => ETIQUETA_AREA[a]).join(', ') || 'sin límite'}</summary>
+                      {DEPARTAMENTOS.map((d) => (
+                        <fieldset key={d.id} disabled={guardandoAreasId !== null}>
+                          <legend>{d.label}</legend>
+                          {d.areas.map((a) => (
+                            <label key={a.id}>
+                              <input type="checkbox" checked={areasPorUsuario[usuario.id]?.includes(a.id) ?? false} onChange={() => void handleToggleArea(usuario, a.id)} />
+                              {a.label}
+                            </label>
+                          ))}
+                        </fieldset>
+                      ))}
+                    </details>
+                  )}
                   <div className="usuario-id">
                     <span className="id-label">ID:</span>
                     <span className="id-value">{usuario.id}</span>

@@ -22,12 +22,19 @@ export function pendientesInicio(d: DatosInicio, k: KpisTablero | undefined, hoy
       ruta: conFicha && !resto ? `${ruta}?id=${encodeURIComponent(filas[0].id)}` : ruta
     })
   }
+  /** Taller y Equipamiento tienen cada uno su tablero. */
+  const ordenes = (id: string, filtro: (o: DatosInicio['ordenes'][number]) => boolean, uno: (donde: string) => string, varios: (donde: string) => string, urgente = false) => {
+    const detalle = (o: DatosInicio['ordenes'][number]) => `${auto(o)}, de ${o.cliente_nombre || 'stock'}`
+    const filas = d.ordenes.filter(filtro)
+    agregar(id, filas.filter((o) => o.area !== 'equipamiento'), uno('taller'), varios('taller'), detalle, '/taller', urgente)
+    agregar(`${id}-equipamiento`, filas.filter((o) => o.area === 'equipamiento'), uno('equipamiento'), varios('equipamiento'), detalle, '/equipamiento', urgente)
+  }
   const auto = (o: { marca: string; modelo: string }) => `${o.marca} ${o.modelo}`.trim()
 
   agregar('reservas', d.operaciones.filter((o) => o.estado === 'reservada' && !!o.reserva_vence && dia(o.reserva_vence) < hoyISO),
     'reserva vencida', 'reservas vencidas', (o) => `${o.cliente_nombre}, ${o.vehiculo_desc}`, '/operaciones', true)
-  agregar('ordenes', d.ordenes.filter((o) => ordenAtrasada(o, hoyISO)),
-    'auto atrasado en el taller', 'autos atrasados en el taller', (o) => `${auto(o)}, de ${o.cliente_nombre || 'stock'}`, '/taller', true)
+  const en = (donde: string) => (donde === 'taller' ? 'el taller' : donde)
+  ordenes('ordenes', (o) => ordenAtrasada(o, hoyISO), (x) => `auto atrasado en ${en(x)}`, (x) => `autos atrasados en ${en(x)}`, true)
   agregar('tramites', d.tramites.filter((t) => t.estado !== 'listo' && (t.estado === 'observado' || (!!t.vence && dia(t.vence) < hoyISO))),
     'trámite vencido u observado', 'trámites vencidos u observados', (t) => t.vehiculo_desc, '/gestoria', true)
   agregar('citas', d.agenda.filter((e) => e.estado === 'pendiente' && dia(e.fecha) < hoyISO),
@@ -39,10 +46,8 @@ export function pendientesInicio(d: DatosInicio, k: KpisTablero | undefined, hoy
     'interesado para volver a llamar', 'interesados para volver a llamar', (c) => c.nombre, '/consultas')
   agregar('tasaciones', d.tasaciones.filter((t) => t.estado === 'nueva'),
     'usado para tasar', 'usados para tasar', (t) => `${auto(t)}, de ${t.nombre}`, '/tasaciones')
-  agregar('turnos', d.ordenes.filter((o) => o.estado === 'turno'),
-    'turno de taller para confirmar', 'turnos de taller para confirmar', (o) => `${o.cliente_nombre}, ${auto(o)}`, '/taller')
-  agregar('listos', d.ordenes.filter((o) => o.estado === 'listo'),
-    'auto listo para entregar', 'autos listos para entregar', (o) => `${auto(o)}, de ${o.cliente_nombre || 'stock'}`, '/taller')
+  ordenes('turnos', (o) => o.estado === 'turno', (x) => `turno de ${x} para confirmar`, (x) => `turnos de ${x} para confirmar`)
+  ordenes('listos', (o) => o.estado === 'listo', (x) => `auto de ${x} listo para entregar`, (x) => `autos de ${x} listos para entregar`)
   if (k?.urgentes) out.push({ id: 'urgentes', cantidad: k.urgentes, urgente: false, texto: k.urgentes === 1 ? 'ficha con prioridad alta' : 'fichas con prioridad alta', detalle: 'En el tablero de preparación', ruta: '/tablero' })
   if (k?.pedidosPendientes) out.push({ id: 'pedidos', cantidad: k.pedidosPendientes, urgente: false, texto: k.pedidosPendientes === 1 ? 'pedido de compra pendiente' : 'pedidos de compra pendientes', detalle: 'En Compras', ruta: '/compras/pedidos' })
   const enVenta = d.vehiculos.filter((v) => v.estado !== 'vendido' && v.estado !== 'baja')
@@ -59,5 +64,6 @@ export const proximasCitas = (agenda: DatosInicio['agenda'], hoyISO = hoy()): Da
     .filter((e) => e.estado === 'pendiente' && dia(e.fecha) >= hoyISO)
     .sort((a, b) => `${dia(a.fecha)} ${a.hora}`.localeCompare(`${dia(b.fecha)} ${b.hora}`))
 
+/** Cuenta autos, no órdenes: una unidad del stock puede tener una por área. */
 export const enTaller = (ordenes: DatosInicio['ordenes']): number =>
-  ordenes.filter((o) => ordenActiva(o.estado) && o.estado !== 'turno').length
+  new Set(ordenes.filter((o) => o.area !== 'equipamiento' && ordenActiva(o.estado) && o.estado !== 'turno').map((o) => o.vehiculo_id ?? o.id)).size

@@ -1,15 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { leerAreas } from './_lib/areasUsuario'
 import { getAgentSupabase } from './_lib/claude/supabase'
+import { areasOrdenDe, limitadoPorArea, type AreaId, type Quien } from './_lib/concesionaria/areas'
 import { resolverPaso } from './_lib/concesionaria/logica'
 import { pasarOrden } from './_lib/concesionaria/taller'
-import { prepararGuardado, puedeBorrar, puedeEscribir, puedeLeer, puedeVerCostos, sinCostos } from './_lib/concesionaria/permisos'
+import { prepararGuardado, puedeBorrar, puedeEscribir, puedeLeer, puedeVerCostos, puedeVerOrden, sinCostos } from './_lib/concesionaria/permisos'
 import type { Coleccion, EstadoOperacion, EstadoOrden, Operacion, OrdenTaller, Vehiculo } from './_lib/concesionaria/tipos'
 import { beginCorsRequest } from './_lib/security'
 import { requireStaffSession } from './_lib/staffAuth'
 
 /**
  * Datos de la concesionaria para el equipo (JWT de staff). Las tablas rm_* no tienen políticas públicas:
- * solo las toca este endpoint con service role, después de validar rol, columnas y versión.
+ * solo las toca este endpoint con service role, después de validar rol, áreas, columnas y versión.
  * - GET  ?col=vehiculos
  * - POST { accion: guardar, col, fila } | { accion: borrar, col, id } | { accion: avanzar, id, destino } | { accion: foto, dato }
  *        | { accion: pasar, id, destino } (estado de una orden de taller)
@@ -49,12 +51,14 @@ async function unaFila<T>(col: Coleccion, id: unknown): Promise<T> {
   return data as T
 }
 
-async function listar(col: Coleccion) {
+type Contexto = Quien & { quien: string; areas: AreaId[] }
+
+async function listar(col: Coleccion, ctx: Contexto) {
   const filas: unknown[] = []
   for (let desde = 0; ; desde += PAGINA) {
-    const { data, error } = await getAgentSupabase()
-      .from(TABLAS[col])
-      .select('*')
+    let pedido = getAgentSupabase().from(TABLAS[col]).select('*')
+    if (col === 'ordenes' && limitadoPorArea(ctx)) pedido = pedido.in('area', areasOrdenDe(ctx))
+    const { data, error } = await pedido
       .order('creado_en', { ascending: false })
       .order('id')
       .range(desde, desde + PAGINA - 1)
@@ -64,7 +68,7 @@ async function listar(col: Coleccion) {
   }
 }
 
-async function guardar(col: Coleccion, fila: Record<string, unknown>, ctx: { rol: string; quien: string }) {
+async function guardar(col: Coleccion, fila: Record<string, unknown>, ctx: Contexto) {
   const sb = getAgentSupabase()
   const anterior = fila.id ? await unaFila<{ id: string; version: number }>(col, fila.id) : null
   let datos: Record<string, unknown>
@@ -146,11 +150,12 @@ async function avanzar(id: unknown, destino: EstadoOperacion, quien: string): Pr
 }
 
 /** Estado de una orden de taller: valida el paso y deja la novedad para el cliente. */
-async function pasar(id: unknown, destino: EstadoOrden, quien: string): Promise<OrdenTaller> {
+async function pasar(id: unknown, destino: EstadoOrden, ctx: Contexto): Promise<OrdenTaller> {
   const o = await unaFila<OrdenTaller>('ordenes', id)
+  if (!puedeVerOrden(o, ctx)) throw new Rechazo('Esa orden es de otra área.', 403)
   let nueva: OrdenTaller
   try {
-    nueva = pasarOrden(o, destino, quien)
+    nueva = pasarOrden(o, destino, ctx.quien)
   } catch (e) {
     throw new Rechazo((e as Error).message, 409)
   }
@@ -183,15 +188,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (beginCorsRequest(req, res)) return
   const sesion = requireStaffSession(req, res)
   if (!sesion) return
-  const ctx = { rol: sesion.rol, quien: sesion.nombre }
   try {
+    const ctx: Contexto = { rol: sesion.rol, quien: sesion.nombre, areas: await leerAreas(sesion.sub) }
     const cuerpo = (req.body ?? {}) as Record<string, unknown>
     const col = (req.method === 'GET' ? req.query.col : cuerpo.col) as Coleccion
     const conocida = Object.hasOwn(TABLAS, String(col))
 
     if (req.method === 'GET') {
-      if (!conocida || !puedeLeer(col, ctx.rol)) throw new Rechazo('Tu usuario no puede ver esto.', 403)
-      const filas = await listar(col)
+      if (!conocida || !puedeLeer(col, ctx)) throw new Rechazo('Tu usuario no puede ver esto.', 403)
+      const filas = await listar(col, ctx)
       return res.status(200).json({ filas: col === 'vehiculos' && !puedeVerCostos(ctx.rol) ? (filas as Vehiculo[]).map(sinCostos) : filas })
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' })
@@ -203,13 +208,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(200).json({ fila: col === 'vehiculos' && !puedeVerCostos(ctx.rol) ? sinCostos(fila as Vehiculo) : fila })
       }
       case 'avanzar':
-        if (!puedeEscribir('operaciones', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
+        if (!puedeEscribir('operaciones', ctx)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
         return res.status(200).json({ fila: await avanzar(cuerpo.id, cuerpo.destino as EstadoOperacion, ctx.quien) })
       case 'pasar':
-        if (!puedeEscribir('ordenes', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
-        return res.status(200).json({ fila: await pasar(cuerpo.id, cuerpo.destino as EstadoOrden, ctx.quien) })
+        if (!puedeEscribir('ordenes', ctx)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
+        return res.status(200).json({ fila: await pasar(cuerpo.id, cuerpo.destino as EstadoOrden, ctx) })
       case 'foto':
-        if (!puedeEscribir('vehiculos', ctx.rol) && !puedeEscribir('ordenes', ctx.rol)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
+        if (!puedeEscribir('vehiculos', ctx) && !puedeEscribir('ordenes', ctx)) throw new Rechazo('Tu usuario no puede modificar esto.', 403)
         return res.status(200).json({ url: await subirFoto(cuerpo.dato) })
       case 'borrar': {
         if (!conocida || !puedeBorrar(ctx.rol)) throw new Rechazo('Solo administración o gerencia pueden borrar.', 403)

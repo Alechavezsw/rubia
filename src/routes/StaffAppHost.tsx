@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense, startTransition } from 'react'
 import { flushSync } from 'react-dom'
 import { Routes, Route, useNavigate, Navigate, useParams, useLocation } from 'react-router-dom'
+import ControlAreas from '../components/ControlAreas'
 import NavegacionStaff from '../components/NavegacionStaff'
 import OperarioExternoGate from '../features/work-pool/OperarioExternoGate'
 import OperarioExternoHomeRedirect from '../features/work-pool/OperarioExternoHomeRedirect'
@@ -1090,6 +1091,7 @@ function AppRoutes({
           </div>
         }
       >
+      <ControlAreas>
       <Routes>
       <Route
         path="/tablero"
@@ -1660,7 +1662,8 @@ function AppRoutes({
       <Route path="/gestoria" element={<GestoriaPage />} />
       <Route path="/agenda" element={<AgendaPage />} />
       <Route path="/financiacion" element={<FinanciacionPage />} />
-      <Route path="/taller" element={<TallerPage />} />
+      <Route path="/taller" element={<TallerPage key="taller" />} />
+      <Route path="/equipamiento" element={<TallerPage key="equipamiento" equipamiento />} />
       {/* Rutas de Gestión de Flota */}
       <Route
         path="/flota"
@@ -1833,6 +1836,7 @@ function AppRoutes({
         }
       />
     </Routes>
+    </ControlAreas>
     </Suspense>
     <Suspense fallback={null}>
       <AgenteContextualButton />

@@ -7,6 +7,7 @@ import { loadEnv, type Plugin, type ViteDevServer } from 'vite'
  * agentes Claude. Solo desarrollo: no afecta el build.
  */
 const LOCAL_ROUTES: Record<string, string> = {
+  '/api/admin/usuarios-areas': '/api/admin/usuarios-areas.ts',
   '/api/agents/chat': '/api/agents/chat.ts',
   '/api/agents/confirm': '/api/agents/confirm.ts',
   '/api/agents/uso': '/api/agents/uso.ts',

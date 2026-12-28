@@ -1,0 +1,93 @@
+/* Alta de un auto con el modelo 3D. La escena es azul noche en los dos temas; el panel usa las variables del sistema. */
+.rm-dialogo.ing { --ing-revisar: #ffb020; --ing-reparar: #ff3b3b; width: min(1240px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-height: none; overflow: hidden; }
+.ing-cuerpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); min-height: 0; }
+.ing-escena { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: radial-gradient(ellipse 70% 55% at 50% 58%, #3b51a4 0, #223062 45%, #121a3a 100%); }
+.ing-escena canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ing-escena[data-sin3d] canvas { visibility: hidden; }
+.ing-aviso { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; color: #dfe5fa; text-align: center; }
+.ing-capas, .ing-siluetas, .ing-marcha { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: rgb(10 15 36 / .62); }
+.ing-capas { position: absolute; top: 14px; left: 14px; }
+.ing-abajo { position: absolute; bottom: 14px; left: 50%; display: flex; gap: 10px; width: max-content; translate: -50% 0; }
+.ing-capas button, .ing-siluetas button, .ing-marcha button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: #dfe5fa; font: 600 14px/1 var(--font-body); cursor: pointer; }
+.ing-marcha button { display: inline-flex; align-items: center; gap: 7px; }
+.ing-abrir { width: 100%; min-height: 46px !important; margin-top: 10px; }
+.ing-capas button[aria-pressed='true'], .ing-siluetas button[aria-pressed='true'], .ing-marcha button[aria-pressed='true'] { background: #fff; color: #1b2550; }
+.ing-escena button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ing-pista { position: absolute; left: 50%; bottom: 74px; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 9px 14px; border-radius: 10px; background: rgb(10 15 36 / .62); color: #fff; font-size: 14px; line-height: 1.3; translate: -50% 0; pointer-events: none; }
+.ing-pista svg { flex: none; }
+
+.ing-panel { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; }
+.ing-parte { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: 18px 20px 16px; border-bottom: 1px solid var(--surface-border); background: var(--surface); }
+.ing-parte h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-size: 19px; line-height: 1.2; }
+.ing-parte h3 small { flex: none; color: var(--text-secondary); font: 500 13px/1.2 var(--font-body); }
+.ing-parte p { margin: 6px 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.4; }
+.ing-estados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.ing-estados button { min-height: 46px; border: 1px solid var(--surface-border); border-radius: 10px; background: var(--surface-card); color: var(--text-primary); font: 700 15px/1 var(--font-body); cursor: pointer; }
+.ing-estados [aria-pressed='true'][data-estado='bien'] { border-color: #2b8a3e; background: #2b8a3e; color: #fff; }
+.ing-estados [aria-pressed='true'][data-estado='revisar'] { border-color: var(--ing-revisar); background: var(--ing-revisar); color: #2a1a00; }
+.ing-estados [aria-pressed='true'][data-estado='reparar'] { border-color: #c92a2a; background: #c92a2a; color: #fff; }
+.ing-fallas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ing-fallas button { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 13px; border: 1px solid var(--surface-border); border-radius: 10px; background: none; color: var(--text-primary); font: 500 14px/1 var(--font-body); cursor: pointer; }
+.ing-fallas [aria-pressed='true'] { border-color: var(--brand); background: var(--brand); color: #fff; }
+
+.ing-grupo { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
+.ing-grupo legend { padding: 0 0 4px; color: var(--text-secondary); font: 700 14px/1.3 var(--font-body); }
+.ing-fila { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 10px; border: 0; border-top: 1px solid var(--surface-border); background: none; color: var(--text-primary); font: 500 16px/1.25 var(--font-body); text-align: left; cursor: pointer; }
+.ing-fila:hover { background: var(--surface-muted); }
+.ing-fila[aria-current] { background: var(--surface-muted); box-shadow: inset 3px 0 0 var(--brand); }
+.ing-fila i { display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--text-muted); border-radius: 6px; }
+.ing-fila[data-estado='revisar'] i { border-color: var(--ing-revisar); background: var(--ing-revisar); color: #2a1a00; }
+.ing-fila[data-estado='reparar'] i { border-color: #c92a2a; background: #c92a2a; color: #fff; }
+.ing-fila span { display: grid; gap: 2px; min-width: 0; }
+.ing-fila small { color: var(--text-secondary); font-size: 13px; }
+.ing-fila b { font-size: 14px; font-weight: 700; }
+
+.ing-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 18px; }
+.ing-datos :is(input, select) { min-width: 0; width: 100%; }
+.ing-datos input[type='checkbox'] { width: 20px; }
+.ing-colores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ing-colores button { width: 40px; height: 40px; padding: 0; border: 2px solid var(--surface-border); border-radius: 50%; background: var(--muestra); cursor: pointer; }
+.ing-colores [aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--brand); }
+.ing-resumen { padding: 12px 16px; border: 1px solid var(--surface-border); border-radius: 12px; background: var(--surface-card); }
+.ing-resumen ul { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+.ing-resumen p, .ing-nota { margin: 8px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.4; }
+
+.ing-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--surface-border); }
+.ing-pie .rm-btn { min-height: 46px; padding-inline: 20px; font-size: 15px; }
+.ing-cuenta { color: var(--text-secondary); font-size: 15px; line-height: 1.2; }
+.ing-cuenta b { color: var(--text-primary); font: 800 22px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ing-error { margin: 0 20px 12px; }
+.ing-fin { padding: 32px 4px; }
+.ing-fin > svg { color: #2f9e44; }
+.ing-fin h3 { margin: 12px 0 0; font-size: 22px; line-height: 1.2; }
+.ing-fin p { margin: 10px 0 0; color: var(--text-secondary); font-size: 16px; line-height: 1.45; }
+.ing-fin ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.ing-fin li a { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid var(--surface-border); color: var(--text-primary); font-weight: 600; text-decoration: none; }
+.ing-fin li a svg:last-child { margin-left: auto; }
+
+@media (max-width: 860px) {
+  .rm-dialogo.ing { width: 100%; max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .ing > header { padding-block: 6px; }
+  .ing-cuerpo { grid-template-columns: minmax(0, 1fr); grid-template-rows: 43% minmax(0, 1fr); }
+  .ing-cuerpo[data-paso='datos'] { grid-template-rows: 24% minmax(0, 1fr); }
+  .ing-cuerpo:has([data-sin3d]) { grid-template-rows: 90px minmax(0, 1fr); }
+  .ing-capas { top: 8px; left: 8px; right: 8px; overflow-x: auto; scrollbar-width: none; }
+  .ing-capas button { flex: 1 0 auto; }
+  .ing-abajo { bottom: 8px; }
+  /* No entran los dos grupos: la carrocería se elige en «Por fuera» o «Interior» y se mantiene. */
+  .ing-abajo[data-marcha] .ing-siluetas { display: none; }
+  .ing-pista { display: none; }
+  .ing-capas button, .ing-siluetas button, .ing-marcha button { min-height: 42px; padding: 0 9px; font-size: 13px; }
+  .ing-panel { padding: 0 16px 16px; }
+  .ing-parte { margin: 0 -16px; padding: 12px 16px; }
+  .ing-parte h3 { font-size: 18px; }
+  .ing-estados { margin-top: 10px; }
+  .ing-fallas { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .ing-fallas button { flex: none; min-height: 42px; }
+  .ing-pie { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+}
+/* Celular acostado: el auto al costado del checklist. */
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .ing-cuerpo, .ing-cuerpo[data-paso='datos'] { grid-template-columns: 1.2fr 1fr; grid-template-rows: minmax(0, 1fr); }
+  .ing-parte { position: static; }
+}

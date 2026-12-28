@@ -15,7 +15,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
  * instrumentos y la pista de carrera: son oscuros a propósito en los dos temas o traen su día a mano.
  */
 const RE_SIN_TEMA_DIA =
-  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/|components\/(TableroInstrumentos|NavegacionStaff|Login|admin-module\/AdminModulePanel)\.css|animaciones\/)/
+  /\/src\/(tema-dia\.css|styles\/cliente|components\/cliente\/|portal\/(styles\/cliente|components\/|pages\/ClienteLogin)|pages\/(Totem(?!ImpresionBackoffice)|totem|ClienteLogin)|admin\/|tablet-firma\/|tablet-reloj\/|components\/(TableroInstrumentos|NavegacionStaff|Login|admin-module\/AdminModulePanel)\.css|animaciones\/|features\/concesionaria\/ingreso\/)/
 
 function cssConTemaDia(archivo: string): boolean {
   return archivo.includes('/src/') && !archivo.includes('/node_modules/') && !RE_SIN_TEMA_DIA.test(archivo)
@@ -128,6 +128,8 @@ export default defineConfig({
           if (id.includes('pdfjs-dist')) return 'vendor-pdfjs'
           if (id.includes('@google/genai') || id.includes('@google/generative-ai')) return 'vendor-google-ai'
           if (id.includes('date-fns')) return 'vendor-date'
+          // Se baja al abrir el auto 3D o el tótem; «vendor-» queda fuera del precache del SW.
+          if (id.includes('node_modules/three/')) return 'vendor-three'
         }
       }
     }

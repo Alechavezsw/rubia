@@ -61,7 +61,7 @@ export default function OperacionesPage() {
       acciones={
         <>
           <button type="button" className="rm-btn" aria-pressed={cerradas} onClick={() => setCerradas(!cerradas)}>{cerradas ? 'Ver en curso' : 'Ver cerradas'}</button>
-          {puedeEscribir('operaciones', sesion.rol) && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando(nueva(undefined, sesion.quien))}>Nueva operación</button>}
+          {puedeEscribir('operaciones', sesion) && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando(nueva(undefined, sesion.quien))}>Nueva operación</button>}
         </>
       }
     >
@@ -91,7 +91,7 @@ export default function OperacionesPage() {
           {COLUMNAS.map((e) => {
             const col = lista.filter((o) => o.estado === e)
             return (
-              <section key={e} className="rm-columna">
+              <section key={e} className="rm-columna" data-vacia={!col.length || undefined}>
                 <h2>{ETIQUETA_OPERACION[e]} <span>{col.length}</span></h2>
                 {col.map((o) => {
                   const c = cuenta(o)
@@ -122,7 +122,7 @@ function Detalle({ o, v, onCerrar, onEditar }: { o: Operacion; v: Vehiculo | und
   const navigate = useNavigate()
   const { correr, ocupado, error } = useAccion()
   const c = cuenta(o)
-  const edita = puedeEscribir('operaciones', sesion.rol)
+  const edita = puedeEscribir('operaciones', sesion)
   const siguiente = proximosEstados(o.estado).find((e) => e !== 'caida')
   const traba = siguiente && impedimento(o, siguiente, v)
   const cuota = o.tna != null && o.cuotas ? cuotaFrancesa(o.financiado, o.tna, o.cuotas) : 0
