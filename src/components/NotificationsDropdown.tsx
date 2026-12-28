@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
+import { Bell } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { operarioExternoHomeRoute } from '../features/work-pool/workPoolOperarioExterno'
@@ -588,7 +589,7 @@ const NotificationsDropdown = ({ onNotificationClick, workPoolScope }: Notificat
         aria-expanded={isOpen}
         aria-haspopup="dialog"
       >
-        🔔
+        <Bell size={19} aria-hidden="true" />
         {unreadCount > 0 && <span className="notifications-badge">{unreadCount}</span>}
       </button>
 

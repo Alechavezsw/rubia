@@ -18,3 +18,9 @@ export function agruparModulos(modulos: AdminModuleDef[]): GrupoModulos[] {
   grupos.push({ id: 'general', titulo: 'General', subgrupos: [{ id: 'general', titulo: null, items: de('general') }] })
   return grupos.map((g) => ({ ...g, subgrupos: g.subgrupos.filter((s) => s.items.length) })).filter((g) => g.subgrupos.length)
 }
+
+/**
+ * Cuántas de las cuatro columnas del Inicio ocupa un área. Todos los departamentos comparten la grilla,
+ * así los módulos quedan alineados de arriba a abajo.
+ */
+export const anchoArea = (modulos: number, areas: number): 1 | 2 | 3 | 4 => (areas === 1 ? 4 : modulos > 6 ? 3 : modulos > 4 ? 2 : 1)

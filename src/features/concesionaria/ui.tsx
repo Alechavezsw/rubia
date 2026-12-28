@@ -166,7 +166,7 @@ export function Texto({ label, valor, onCambio, ancho, ayuda, tipo = 'text', req
     <label className={`rm-campo${ancho || filas ? ' rm-campo--ancho' : ''}`}>
       <span>{label}{requerido && ' *'}</span>
       {filas ? (
-        <textarea rows={filas} value={valor ?? ''} onChange={(e) => onCambio(e.target.value)} />
+        <textarea rows={filas} value={valor ?? ''} required={requerido} onChange={(e) => onCambio(e.target.value)} />
       ) : (
         <input type={tipo} value={valor ?? ''} required={requerido} list={lista && id} onChange={(e) => onCambio(e.target.value)} />
       )}

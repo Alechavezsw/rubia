@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { vehiculoVacio } from '../../features/concesionaria/logica'
 import { ordenVacia } from '../../features/concesionaria/taller'
-import { enTaller, pendientesInicio, proximasCitas, type DatosInicio } from './pendientes'
+import { avisosPorRuta, enTaller, pendientesInicio, proximasCitas, type DatosInicio } from './pendientes'
 
 const HOY = '2026-12-23'
 const vacio = (): DatosInicio => ({ vehiculos: [], operaciones: [], tramites: [], tasaciones: [], consultas: [], agenda: [], ordenes: [] })
@@ -38,4 +38,10 @@ test('agenda desde hoy, ordenada; el turno sin auto no cuenta como en taller', (
   assert.deepEqual(citas.map((x) => x.id), ['a', 'b', 'c'])
   const o = { ...ordenVacia(), id: '1', numero: '1', codigo: 'x', creado_en: HOY, version: 1 }
   assert.equal(enTaller([{ ...o, estado: 'turno' }, { ...o, estado: 'recibido' }, { ...o, estado: 'entregado' }]), 1)
+})
+
+test('los avisos se suman por pantalla y dejan afuera lo que no tiene apuro', () => {
+  const p = (id: string, cantidad: number, ruta: string, urgente = false) => ({ id, cantidad, ruta, urgente, texto: '', detalle: '' })
+  const a = avisosPorRuta([p('ordenes', 1, '/taller?id=x', true), p('turnos', 2, '/taller'), p('consultas', 4, '/consultas'), p('quietos', 9, '/vehiculos')])
+  assert.deepEqual([...a], [['/taller', { cantidad: 3, urgente: true }], ['/consultas', { cantidad: 4, urgente: false }]])
 })

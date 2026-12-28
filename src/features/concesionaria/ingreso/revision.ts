@@ -167,4 +167,26 @@ export function ordenDeRevision(
   }
 }
 
+/** Lo que se carga al recibir un vehículo en el taller. */
+export type Recibido = ReturnType<typeof ordenVacia>
+
+/**
+ * Órdenes de un vehículo recibido: una por área con lo marcado. En `r.area` se abre también si no se marcó nada, o si es Equipamiento,
+ * que no sale de la revisión. Lo marcado en áreas que el usuario no maneja queda en las notas.
+ */
+export function ordenesDeRecepcion(r: Recibido, grupos: ReturnType<typeof porArea>, m: Marcas, puede: (a: AreaOrden) => boolean): Recibido[] {
+  const propios = grupos.filter((g) => puede(g.area))
+  const ajenas = grupos.filter((g) => !puede(g.area)).flatMap((g) => g.partes.map((p) => `- ${ETIQUETA_AREA[g.area]}: ${textoMarca(p, m[p.id]!)}`))
+  const base = {
+    ...r, motivo: r.motivo.trim() || 'Revisión de lo marcado al recibirlo',
+    notas: [r.notas, ajenas.length && `Para otras áreas:\n${ajenas.join('\n')}`].filter(Boolean).join('\n\n') || null
+  }
+  const ordenes = propios.map(({ area, partes }) => ({
+    ...base, area,
+    items: partes.map((p) => ({ id: nuevoId(), tipo: 'mano_obra' as const, descripcion: textoMarca(p, m[p.id]!), cantidad: 1, precio: 0, aprobado: null }))
+  }))
+  const falta = !ordenes.length || (r.area === 'equipamiento' && !ordenes.some((o) => o.area === r.area))
+  return falta ? [{ ...base, items: [] }, ...ordenes] : ordenes
+}
+
 export const siluetaDeTipo = (tipo: string | null): Silueta => (/pick/i.test(tipo ?? '') ? 'pickup' : /suv|terreno|utilitario/i.test(tipo ?? '') ? 'suv' : 'auto')

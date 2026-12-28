@@ -50,7 +50,10 @@ export default function NavegacionStaff({ onLogout }: { onLogout: () => void }) 
 
   return (
     <>
+      {/* Celular y tablet: el logo encabeza cada pantalla. En la computadora está en la barra lateral. */}
+      <Link to={inicio} className="marca-staff"><img src="/rubia-logo-blanco.png" alt="Rubia Motors, ir al inicio" width={900} height={158} /></Link>
       <nav className="nav-staff" aria-label="Principal">
+        <Link to={inicio} className="nav-staff__marca" title="Rubia Motors"><img src="/rubia-icono.png" alt="Rubia Motors, ir al inicio" width={52} height={52} /></Link>
         <Link to={inicio} className="nav-staff__item nav-staff__inicio" aria-current={pathname === inicio ? 'page' : undefined}>
           <House size={22} aria-hidden="true" />
           <span>Inicio</span>
@@ -115,6 +118,8 @@ function MenuModulos({ nombre, modulos, onCerrar, onLogout }: {
   return (
     <Dialogo etiqueta="Menú" clase="menu-staff" onCerrar={onCerrar}>
       <header>
+        <img className="menu-staff__logo menu-staff__logo--noche" src="/rubia-logo-blanco.png" alt="Rubia Motors" width={900} height={158} />
+        <img className="menu-staff__logo menu-staff__logo--dia" src="/rubia-logo.png" alt="Rubia Motors" width={900} height={158} />
         <form role="search" onSubmit={buscar}>
           <Search size={20} aria-hidden="true" />
           <input type="search" autoFocus aria-label="Buscar un módulo" placeholder="¿A dónde querés ir?" value={texto} onChange={(e) => setTexto(e.target.value)} />

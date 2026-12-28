@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AREAS_ORDEN, areasOrdenDe, esAreaOrden, ETIQUETA_AREA, type AreaOrden } from '../areas'
 import { borrar, guardar, pasar, useColeccion, useSesion } from '../almacen'
+import BotonAgregarAuto from '../ingreso/BotonAgregarAuto'
 import { formatoFecha, formatoMonto, hoy, linkWhatsApp, nombreVehiculo, nuevoId, sumarDias } from '../logica'
 import { puedeBorrar, puedeEscribir } from '../permisos'
 import SelectorFotos from '../SelectorFotos'
@@ -107,7 +108,7 @@ export default function TallerPage({ equipamiento = false }: { equipamiento?: bo
           <button type="button" className="rm-btn" aria-pressed={vista === 'historial'} onClick={() => setVista(vista === 'tablero' ? 'historial' : 'tablero')}>
             {vista === 'tablero' ? 'Ver entregados' : 'Ver tablero'}
           </button>
-          {escribe && <button type="button" className="rm-btn rm-btn--pri" onClick={() => setEditando({ ...ordenVacia(), area: nuevaEn })}>Recibir vehículo</button>}
+          {escribe && <BotonAgregarAuto className="rm-btn rm-btn--pri" recibir={nuevaEn}>Recibir vehículo</BotonAgregarAuto>}
         </>
       }
     >

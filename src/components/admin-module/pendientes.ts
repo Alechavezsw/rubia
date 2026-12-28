@@ -67,3 +67,19 @@ export const proximasCitas = (agenda: DatosInicio['agenda'], hoyISO = hoy()): Da
 /** Cuenta autos, no órdenes: una unidad del stock puede tener una por área. */
 export const enTaller = (ordenes: DatosInicio['ordenes']): number =>
   new Set(ordenes.filter((o) => o.area !== 'equipamiento' && ordenActiva(o.estado) && o.estado !== 'turno').map((o) => o.vehiculo_id ?? o.id)).size
+
+export type Aviso = { cantidad: number; urgente: boolean }
+/** Son para mejorar cuando haya tiempo: sumados taparían lo que espera una respuesta. */
+const SIN_APURO = ['quietos', 'revisar']
+
+/** Lo pendiente de cada pantalla, para mostrarlo al lado de su módulo. */
+export function avisosPorRuta(pendientes: Pendiente[]): Map<string, Aviso> {
+  const out = new Map<string, Aviso>()
+  for (const p of pendientes) {
+    if (SIN_APURO.includes(p.id)) continue
+    const ruta = p.ruta.split('?')[0]
+    const a = out.get(ruta)
+    out.set(ruta, { cantidad: (a?.cantidad ?? 0) + p.cantidad, urgente: p.urgente || !!a?.urgente })
+  }
+  return out
+}

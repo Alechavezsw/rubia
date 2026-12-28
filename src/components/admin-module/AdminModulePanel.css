@@ -1,60 +1,61 @@
-/* Inicio de gerencia. La portada es azul en los dos temas: queda fuera del modo día generado (vite.config.ts). */
-.ini { box-sizing: border-box; max-width: 1480px; margin: 0 auto; padding: 24px 28px 96px; color: var(--text-primary); font-family: var(--font-body); }
+/*
+ * Inicio de gerencia: una sola superficie azul arriba, con el auto y el estado del negocio, y tarjetas iguales debajo.
+ * El rojo queda para agregar un auto y para lo vencido. La portada es azul en los dos temas: queda fuera del modo día
+ * generado (vite.config.ts).
+ */
+.ini { --ini-enlace: #a9b6ea; --ini-rojo: #ff8787; box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 24px 28px 96px; color: var(--text-primary); font-family: var(--font-body); }
+:root[data-tema='dia'] .ini { --ini-enlace: #30489e; --ini-rojo: #c92a2a; }
 .ini :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
 .ini :is(ul, ol) { list-style: none; }
 .ini a { color: inherit; text-decoration: none; }
 .ini :is(a, button):focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.ini small { overflow: hidden; color: var(--text-secondary); font-size: 14px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Lo primero de la pantalla: dar de alta un auto. */
-.ini-agregar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 72px; margin: 0 0 14px; padding: 10px 24px; border: 0; border-radius: 16px; background: #c92a2a; color: #fff; text-align: left; cursor: pointer; }
-.ini-agregar:hover { background: #b02323; }
-.ini-agregar span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-.ini-agregar b { font: 800 1.35rem/1.15 var(--font-display); }
-.ini .ini-agregar small { color: #fff; font-size: 16px; white-space: normal; }
-.ini-agregar > svg:last-child { transition: translate .15s; }
-.ini-agregar:hover > svg:last-child { translate: 4px 0; }
-
-/* Portada: saludo y cifras a la izquierda, el último ingreso a la derecha con el corte en diagonal del logo. */
-.ini-portada { position: relative; z-index: 2; display: grid; align-items: center; min-height: 330px; border-radius: 20px; background: linear-gradient(105deg, #1b2550, #243064 55%, #33468f); color: #fff; }
-.ini-saludo { position: relative; padding: 24px 36px 32px; pointer-events: none; }
-.ini-saludo > * { pointer-events: auto; }
-.ini-saludo h1 { width: fit-content; max-width: 58%; margin-top: 30px; color: #fff; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; overflow-wrap: anywhere; }
-.ini-saludo > p { width: fit-content; margin-top: 8px; color: #c9d1ef; font-size: 17px; }
-.ini-saludo > p::first-letter { text-transform: uppercase; }
-.ini-cifras { display: flex; flex-wrap: wrap; gap: 8px 36px; width: fit-content; max-width: 58%; margin-top: 30px !important; }
-.ini-cifras a { display: grid; gap: 5px; color: #c9d1ef; font-size: 15px; }
-.ini-cifras a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.ini-cifras strong { color: #fff; font: 800 2.3rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.ini-foto { position: absolute; inset: 0 0 0 auto; width: 44%; padding: 0; border: 0; border-radius: 0 20px 20px 0; background: #161f45; clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%); overflow: hidden; cursor: pointer; }
-.ini-foto:active { transform: none !important; }
-.ini-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
-.ini-foto:hover img { scale: 1.03; }
-.ini-foto span { position: absolute; right: 0; bottom: 0; max-width: 76%; padding: 10px 20px 10px 34px; background: #fff; clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%); color: #13141a; font: 500 14px/1.3 var(--font-body); text-align: left; }
-.ini-foto b { margin-left: 8px; white-space: nowrap; }
+/* Portada */
+.ini-portada { position: relative; z-index: 2; display: grid; justify-items: start; border-radius: 18px; background: linear-gradient(#152258, #0b1436 70%); color: #fff; }
+.ini-portada > * { position: relative; }
+.ini-portada > img { position: absolute; inset: 46px 0 auto; width: 100%; height: auto; max-height: calc(100% - 46px); object-fit: cover; object-position: 50% 0; mask-image: linear-gradient(transparent, #000 34%, #000 84%, transparent); pointer-events: none; }
+.ini-tope { z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; box-sizing: border-box; width: 100%; padding: 18px 20px 0 32px; }
+.ini-logo { width: auto; height: 38px; }
+.ini-fecha { margin: 34px 0 0 32px !important; color: #cdd5f3; font-size: 16px; }
+.ini-fecha::first-letter { text-transform: uppercase; }
+.ini-portada h1 { max-width: 48%; margin: 6px 0 0 32px; color: #fff; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.05; overflow-wrap: anywhere; }
+.ini-agregar { display: flex; align-items: center; gap: 14px; min-height: 64px; margin: 26px 0 76px 32px; padding: 9px 26px 9px 20px; border: 0; border-radius: 12px; background: #c92a2a; color: #fff; text-align: left; cursor: pointer; transition: background-color .15s; }
+.ini-agregar:hover { background: #ab2020; }
+.ini-agregar span { display: grid; gap: 1px; }
+.ini-agregar b { font: 800 1.25rem/1.2 var(--font-display); }
+.ini .ini-agregar small { color: #fff; font-size: 15px; white-space: normal; }
+/* El estado del negocio, en una línea: es el pie de la portada. */
+.ini-estado { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; border-radius: 0 0 18px 18px; background: rgb(9 15 42 / .74); overflow: hidden; }
+.ini-estado a { display: flex; align-items: baseline; gap: 9px; min-height: 74px; box-sizing: border-box; padding: 22px 8px 0 20px; color: #cdd5f3; font-size: 15px; line-height: 1.15; }
+.ini-estado li:first-child a { padding-left: 32px; }
+.ini-estado li { min-width: 0; }
+.ini-estado a:hover { background: rgb(255 255 255 / .07); color: #fff; }
+.ini-estado strong { color: #fff; font: 800 1.75rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ini-estado [data-cero] strong { color: #98a5d8; }
 
 /* Avisos, mensajes y alerta */
 .ini-barra { display: flex; gap: 6px; width: fit-content; }
 .amp-util-bar { display: flex; align-items: center; gap: 6px; }
 .amp-util-btn, .amp-util-bar .notifications-button, .amp-util-bar .admin-alert-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .1); box-shadow: none; color: #fff; font: 600 14px/1 var(--font-body); cursor: pointer; }
 .amp-util-btn:hover, .amp-util-bar .notifications-button:hover { background: rgb(255 255 255 / .2); box-shadow: none; transform: none; }
-.amp-util-bar .notifications-button { font-size: 18px; }
-.amp-util-bar .admin-alert-button { background: #c92a2a; }
-.amp-util-bar .admin-alert-button:hover:not(:disabled) { background: #e03131; box-shadow: none; transform: none; }
+.amp-util-bar .admin-alert-button:hover:not(:disabled) { background: #c92a2a; box-shadow: none; transform: none; }
 .amp-util-badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #e03131; font-size: 12px; font-weight: 700; }
 
 .ini-error { margin-top: 16px !important; padding: 12px 16px !important; border: 1px solid #e03131; border-radius: 12px; background: var(--surface-card); }
 .ini-error button { padding: 4px 8px; border: 0; background: none; color: inherit; font: 700 15px/1.3 var(--font-body); text-decoration: underline; cursor: pointer; }
 
-/* El día */
-.ini-dia { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
-.ini-lado { display: grid; gap: 20px; }
-.ini-panel { padding: 22px 24px; border: 1px solid var(--surface-border); border-radius: 18px; background: var(--surface-card); }
-.ini h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--text-primary); font-size: 1.35rem; line-height: 1.2; }
+/* Secciones: título afuera, contenido en una tarjeta. Siempre igual. */
+.ini h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--text-primary); font-size: 1.3rem; line-height: 1.2; }
 .ini h2 a { flex: none; color: var(--ini-enlace); font: 600 15px/1.3 var(--font-body); }
 .ini h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ini { --ini-enlace: #a9b6ea; --ini-rojo: #ff8787; }
-:root[data-tema='dia'] .ini { --ini-enlace: #30489e; --ini-rojo: #c92a2a; }
-.ini-pendientes { margin: 10px -12px -10px !important; }
+.ini-tarjeta { box-sizing: border-box; border: 1px solid var(--surface-border); border-radius: 14px; background: var(--surface-card); }
+.ini-seccion { margin-top: 34px; }
+.ini-dia { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; margin-top: 30px; }
+/* Las dos tarjetas terminan a la misma altura aunque una tenga menos. */
+.ini-dia > section { display: flex; flex-direction: column; }
+.ini-dia .ini-tarjeta { flex: 1; padding: 8px 20px; }
+.ini-pendientes { margin-inline: -12px !important; }
 .ini-pendientes li + li { border-top: 1px solid var(--surface-border); }
 .ini-pendientes a { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 62px; padding: 6px 12px; border-radius: 10px; }
 .ini-pendientes a:hover { background: var(--surface-muted); }
@@ -63,64 +64,86 @@
 .ini-pendientes span, .ini-agenda li > span { display: grid; gap: 2px; min-width: 0; }
 .ini-pendientes b, .ini-agenda span b { font-size: 16px; font-weight: 600; line-height: 1.3; }
 .ini-pendientes b::first-letter { text-transform: uppercase; }
-.ini small { overflow: hidden; color: var(--text-secondary); font-size: 14px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .ini-pendientes svg { color: var(--text-muted); transition: translate .15s; }
 .ini-pendientes a:hover svg { translate: 4px 0; color: inherit; }
-.ini-vacio { display: flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 8px !important; color: var(--text-secondary); font-size: 16px; }
+.ini-vacio { display: flex; align-items: center; gap: 10px; min-height: 62px; height: 100%; color: var(--text-secondary); font-size: 16px; }
 .ini-vacio svg { color: #2f9e44; }
-.ini-agenda { display: grid; gap: 14px; margin-top: 16px !important; }
+.ini-agenda { display: grid; gap: 14px; padding-block: 12px !important; }
 .ini-agenda li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 14px; }
-.ini-agenda time { display: grid; align-content: start; gap: 2px; padding-right: 12px; border-right: 3px solid #4a62b8; color: var(--text-secondary); font-size: 13px; }
+.ini-agenda time { display: grid; align-content: start; gap: 2px; padding-right: 12px; border-right: 1px solid var(--surface-border); color: var(--text-secondary); font-size: 13px; }
 .ini-agenda time b { color: var(--text-primary); font: 700 17px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
-/* Las etapas avanzan de izquierda a derecha, en franjas inclinadas. */
-.ini-etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 16px !important; }
-.ini-etapas li { display: grid; gap: 6px; padding: 14px 6px 14px 20px; margin-left: -7px; background: #243064; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); color: #dfe5fa; font-size: 13px; line-height: 1.2; }
-.ini-etapas li:nth-child(2) { background: #30489e; }
-.ini-etapas li:nth-child(3) { background: #4a62b8; color: #fff; }
-.ini-etapas li:nth-child(4) { background: #c92a2a; color: #fff; }
-.ini-etapas li:first-child { margin-left: 0; }
-.ini-etapas strong { color: #fff; font: 800 1.7rem/1 var(--font-display); }
-.ini-etapas [data-vacia] strong { opacity: .6; }
 
-/* Autos y módulos */
-.ini-seccion { margin-top: 40px; }
-.ini-autos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 14px !important; }
-.ini-autos a { display: grid; gap: 4px; }
-.ini-autos img { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 6px; border-radius: 12px; background: var(--surface-muted); object-fit: cover; }
-.ini-autos span { overflow: hidden; font-size: 14px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+/* Últimos ingresos */
+.ini-autos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.ini-autos a { display: grid; gap: 3px; }
+.ini-autos img { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 6px; border-radius: 14px; background: var(--surface-muted); object-fit: cover; }
+.ini-autos span { overflow: hidden; color: var(--text-secondary); font-size: 14px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .ini-autos a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .ini-autos b { font: 700 17px/1.2 var(--font-display); }
-.ini-modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px; margin-top: 18px; }
-.ini h4 { margin: 14px 0 2px; padding: 0 8px; color: var(--text-secondary); font: 600 14px/1.3 var(--font-body); }
-.ini h3 { margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid var(--surface-border); color: var(--text-primary); font-size: 1rem; }
-.ini-modulos :is(a, button) { display: flex; align-items: center; gap: 11px; box-sizing: border-box; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--text-primary); font: 500 15px/1.25 var(--font-body); text-align: left; cursor: pointer; }
-.ini-modulos :is(a, button):hover:not(:disabled) { background: var(--surface-card); }
-.ini-modulos button:disabled { opacity: .6; cursor: progress; }
-.ini-modulos svg { flex: none; color: var(--ini-enlace); }
 
-@media (max-width: 1260px) {
-  .ini-etapas { grid-template-columns: 1fr 1fr; gap: 6px 0; }
-  .ini-etapas li:nth-child(3) { margin-left: 0; }
+/* Departamentos: la lista a la izquierda, las áreas del elegido a la derecha. */
+.ini-deptos { display: grid; grid-template-columns: 214px minmax(0, 1fr); overflow: hidden; }
+.ini-lista { display: grid; align-content: start; gap: 4px; padding: 10px; background: var(--surface-muted); }
+.ini-lista button, .ini-areas :is(a, button) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; border: 0; border-radius: 10px; background: none; color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color .15s; }
+.ini-lista button { min-height: 52px; padding: 6px 12px; font: 700 16px/1.2 var(--font-display); }
+.ini-lista button:hover { background: var(--surface-card); }
+.ini-lista svg, .ini-areas svg { color: var(--ini-enlace); }
+.ini-lista [aria-selected='true'], .ini-lista [aria-selected='true']:hover { background: #243064; color: #fff; }
+.ini-lista [aria-selected='true'] svg { color: #fff; }
+.ini-areas { container-type: inline-size; padding: 14px; }
+.ini-areas > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; }
+/* El área más grande ocupa el alto de las chicas, que se apilan a su derecha. */
+.ini-areas [data-ancho='2'] { grid-column: span 2; }
+.ini-areas [data-ancho='3'] { grid-column: span 3; grid-row: span 3; }
+.ini-areas [data-ancho='4'] { grid-column: span 4; }
+.ini-areas ul { display: grid; gap: 2px 6px; }
+.ini-areas [data-ancho='2'] ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ini-areas [data-ancho='3'] ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ini-areas [data-ancho='4'] ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ini-areas h3 { padding: 0 10px 4px; color: var(--text-secondary); font: 600 14px/1.5 var(--font-body); }
+.ini-areas :is(a, button) { gap: 10px; min-height: 46px; padding: 5px 10px; font: 500 15px/1.2 var(--font-body); }
+.ini-areas :is(a, button):hover:not(:disabled) { background: var(--surface-muted); }
+.ini-areas button:disabled { opacity: .6; cursor: progress; }
+.ini-deptos b { display: grid; place-items: center; box-sizing: border-box; min-width: 26px; height: 24px; padding: 0 7px; border-radius: 7px; background: #30489e; color: #fff; font: 700 14px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ini-deptos b[data-urgente] { background: #c92a2a; }
+@container (max-width: 700px) {
+  .ini-areas > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ini-areas > div > :is([data-ancho='2'], [data-ancho='3'], [data-ancho='4']) { grid-column: 1 / -1; grid-row: auto; }
+  .ini-areas > div > :not([data-ancho='1']) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* En los más chicos no entran dos columnas sin cortar los nombres. */
+@container (max-width: 300px) {
+  .ini-areas > div, .ini-areas > div > [data-ancho] ul { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 @media (max-width: 1100px) {
   .ini-autos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 210px; margin-inline: -28px !important; padding: 0 28px 6px !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 28px; scrollbar-width: none; }
   .ini-autos li { scroll-snap-align: start; }
+  .ini-estado { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 8px; }
+  .ini-estado a, .ini-estado li:first-child a { min-height: 50px; padding: 11px 8px 0 32px; }
 }
 @media (max-width: 860px) {
   .ini { padding: 14px 14px 88px; }
-  .ini-dia { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
-  .ini-lado { gap: 14px; }
-  .ini-panel { padding: 18px; }
-  .ini-portada { min-height: 0; }
-  .ini-foto { position: relative; order: 2; inset: auto; width: 100%; height: 210px; border-radius: 0 0 20px 20px; clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
-  .ini-saludo { padding: 16px 20px 14px; }
-  .ini-saludo h1 { max-width: none; margin-top: 20px; }
-  .ini-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: auto; max-width: none; margin-top: 22px !important; }
-  .ini-cifras strong { font-size: 2rem; }
+  .ini-dia { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 26px; }
+  .ini-dia .ini-tarjeta { padding: 6px 16px; }
+  .ini-seccion { margin-top: 28px; }
   .ini-autos { margin-inline: -14px !important; padding-inline: 14px !important; scroll-padding: 14px; }
-  .ini-modulos { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 14px; }
-  .ini h4 { padding: 0 2px; }
-  .ini-modulos :is(a, button) { min-height: 44px; padding-inline: 2px; gap: 8px; font-size: 14px; }
+  /* La lista pasa arriba y se desliza de costado. */
+  .ini-deptos { grid-template-columns: minmax(0, 1fr); }
+  .ini-lista { display: flex; overflow-x: auto; scrollbar-width: none; padding: 8px; }
+  .ini-lista button { flex: none; width: auto; min-height: 46px; gap: 8px; }
+  .ini-areas { padding: 12px 6px; }
+}
+@media (max-width: 640px) {
+  .ini-tope { padding: 14px 14px 0 18px; }
+  .ini-logo { height: 30px; }
+  .ini-fecha { margin: 16px 18px 0 !important; }
+  .ini-portada h1 { max-width: none; margin: 4px 18px 0; }
+  /* En el celular el auto va entre el saludo y el botón, de borde a borde. */
+  .ini-portada > img { position: relative; inset: auto; order: 3; height: min(220px, 56vw); max-height: none; object-fit: cover; object-position: 95% 50%; }
+  .ini-agregar { order: 4; box-sizing: border-box; width: calc(100% - 36px); margin: 4px 18px 18px; }
+  .ini-estado { order: 5; grid-template-columns: 1fr 1fr; }
+  .ini-estado a, .ini-estado li:first-child a { padding-left: 18px; }
 }
 @media (max-width: 420px) { .amp-util-btn-label, .amp-util-bar .alert-button-text { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ini * { transition: none !important; } }

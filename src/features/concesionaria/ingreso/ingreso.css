@@ -1,5 +1,5 @@
 /* Alta de un auto con el modelo 3D. La escena es azul noche en los dos temas; el panel usa las variables del sistema. */
-.rm-dialogo.ing { --ing-revisar: #ffb020; --ing-reparar: #ff3b3b; width: min(1240px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-height: none; overflow: hidden; }
+.rm-dialogo.ing { --ing-revisar: #ffb020; --ing-reparar: #ff3b3b; width: min(1240px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-height: none; overflow: clip; }
 .ing-cuerpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); min-height: 0; }
 .ing-escena { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: radial-gradient(ellipse 70% 55% at 50% 58%, #3b51a4 0, #223062 45%, #121a3a 100%); }
 .ing-escena canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -16,7 +16,7 @@
 .ing-pista { position: absolute; left: 50%; bottom: 74px; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 9px 14px; border-radius: 10px; background: rgb(10 15 36 / .62); color: #fff; font-size: 14px; line-height: 1.3; translate: -50% 0; pointer-events: none; }
 .ing-pista svg { flex: none; }
 
-.ing-panel { min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; }
+.ing-panel { position: relative; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; }
 .ing-parte { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: 18px 20px 16px; border-bottom: 1px solid var(--surface-border); background: var(--surface); }
 .ing-parte h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-size: 19px; line-height: 1.2; }
 .ing-parte h3 small { flex: none; color: var(--text-secondary); font: 500 13px/1.2 var(--font-body); }
@@ -43,6 +43,10 @@
 .ing-fila b { font-size: 14px; font-weight: 700; }
 
 .ing-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 18px; }
+.ing-dueno { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-muted); }
+.ing-dueno button { min-height: 46px; padding: 4px 8px; border: 0; border-radius: 9px; background: none; color: var(--text-primary); font: 600 15px/1.15 var(--font-body); cursor: pointer; }
+.ing-dueno button[aria-pressed='true'] { background: #243064; color: #fff; }
+.ing-dueno button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .ing-datos :is(input, select) { min-width: 0; width: 100%; }
 .ing-datos input[type='checkbox'] { width: 20px; }
 .ing-colores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

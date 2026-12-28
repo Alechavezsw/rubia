@@ -2,18 +2,21 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Hand, Layers, Power, Wrench } from 'lucide-react'
 import { rutaPermitida } from '../../../utils/accesoAreas'
-import { ETIQUETA_AREA, type AreaOrden } from '../areas'
+import { areasOrdenDe, ETIQUETA_AREA, type AreaOrden } from '../areas'
 import { guardar, useColeccion, useSesion } from '../almacen'
 import { ETIQUETA_ORIGEN, nombreVehiculo, TIPOS_VEHICULO, vehiculoVacio } from '../logica'
 import { puedeEscribir, puedeVerCostos, puedeVerOrden } from '../permisos'
 import SelectorFotos from '../SelectorFotos'
-import type { Condicion, Moneda, Origen, Vehiculo } from '../tipos'
+import { ordenVacia } from '../taller'
+import type { Condicion, Moneda, OrdenTaller, Origen, Vehiculo } from '../tipos'
 import { aOpciones, Dialogo, Numero, Opciones, Texto, useAccion } from '../ui'
 import { crearAuto3D, type Auto3D } from './auto3d'
-import { alternarFalla, marcadas, marcar, notaRevision, ordenDeRevision, PARTE, PARTES, porArea, siluetaDeTipo, type Capa, type Marcas, type Parte, type ParteId, type Silueta } from './revision'
+import { DatosTrabajo, DuenoVehiculo, UnidadStock, type Dueno } from './DatosRecepcion'
+import { alternarFalla, marcadas, marcar, notaRevision, ordenDeRevision, ordenesDeRecepcion, PARTE, PARTES, porArea, siluetaDeTipo, type Capa, type Marcas, type Parte, type ParteId, type Recibido, type Silueta } from './revision'
 import './ingreso.css'
 
-/** Alta de un auto: primero se revisa tocando el modelo 3D, después se cargan los datos. Lo marcado sale como órdenes del taller. */
+/** Alta de un auto: primero se revisa tocando el modelo 3D, después se cargan los datos. Lo marcado sale como órdenes del taller.
+ * Con `recibir` (el área desde la que se abre) es la recepción del taller, para autos de clientes o del stock. */
 
 const SILUETAS: Array<{ id: Silueta; label: string; tipo: string }> = [
   { id: 'auto', label: 'Auto', tipo: 'SEDAN (4P)' }, { id: 'suv', label: 'SUV', tipo: 'SUV' }, { id: 'pickup', label: 'Pickup', tipo: 'PICK UP' }
@@ -31,16 +34,18 @@ const MARCHA: Partial<Record<Capa, { si: string; no: string; ayuda: string; sepa
   electricidad: { si: 'Dar contacto', no: 'Cortar', ayuda: 'Tocá un componente o un cable. Con el contacto dado se ve por dónde pasa la corriente.' }
 }
 
-type Hecho = { vehiculo: Vehiculo; areas: AreaOrden[] }
+type Hecho = { nombre: string; vehiculo: Vehiculo | null; ordenes: Array<Pick<OrdenTaller, 'id' | 'area'>> }
+type Props = { onCerrar: () => void; recibir?: AreaOrden }
 
-export default function IngresoAuto({ onCerrar }: { onCerrar: () => void }) {
+export default function IngresoAuto({ onCerrar, recibir }: Props) {
   const [vuelta, setVuelta] = useState(0)
-  return <Ingreso key={vuelta} onCerrar={onCerrar} onOtro={() => setVuelta(vuelta + 1)} />
+  return <Ingreso key={vuelta} recibir={recibir} onCerrar={onCerrar} onOtro={() => setVuelta(vuelta + 1)} />
 }
 
-function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => void }) {
+function Ingreso({ onCerrar, onOtro, recibir }: Props & { onOtro: () => void }) {
   const sesion = useSesion()
   const { filas } = useColeccion('vehiculos')
+  const { filas: ordenes } = useColeccion('ordenes')
   const { correr, ocupado, error } = useAccion()
   const [paso, setPaso] = useState<'revision' | 'datos'>('revision')
   const [v, setV] = useState(vehiculoVacio)
@@ -52,6 +57,8 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
   const [encendido, setEncendido] = useState(false)
   const [sin3D, setSin3D] = useState(false)
   const [alTaller, setAlTaller] = useState(true)
+  const [dueno, setDueno] = useState<Dueno>(recibir ? 'cliente' : 'nuevo')
+  const [r, setR] = useState<Recibido>(() => ({ ...ordenVacia(), area: recibir ?? ordenVacia().area }))
   const [hecho, setHecho] = useState<Hecho | null>(null)
   const lienzo = useRef<HTMLCanvasElement>(null)
   const auto = useRef<Auto3D | null>(null)
@@ -59,13 +66,19 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
   const panel = useRef<HTMLDivElement>(null)
   // Si falla a mitad de camino, reintentar no repite lo que ya se guardó.
   const creado = useRef<Vehiculo | null>(null)
-  const abiertas = useRef<AreaOrden[]>([])
+  const abiertas = useRef<Hecho['ordenes']>([])
 
   const poner = (x: Partial<typeof v>) => setV((a) => ({ ...a, ...x }))
   const marcasConocidas = useMemo(() => [...new Set(filas.map((f) => f.marca))].sort(), [filas])
   const lista = marcadas(marcas)
   const grupos = porArea(marcas)
-  const propios = grupos.filter((g) => puedeEscribir('ordenes', sesion) && puedeVerOrden({ area: g.area }, sesion))
+  const abre = (area: AreaOrden) => puedeEscribir('ordenes', sesion) && puedeVerOrden({ area }, sesion)
+  const propios = grupos.filter((g) => abre(g.area))
+  const alStock = dueno === 'nuevo'
+  const stock = useMemo(() => filas.filter((f) => f.origen !== 'catalogo' && f.estado !== 'vendido' && f.estado !== 'baja'), [filas])
+  const responsables = useMemo(() => [...new Set(ordenes.map((o) => o.mecanico).filter((x): x is string => !!x))].sort(), [ordenes])
+  /** Con algo marcado, las áreas salen de la revisión. */
+  const areasLibres: AreaOrden[] = recibir === 'equipamiento' ? [recibir] : propios.length ? [] : areasOrdenDe(sesion).filter((a) => a !== 'equipamiento')
   const ajenos = grupos.filter((g) => !propios.includes(g))
 
   /** Tocar elige la parte y la marca para revisar. Volver a tocarla la pasa a reparar y después a bien. */
@@ -134,10 +147,36 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
   }
   const cerrar = () => {
     if (ocupado) return
-    const empezado = !hecho && (lista.length > 0 || v.marca || v.modelo || v.dominio)
-    if (empezado && !window.confirm(creado.current ? 'El auto ya se guardó, pero faltan órdenes del taller. ¿Salir igual?' : '¿Salir sin guardar el auto?')) return
+    const empezado = !hecho && (lista.length > 0 || v.marca || v.modelo || v.dominio || r.cliente_nombre || r.motivo)
+    if (empezado && !window.confirm(creado.current || abiertas.current.length ? 'Ya se guardó una parte, pero faltan órdenes del taller. ¿Salir igual?' : alStock ? '¿Salir sin guardar el auto?' : '¿Salir sin abrir la orden?')) return
     onCerrar()
   }
+
+  /** Cambiar de dueño no arrastra los datos de otro auto. */
+  const cambiarDueno = (d: Dueno) => {
+    setDueno(d)
+    if (r.vehiculo_id) setV((a) => ({ ...vehiculoVacio(), notas: a.notas }))
+    setR((a) => ({ ...a, vehiculo_id: null, tipo: d === 'stock' ? 'stock' : 'cliente', estado: 'recibido', fecha_turno: null }))
+  }
+  const elegirUnidad = (x: Vehiculo) => {
+    poner({ marca: x.marca, modelo: x.modelo, anio: x.anio, dominio: x.dominio, km: x.km, tipo: x.tipo, color: x.color, moneda: x.moneda })
+    setSilueta(siluetaDeTipo(x.tipo))
+    setR((a) => ({ ...a, vehiculo_id: x.id }))
+  }
+
+  const recibirVehiculo = () =>
+    correr(async () => {
+      const base: Recibido = {
+        ...r, marca: v.marca, modelo: v.modelo, anio: v.anio, dominio: v.dominio, km: v.km, moneda: v.moneda, fotos: v.fotos, notas: v.notas,
+        cliente_nombre: dueno === 'stock' ? 'Rubia Motors (stock)' : r.cliente_nombre
+      }
+      for (const o of ordenesDeRecepcion(base, grupos, marcas, abre)) {
+        if (abiertas.current.some((a) => a.area === o.area)) continue
+        const { id, area } = await guardar('ordenes', o, sesion)
+        abiertas.current.push({ id, area })
+      }
+      setHecho({ nombre: `${v.marca} ${v.modelo}`, vehiculo: null, ordenes: [...abiertas.current] })
+    })
 
   const guardarTodo = () =>
     correr(async () => {
@@ -150,15 +189,15 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
       creado.current = vehiculo
       if (alTaller)
         for (const g of propios) {
-          if (abiertas.current.includes(g.area)) continue
+          if (abiertas.current.some((a) => a.area === g.area)) continue
           try {
-            await guardar('ordenes', ordenDeRevision(vehiculo, g, marcas), sesion)
+            const { id, area } = await guardar('ordenes', ordenDeRevision(vehiculo, g, marcas), sesion)
+            abiertas.current.push({ id, area })
           } catch (e) {
             throw new Error(`El auto quedó guardado, pero no la orden de ${ETIQUETA_AREA[g.area]}: ${(e as Error).message} Tocá Guardar para reintentar.`)
           }
-          abiertas.current.push(g.area)
         }
-      setHecho({ vehiculo, areas: [...abiertas.current] })
+      setHecho({ nombre: nombreVehiculo(vehiculo), vehiculo, ordenes: [...abiertas.current] })
     })
 
   const parte = elegida && (PARTE[elegida] as Parte)
@@ -167,7 +206,7 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
   const nombres = [...new Set(PARTES.filter((p) => p.capa === capa).map((p) => p.grupo))]
 
   return (
-    <Dialogo titulo={hecho ? 'Auto agregado' : 'Agregar auto'} clase="ing" onCerrar={cerrar}>
+    <Dialogo titulo={recibir ? (hecho ? 'Vehículo recibido' : 'Recibir vehículo') : hecho ? 'Auto agregado' : 'Agregar auto'} clase="ing" onCerrar={cerrar}>
       <div className="ing-cuerpo" data-paso={paso} data-hecho={hecho ? true : undefined}>
         <section className="ing-escena" data-sin3d={sin3D || undefined} aria-label="Modelo del auto">
           <canvas ref={lienzo} role="img" aria-label="Auto en 3D. Las mismas partes se pueden marcar desde la lista." />
@@ -199,13 +238,13 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
           {hecho ? (
             <div className="ing-fin">
               <CircleCheck size={44} aria-hidden="true" />
-              <h3>{nombreVehiculo(hecho.vehiculo)} ya está en el stock</h3>
-              {hecho.areas.length > 0 ? (
+              <h3>{hecho.nombre} ya está en {hecho.vehiculo ? 'el stock' : hecho.ordenes.every((o) => o.area === 'equipamiento') ? 'Equipamiento' : r.estado === 'turno' ? 'los turnos' : 'el taller'}</h3>
+              {hecho.ordenes.length > 0 ? (
                 <>
-                  <p>Se {hecho.areas.length === 1 ? 'abrió una orden' : `abrieron ${hecho.areas.length} órdenes`} con lo que marcaste:</p>
+                  <p>Se {hecho.ordenes.length === 1 ? 'abrió una orden' : `abrieron ${hecho.ordenes.length} órdenes`}{lista.length > 0 && ' con lo que marcaste'}:</p>
                   <ul>
-                    {hecho.areas.map((a) => {
-                      const ruta = a === 'equipamiento' ? '/equipamiento' : `/taller?area=${a}`
+                    {hecho.ordenes.map(({ id, area: a }) => {
+                      const ruta = a === 'equipamiento' ? `/equipamiento?id=${id}` : `/taller?area=${a}&id=${id}`
                       return <li key={a}>{rutaPermitida(sesion, ruta.split('?')[0]) ? <Link to={ruta} onClick={onCerrar}><Wrench size={18} aria-hidden="true" />{ETIQUETA_AREA[a]}<ArrowRight size={18} aria-hidden="true" /></Link> : ETIQUETA_AREA[a]}</li>
                     })}
                   </ul>
@@ -256,12 +295,16 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
               ))}
             </>
           ) : (
-            <form id="ing-datos" className="ing-datos" onSubmit={(e) => { e.preventDefault(); void guardarTodo() }}>
+            <form id="ing-datos" className="ing-datos" onSubmit={(e) => { e.preventDefault(); void (alStock ? guardarTodo() : recibirVehiculo()) }}>
+              {recibir && <DuenoVehiculo valor={dueno} conNuevo={puedeEscribir('vehiculos', sesion)} onCambio={cambiarDueno} />}
+              {dueno === 'stock' && <UnidadStock vehiculos={stock} valor={r.vehiculo_id} onCambio={elegirUnidad} />}
               <Texto label="Marca" requerido valor={v.marca} lista={marcasConocidas} onCambio={(x) => poner({ marca: x.toUpperCase() })} />
               <Texto label="Modelo y versión" requerido valor={v.modelo} onCambio={(x) => poner({ modelo: x.toUpperCase() })} />
               <Numero label="Año" sinMiles valor={v.anio} onCambio={(anio) => poner({ anio })} />
               <Numero label="Kilómetros" valor={v.km} onCambio={(km) => poner({ km })} />
               <Texto label="Dominio" valor={v.dominio} onCambio={(x) => poner({ dominio: x.toUpperCase().replace(/\s/g, '') || null })} />
+              {/* La orden no guarda tipo ni color: solo se piden si va al stock. */}
+              {alStock && <>
               <Texto label="Tipo" valor={v.tipo} lista={TIPOS_VEHICULO} onCambio={(x) => { const tipo = x.toUpperCase() || null; poner({ tipo }); setSilueta(siluetaDeTipo(tipo)) }} />
               <div className="rm-ancho">
                 <Texto label="Color" valor={v.color} onCambio={(color) => poner({ color: color || null })} />
@@ -269,6 +312,9 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
                   {COLORES.map((c) => <button key={c.nombre} type="button" title={c.nombre} aria-label={c.nombre} aria-pressed={v.color === c.nombre} style={{ '--muestra': c.hex } as CSSProperties} onClick={() => poner({ color: c.nombre })} />)}
                 </div>
               </div>
+              </>}
+              {!alStock && <DatosTrabajo r={r} cliente={dueno === 'cliente'} areas={areasLibres} responsables={responsables} onCambio={(x) => setR((a) => ({ ...a, ...x }))} />}
+              {alStock && <>
               <Opciones<Condicion> label="Condición" valor={v.condicion} onCambio={(condicion) => poner({ condicion })} opciones={[{ id: 'usado', label: 'Usado' }, { id: '0km', label: '0 km' }]} />
               <Opciones<Origen> label="Origen" valor={v.origen} onCambio={(origen) => poner({ origen })} opciones={aOpciones(ETIQUETA_ORIGEN)} />
               <Opciones<Moneda> label="Moneda" valor={v.moneda} onCambio={(moneda) => poner({ moneda })} opciones={[{ id: 'ARS', label: 'Pesos' }, { id: 'USD', label: 'Dólares' }]} />
@@ -277,17 +323,19 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
               {!lista.length && (
                 <Opciones<'preparacion' | 'disponible'> label="Estado" valor={v.estado as 'preparacion'} onCambio={(estado) => poner({ estado })} opciones={[{ id: 'preparacion', label: 'En preparación' }, { id: 'disponible', label: 'Disponible' }]} />
               )}
+              </>}
               <SelectorFotos fotos={v.fotos} onCambio={(fotos) => poner({ fotos })} />
               {lista.length > 0 && (
                 <div className="ing-resumen rm-ancho">
-                  {propios.length > 0 && (
+                  {alStock && propios.length > 0 && (
                     <label className="rm-check"><input type="checkbox" checked={alTaller} onChange={(e) => setAlTaller(e.target.checked)} /> Abrir las órdenes de trabajo al guardar</label>
                   )}
                   <ul>{grupos.map((g) => <li key={g.area}><b>{ETIQUETA_AREA[g.area]}</b> {g.partes.map((p) => p.nombre).join(', ')}</li>)}</ul>
-                  {ajenos.length > 0 && <p>Tu usuario no abre órdenes de {ajenos.map((g) => ETIQUETA_AREA[g.area]).join(', ')}: eso queda en las notas internas del auto.</p>}
+                  {ajenos.length > 0 && <p>Tu usuario no abre órdenes de {ajenos.map((g) => ETIQUETA_AREA[g.area]).join(', ')}: eso queda en las notas internas{alStock ? ' del auto' : ''}.</p>}
                 </div>
               )}
-              <p className="ing-nota rm-ancho">El resto de la ficha (motor, chasis, gastos, publicación) se completa después desde Vehículos.</p>
+              {!alStock && <Texto label="Notas internas (no las ve el cliente)" filas={2} valor={v.notas} onCambio={(x) => poner({ notas: x || null })} />}
+              <p className="ing-nota rm-ancho">{alStock ? 'El resto de la ficha (motor, chasis, gastos, publicación) se completa después desde Vehículos.' : 'El diagnóstico, los precios y los cobros se cargan después, dentro de la orden.'}</p>
             </form>
           )}
         </div>
@@ -297,8 +345,9 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
       <footer className="ing-pie">
         {hecho ? (
           <>
-            <button type="button" className="rm-btn" onClick={onOtro}>Agregar otro</button>
-            <Link className="rm-btn rm-btn--pri" to={`/vehiculos?id=${encodeURIComponent(hecho.vehiculo.id)}`} onClick={onCerrar}>Ver la ficha</Link>
+            <button type="button" className="rm-btn" onClick={onOtro}>{recibir ? 'Recibir otro' : 'Agregar otro'}</button>
+            {hecho.vehiculo ? <Link className="rm-btn rm-btn--pri" to={`/vehiculos?id=${encodeURIComponent(hecho.vehiculo.id)}`} onClick={onCerrar}>Ver la ficha</Link>
+              : <button type="button" className="rm-btn rm-btn--pri" onClick={onCerrar}>Listo</button>}
           </>
         ) : paso === 'revision' ? (
           <>
@@ -308,7 +357,7 @@ function Ingreso({ onCerrar, onOtro }: { onCerrar: () => void; onOtro: () => voi
         ) : (
           <>
             <button type="button" className="rm-btn" disabled={ocupado} onClick={() => ir('revision')}><ArrowLeft size={18} aria-hidden="true" /> Revisión</button>
-            <button type="submit" form="ing-datos" className="rm-btn rm-btn--pri" disabled={ocupado}>{ocupado ? 'Guardando…' : 'Guardar auto'}</button>
+            <button type="submit" form="ing-datos" className="rm-btn rm-btn--pri" disabled={ocupado}>{ocupado ? 'Guardando…' : alStock ? 'Guardar auto' : propios.length > 1 ? 'Abrir órdenes' : 'Abrir orden'}</button>
           </>
         )}
       </footer>

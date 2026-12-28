@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Siren } from 'lucide-react'
 import { supabase } from '../services/supabaseClient'
 import { useAuth } from '../hooks/useAuth'
 import './AdminAlertButton.css'
@@ -49,7 +50,7 @@ const AdminAlertButton = () => {
       disabled={isSending}
       title="Enviar ALERTA a todos los usuarios"
     >
-      {isSending ? '⏳' : '🚨'}
+      <Siren size={19} aria-hidden="true" />
       <span className="alert-button-text">Alerta</span>
     </button>
   )
