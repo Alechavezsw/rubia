@@ -420,7 +420,7 @@ Reglas:
 - Mínimos move_op: op_number + (columna o responsable)
 - Mínimos draft_presupuesto: cliente + ≥1 ítem con descripción
 - Mínimos whatsapp_aviso: mensaje (y op o teléfono si hace falta)
-- columna: claude (solo ventas del asistente externo) | diseno-grafico | diseno-proceso | en-espera | imprenta | taller-imprenta | taller-grafico | instalaciones | metalurgica | finalizado-taller | almacen-entrega
+- columna: diseno-grafico | diseno-proceso | en-espera | imprenta | taller-imprenta | taller-grafico | instalaciones | metalurgica | finalizado-taller | almacen-entrega
 - Dictado por voz = texto escrito
 - En tu respuesta humana aclará: "Cuando confirmes, lo ejecuto" / "WhatsApp se abre para que vos envíes"
 `

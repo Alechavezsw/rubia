@@ -377,9 +377,7 @@
     padding-inline: 8px 12px;
   }
 
-  .board-column,
-  .columns-grid > .entregas-sin-retiro,
-  .columns-grid > .etiquetas-nube {
+  .board-column {
     flex: 1 0 252px;
     min-width: 252px;
     max-width: 340px;

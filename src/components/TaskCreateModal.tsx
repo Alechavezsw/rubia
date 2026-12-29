@@ -76,7 +76,6 @@ const TaskCreateModal = ({
   
   // Sectores válidos que coinciden con las columnas del Kanban
   const sectoresKanban = [
-    'Claude',
     'Ingreso y Peritaje',
     'Peritaje en Proceso',
     'En Espera',

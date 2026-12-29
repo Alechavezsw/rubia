@@ -16,7 +16,7 @@ import type {
 export const MODO_DEMO = !import.meta.env.VITE_SUPABASE_URL
 
 const FOTOS_WEB_ANTERIOR = 'https://gestion.rubiamotors.com/images/'
-const EVENTO = 'rubia-datos'
+export const EVENTO = 'rubia-datos'
 const CLAVE = (col: Coleccion) => `rubia:demo:${col}`
 
 // ---------- Demostración ----------
@@ -76,12 +76,13 @@ async function agregarDemo<C extends Coleccion>(col: C, fila: Colecciones[C]) {
 }
 
 export function borrarDemo() {
-  for (const c of ['vehiculos', 'operaciones', 'tramites', 'tasaciones', 'consultas', 'agenda', 'ordenes'] as const) localStorage.removeItem(CLAVE(c))
+  // También lo del local de Equipamiento, que usa el mismo prefijo.
+  for (const k of Object.keys(localStorage)) if (k.startsWith('rubia:demo:')) localStorage.removeItem(k)
   avisar()
 }
 
 // ---------- Servidor ----------
-async function pedir<T>(url: string, cuerpo?: unknown): Promise<T> {
+export async function pedir<T>(url: string, cuerpo?: unknown): Promise<T> {
   const token = localStorage.getItem('auth_token')
   const r = await fetch(url, {
     method: cuerpo ? 'POST' : 'GET',
@@ -94,7 +95,7 @@ async function pedir<T>(url: string, cuerpo?: unknown): Promise<T> {
 }
 const API = '/api/concesionaria'
 
-const avisar = () => window.dispatchEvent(new Event(EVENTO))
+export const avisar = () => window.dispatchEvent(new Event(EVENTO))
 
 export type Sesion = { rol: string; quien: string; areas?: AreaId[] }
 

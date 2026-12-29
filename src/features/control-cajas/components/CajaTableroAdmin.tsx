@@ -1,3 +1,4 @@
+import { esVentaLocal } from '../../../constants/ventasOrigen'
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import apiService from '../../../services/api'
 import type { Venta } from '../../../types/api'
@@ -123,7 +124,7 @@ export default function CajaTableroAdmin({
     let cancelled = false
     void apiService.obtenerVentas(undefined, deferredFecha, deferredFecha).then((res) => {
       if (cancelled) return
-      setVentasDia(res.success && res.data ? res.data : [])
+      setVentasDia(res.success && res.data ? res.data.filter((v) => !esVentaLocal(v)) : [])
     })
     return () => {
       cancelled = true

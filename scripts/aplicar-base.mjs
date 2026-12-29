@@ -18,7 +18,8 @@ const ARCHIVOS = [
   '007_avisos_en_vivo.sql',
   '008_correcciones_ventas.sql',
   '009_taller.sql',
-  '010_areas.sql'
+  '010_areas.sql',
+  '011_local.sql'
 ]
 // Proyecto de origen: nunca se toca.
 const PROYECTOS_PROHIBIDOS = ['bwdtrzcdzbzrtykjzber']

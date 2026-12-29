@@ -41,6 +41,8 @@ export type PlantillaVenta = {
     id_articulo_stock?: number
     /** Solo en ventas preparadas por el agente (artículo de articulos_empresa). */
     id_articulo_empresa?: number
+    /** Solo en presupuestos del local de Equipamiento. */
+    id_articulo_local?: string
     codigo_articulo?: string
     descripcion: string
     unidad_medida?: string

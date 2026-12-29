@@ -9,7 +9,7 @@ import { VENTAS } from '../utils/ventasRoutes'
 import { CLIENTES_CUENTA_CORRIENTE, CLIENTES_DASHBOARD } from '../utils/clientesRoutes'
 import { TableroInstrumentos, type Instrumento } from './TableroInstrumentos'
 import VentaRapidaModal from './VentaRapidaModal'
-import BuscadorPrecios from './BuscadorPrecios'
+import BuscadorGeneral from '../features/buscador/BuscadorGeneral'
 import './FiltersBar.css'
 
 type FiltersBarProps = {
@@ -49,7 +49,7 @@ const FiltersBar = ({
   onMisTrabajosChange,
   onOpenLibrary,
   onAddNewOrder,
-  searchPlaceholder = 'Buscar: OP, cliente, descripción, etiquetas, contacto, materiales…',
+  searchPlaceholder = 'Buscá todo: autos, precios, fichas, clientes, ventas, taller…',
   compactPhone = false
 }: FiltersBarProps) => {
   const navigate = useNavigate()
@@ -107,7 +107,6 @@ const FiltersBar = ({
       else if (key === 'j' && (a.canManageCaja || a.showAccionesMostrador)) {
         a.navigate(isAdmin ? '/caja/dashboard/admin' : '/caja/dashboard/caja')
       } else if (key === 'b') a.onOpenLibrary?.()
-      else if (key === 'r') window.dispatchEvent(new Event('plotlab-abrir-precios'))
     }
 
     const onKey = (event: KeyboardEvent) => {
@@ -119,7 +118,7 @@ const FiltersBar = ({
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return
       }
       const key = event.key.toLowerCase()
-      if (key.length !== 1 || !'eufpjbr'.includes(key)) return
+      if (key.length !== 1 || !'eufpjb'.includes(key)) return
       event.preventDefault()
       event.stopPropagation()
       ir(key)
@@ -158,14 +157,7 @@ const FiltersBar = ({
       <section className="filters-bar filters-bar--phone" aria-label="Buscar en el tablero">
         <div className="filters-bar-phone-toolbar">
           <div className="filters-bar-phone-row search-filter">
-            <input
-              type="search"
-              placeholder={searchPlaceholder}
-              value={searchQuery}
-              onChange={(event) => onSearchChange(event.target.value)}
-              ref={searchInputRef}
-              enterKeyHint="search"
-            />
+            <BuscadorGeneral placeholder={searchPlaceholder} value={searchQuery} onChange={onSearchChange} inputRef={searchInputRef} />
           </div>
           {onAddNewOrder ? (
             <button type="button" className="brand-button filters-bar-phone-add" onClick={onAddNewOrder}>
@@ -184,18 +176,10 @@ const FiltersBar = ({
         <label className="search-filter__label" htmlFor="tablero-buscar">
           Buscar
         </label>
-        <input
-          id="tablero-buscar"
-          type="text"
-          placeholder={searchPlaceholder}
-          value={searchQuery}
-          onChange={(event) => onSearchChange(event.target.value)}
-          ref={searchInputRef}
-        />
+        <BuscadorGeneral id="tablero-buscar" placeholder={searchPlaceholder} value={searchQuery} onChange={onSearchChange} inputRef={searchInputRef} />
       </div>
 
       <div className="filter-grid">
-        <BuscadorPrecios />
         <div className="filter-control">
           <label>Prioridad</label>
           <div className="priority-group">

@@ -1,4 +1,4 @@
-import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, memo, type ReactNode } from 'react'
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, memo } from 'react'
 import { DragDropContext, Droppable, type DropResult } from '@hello-pangea/dnd'
 import type { ColumnConfig, Task, TaskStatus, TeamMember, ActivityEvent } from '../types/board'
 import type { SectorRecord } from '../types/api'
@@ -28,8 +28,6 @@ type BoardProps = {
   disableDrag?: boolean
   /** Excluir fichas eliminadas u ocultas del tablero (asesor/presupuestos). */
   excludeHiddenFromKanban?: boolean
-  /** Panel extra al final de la grilla, en el hueco que dejan las columnas de la última fila. */
-  sidePanel?: ReactNode
   /** Al tocar un filtro de etapa, esa columna entra en la zona visible. */
   scrollToColumn?: { id: TaskStatus; tick: number } | null
 }
@@ -51,7 +49,6 @@ const Board = ({
   onAgendarVisita,
   disableDrag = false,
   excludeHiddenFromKanban = false,
-  sidePanel,
   scrollToColumn = null
 }: BoardProps) => {
   const [isDragging, setIsDragging] = useState(false)
@@ -265,7 +262,6 @@ const Board = ({
               )}
             </Droppable>
           ))}
-          {sidePanel}
         </div>
       </DragDropContext>
     </div>

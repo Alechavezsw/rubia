@@ -23204,6 +23204,33 @@ class ApiService {
   }
 
   // ========== VENTAS ==========
+  /** Ventas por cliente, número de venta u OP, contacto o DNI/CUIT: tienen que estar todas las palabras. */
+  async buscarVentas(
+    query: string,
+    options?: { idVendedor?: number; limit?: number }
+  ): Promise<ApiResponse<import('../types/api').Venta[]>> {
+    if (!supabase) return { success: false, error: 'Supabase no configurado' }
+    const palabras = query.replace(/[,()"\\*%]/g, ' ').split(/\s+/).filter(Boolean)
+    if (!palabras.length) return { success: true, data: [] }
+    try {
+      let consulta = supabase.from('ventas').select('*')
+      if (options?.idVendedor != null) consulta = consulta.eq('id_vendedor', options.idVendedor)
+      for (const palabra of palabras) {
+        const patron = `*${this.escapeIlikeCliente(palabra)}*`
+        consulta = consulta.or(
+          ['cliente_nombre', 'cliente_empresa', 'numero_venta', 'numero_op', 'cliente_dni_cuit', 'cliente_telefono', 'cliente_email']
+            .map((campo) => `${campo}.ilike.${patron}`)
+            .join(',')
+        )
+      }
+      const { data, error } = await consulta.order('fecha_venta', { ascending: false }).limit(options?.limit ?? 20)
+      if (error) return { success: false, error: error.message }
+      return { success: true, data: (data ?? []) as import('../types/api').Venta[] }
+    } catch (error) {
+      return { success: false, error: error instanceof Error ? error.message : 'Error al buscar ventas' }
+    }
+  }
+
   async getVenta(id: number): Promise<ApiResponse<import('../types/api').Venta>> {
     if (supabase) {
       try {

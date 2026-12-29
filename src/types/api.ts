@@ -2269,8 +2269,9 @@ export interface Venta {
   id_vendedor: number
   nombre_vendedor: string
   observaciones?: string | null
-  /** 'claude' = la cargó el asistente; 'equipo' = se desmarcó a mano. Usar `esVentaClaude()`. */
-  origen?: 'claude' | 'equipo' | null
+  /** 'claude' = la cargó el asistente; 'equipo' = se desmarcó a mano. Usar `esVentaClaude()`.
+   *  'equipamiento' = venta del local. Usar `esVentaLocal()`. */
+  origen?: 'claude' | 'equipo' | 'equipamiento' | null
   /** URL del comprobante de pago (imagen/PDF) en Storage */
   comprobante_pago_url?: string | null
   comprobante_pago_ia?: import('../features/control-cajas/comprobanteMediosTypes').ComprobanteMedioParsed | null

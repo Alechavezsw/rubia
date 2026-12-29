@@ -44,9 +44,13 @@ El código está en `src/features/concesionaria/`. Las reglas (`areas.ts`, `tipo
 - **Comercial:** Ventas, Marketing, Documentación
 - **Administración:** Contable, Recursos Humanos, Compras
 - **Taller** (`/taller`): Chapa y pintura, Mecánica, Lavadero, Detailing
-- **Equipamiento** (`/equipamiento`): accesorios, con el mismo sistema de órdenes
+- **Equipamiento** (`/equipamiento`): un local con ventas, stock, pedidos a proveedores y caja propios, más las colocaciones, que usan el mismo sistema de órdenes
 
 Se definen en `areas.ts`; qué áreas usan cada pantalla, en `src/utils/accesoAreas.ts`. En `/usuarios` se asignan áreas a cada persona: sin áreas vale solo el rol. El servidor controla las áreas en la concesionaria y las órdenes; en el resto del ERP se cortan las pantallas y la base sigue controlando por rol. Necesita `supabase/010_areas.sql`.
+
+## Local de Equipamiento
+
+El código está en `src/features/local/`. Los clientes y proveedores son los de toda la empresa; el stock, los pedidos, los presupuestos y la caja son propios (tablas `rm_local_*`, solo por `/api/local`). La venta es la de toda la app: usa `VentaRapidaModal` con la propiedad `local` y se guarda en `ventas` con `origen = 'equipamiento'` (`esVentaLocal()` en `src/constants/ventasOrigen.ts`), así que también se ve en `/ventas`. La base mueve el stock del local al vender, cambiar o anular, y anota lo cobrado en `rm_local_cobros`; esas ventas no entran a la caja de la empresa. La cuenta corriente se cobra desde la cuenta del cliente y no pasa por la caja del local. La caja del día suma además los cobros en pesos de las colocaciones. La tienda pública está en `/web/accesorios` y sus pedidos entran como presupuestos. `logica.ts` tiene una copia idéntica en `api/_lib/local/`. Necesita `supabase/011_local.sql`.
 
 ## Conectar la base de datos
 

@@ -77,6 +77,7 @@ import VentaRapidaModal, {
 } from '../components/VentaRapidaModal'
 import VentaOpSimplificada from '../components/ventas/VentaOpSimplificada'
 import { ETIQUETA_AI, esVentaClaude } from '../constants/claude'
+import { esVentaLocal } from '../constants/ventasOrigen'
 import VentaComprobantePagoDetalle from '../components/ventas/VentaComprobantePagoDetalle'
 import VentasListaPreciosPanel from '../components/ventas/VentasListaPreciosPanel'
 import VentasOportunidadesChatLeads from '../components/ventas/VentasOportunidadesChatLeads'
@@ -2872,7 +2873,7 @@ const CRMVentasPage = () => {
       return
     }
 
-    // Se elige en qué columna entra la OP; las ventas de Claude van a la suya.
+    // Se elige en qué columna entra la OP.
     setVentaAOp(venta)
   }
 
@@ -3877,6 +3878,7 @@ const CRMVentasPage = () => {
                           <span>{formatArgentinaDate(venta.fecha_venta)}</span>
                           {venta.numero_op ? <span className="venta-pipeline-card__op">{venta.numero_op}</span> : null}
                           {esVentaClaude(venta) ? <span className="venta-tag-ai">{ETIQUETA_AI}</span> : null}
+                          {esVentaLocal(venta) ? <span className="venta-detail-modal__chip">Equipamiento</span> : null}
                         </div>
                         {venta.cliente_empresa ? (
                           <span className="venta-pipeline-card__empresa">{venta.cliente_empresa}</span>
@@ -3961,20 +3963,24 @@ const CRMVentasPage = () => {
                     ) : ventaTieneFactura(ventaModal.id) ? (
                       <span className="venta-detail-modal__chip">Facturada</span>
                     ) : null}
-                    <button
-                      type="button"
-                      className={esVentaClaude(ventaModal) ? 'venta-tag-ai' : 'venta-tag-ai venta-tag-ai--off'}
-                      disabled={ventaEditBusy}
-                      aria-pressed={esVentaClaude(ventaModal)}
-                      title={
-                        esVentaClaude(ventaModal)
-                          ? 'Venta cargada por Claude. Tocá para quitar la etiqueta.'
-                          : 'Marcar como venta cargada por Claude'
-                      }
-                      onClick={() => void alternarVentaClaude(ventaModal)}
-                    >
-                      {esVentaClaude(ventaModal) ? ETIQUETA_AI : `+ ${ETIQUETA_AI}`}
-                    </button>
+                    {esVentaLocal(ventaModal) ? (
+                      <span className="venta-detail-modal__chip">Equipamiento</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className={esVentaClaude(ventaModal) ? 'venta-tag-ai' : 'venta-tag-ai venta-tag-ai--off'}
+                        disabled={ventaEditBusy}
+                        aria-pressed={esVentaClaude(ventaModal)}
+                        title={
+                          esVentaClaude(ventaModal)
+                            ? 'Venta cargada por Claude. Tocá para quitar la etiqueta.'
+                            : 'Marcar como venta cargada por Claude'
+                        }
+                        onClick={() => void alternarVentaClaude(ventaModal)}
+                      >
+                        {esVentaClaude(ventaModal) ? ETIQUETA_AI : `+ ${ETIQUETA_AI}`}
+                      </button>
+                    )}
                   </div>
 
                   {ventaModal.estado_pago === 'Cancelado' ? (
@@ -4680,6 +4686,7 @@ const CRMVentasPage = () => {
                               <span className="venta-pipeline-card__op">{venta.numero_op}</span>
                             ) : null}
                             {esVentaClaude(venta) ? <span className="venta-tag-ai">{ETIQUETA_AI}</span> : null}
+                          {esVentaLocal(venta) ? <span className="venta-detail-modal__chip">Equipamiento</span> : null}
                           </div>
                           {venta.cliente_empresa ? (
                             <span className="venta-pipeline-card__empresa">{venta.cliente_empresa}</span>

@@ -1,3 +1,4 @@
+import { esVentaLocal } from '../../../constants/ventasOrigen'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getArgentinaDateString } from '../../../utils/dateUtils'
@@ -116,6 +117,7 @@ export default function CajaSidebarCajas({
  * Si no, caja = usuario: solo ventas del titular.
  */
 function ventaPerteneceACaja(v: Venta, caja: CajaRegistro): boolean {
+  if (esVentaLocal(v)) return false
   const cobro = (v.caja_slug_cobro || '').trim()
   if (cobro) return cobro === caja.slug
   if (caja.id_usuario == null) return false

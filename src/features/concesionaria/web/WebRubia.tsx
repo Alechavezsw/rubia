@@ -8,6 +8,7 @@ import { foto as achicar, useFotosDeRespaldo, useLiviana } from './liviano'
 import { BotonCerrar, Dialogo, Galeria, IconoWhatsApp, irAFoto, Visor } from './piezas'
 import { Abanico, adelantarFoto, Apertura, Frase, Mitades, recortados, Recorrido, Taller, useBarra, Vitrina } from './Portada'
 import { TallerInicio, TallerSeguimiento } from './TallerWeb'
+import TiendaWeb from '../../local/TiendaWeb'
 import './web.css'
 
 const TELEFONO = '+54 9 264 548-8440'
@@ -30,7 +31,8 @@ const TITULOS: Record<string, string> = {
   '/web/entregas': 'Entregas | Rubia Motors',
   '/web/contacto': 'Contacto | Rubia Motors',
   '/web/vende': 'Vendé tu auto | Rubia Motors',
-  '/web/taller': 'Taller | Rubia Motors'
+  '/web/taller': 'Taller | Rubia Motors',
+  '/web/accesorios': 'Accesorios | Rubia Motors'
 }
 
 const wa = (texto: string) => linkWhatsApp(TELEFONO, texto)!
@@ -124,6 +126,7 @@ export default function WebRubia() {
       <NavLink to="/web/0km">0 km</NavLink>
       {d.entregas.length > 0 && <NavLink to="/web/entregas">Entregas</NavLink>}
       <NavLink to="/web/taller">Taller</NavLink>
+      <NavLink to="/web/accesorios">Accesorios</NavLink>
       <NavLink to="/web/contacto">Contacto</NavLink>
     </>
   )
@@ -178,6 +181,7 @@ export default function WebRubia() {
           <Route path="vende" element={<Vende />} />
           <Route path="vehiculo/:id" element={<Ficha d={d} />} />
           <Route path="taller" element={<TallerInicio />} />
+          <Route path="accesorios" element={<TiendaWeb whatsapp={wa('Hola, quiero consultar por accesorios.')} />} />
           <Route path="taller/:codigo" element={<TallerSeguimiento />} />
           <Route path="*" element={<Navigate to="/web" replace />} />
         </Routes>
