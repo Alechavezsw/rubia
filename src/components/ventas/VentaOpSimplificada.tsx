@@ -10,10 +10,9 @@ import { crearOpDesdeVenta } from '../../utils/crearOpDesdeVenta'
 import { fechaEntregaDesdeVenta } from '../../utils/fechaEntregaVenta'
 import { metrosDesdeItemsVenta } from '../../utils/unidadPrecio'
 import { uploadAttachmentAndGetUrl } from '../../utils/storage'
-import { COLOR_CLAUDE, ESTADO_CLAUDE, ETIQUETA_AI, alternarSector, esVentaClaude } from '../../constants/claude'
+import { COLOR_CLAUDE, ETIQUETA_AI, alternarSector, esVentaClaude } from '../../constants/claude'
 
 const SECTORES_KANBAN = [
-  'Claude',
   'Ingreso y Peritaje',
   'Peritaje en Proceso',
   'En Espera',
@@ -63,7 +62,7 @@ export default function VentaOpSimplificada({ venta, creadorNombre, observacione
   const [sectorSearch, setSectorSearch] = useState('')
   const [sectorOpen, setSectorOpen] = useState(false)
   const [selectedSectores, setSelectedSectores] = useState<string[]>(() =>
-    !deClaude && sectorPorDefecto ? [sectorPorDefecto] : []
+    sectorPorDefecto ? [sectorPorDefecto] : []
   )
   const [tagInput, setTagInput] = useState('')
   const [tagOpen, setTagOpen] = useState(false)
@@ -97,11 +96,6 @@ export default function VentaOpSimplificada({ venta, creadorNombre, observacione
         if (sec.success && sec.data) {
           const validos = sec.data.filter((s) => s.activo !== false && SECTORES_KANBAN.includes(s.nombre))
           setSectores(validos)
-          // Venta del asistente: entra por su columna (si la BD ya la tiene) salvo que se elija otra.
-          if (deClaude) {
-            const destino = validos.some((s) => s.nombre === ESTADO_CLAUDE) ? ESTADO_CLAUDE : sectorPorDefecto
-            if (destino) setSelectedSectores((prev) => (prev.length ? prev : [destino]))
-          }
         }
         if (etq.success && etq.data) setEtiquetasDisp(etq.data)
       }
@@ -109,7 +103,7 @@ export default function VentaOpSimplificada({ venta, creadorNombre, observacione
     return () => {
       cancelled = true
     }
-  }, [deClaude, sectorPorDefecto])
+  }, [])
 
   const sectoresLista = useMemo(
     () =>

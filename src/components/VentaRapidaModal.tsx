@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import apiService from '../services/api'
 import type {
   ArticuloEmpresaRecord,
@@ -9,6 +10,7 @@ import type {
   PresupuestoVentaRecord,
   Venta
 } from '../types/api'
+import { rutaPermitida } from '../utils/accesoAreas'
 import { nombreCompletoCliente } from '../utils/buscarClienteMatch'
 import type { PlantillaVenta } from '../features/copiar/plantillasCopia'
 import {
@@ -21,6 +23,7 @@ import {
 } from '../utils/afipFacturaUi'
 import { CLIENTES_CUENTA_CORRIENTE, clientesCcAlta, clientesCcPerfil } from '../utils/clientesRoutes'
 import { getArgentinaDateString } from '../utils/dateUtils'
+import { ORIGEN_LOCAL } from '../constants/ventasOrigen'
 import {
   labelListaPrecio,
   labelAjustesPreciosActivos,
@@ -96,6 +99,21 @@ import {
 } from '../utils/ventaComprobantePago'
 import './VentaRapidaModal.css'
 
+/** Venta de un local con artículos, stock y caja propios: la ventana es la misma, cambia de dónde salen los artículos y quién guarda. */
+export type LocalDeVenta = {
+  /** Con `id` numérico solo para esta ventana; el del local es `id_articulo_local`. El precio es final. */
+  articulos: Array<ArticuloEmpresaRecord & { id_articulo_local: string }>
+  vender: (x: {
+    venta: Parameters<typeof apiService.crearVentaConItems>[0]['venta']
+    items: Array<{ id_articulo_local: string | null; codigo_articulo: string | null; descripcion: string; cantidad: number; precio_unitario: number; descuento: number; observaciones: string | null }>
+    /** Solo si se cobra una parte. */
+    cobrado?: number
+  }) => Promise<{ id: number; numero_venta: string }>
+  /** Sin base: no hay clientes ni facturas de verdad. */
+  demo: boolean
+}
+const SIN_AJUSTES = { iva_porcentaje: 0, iva_activo: false, recargos: [] }
+
 export type PrefillVentaDesdePresupuesto = {
   presupuesto: PresupuestoVentaRecord
   items: PresupuestoVentaItemRecord[]
@@ -114,9 +132,11 @@ interface VentaRapidaModalProps {
   prefillDesdePresupuesto?: PrefillVentaDesdePresupuesto | null
   /** Cliente, líneas y observaciones de otra venta: "Copiar como nueva" (sin número, cobros ni facturas). */
   prefillDesdeVenta?: PlantillaVenta | null
+  local?: LocalDeVenta
 }
 
 interface ItemVenta {
+  id_articulo_local?: string
   id_articulo_empresa?: number
   id_articulo_stock?: number
   codigo_articulo?: string
@@ -154,10 +174,13 @@ const VentaRapidaModal = ({
   usuarioNombre,
   uiVariant = 'default',
   prefillDesdePresupuesto = null,
-  prefillDesdeVenta = null
+  prefillDesdeVenta = null,
+  local
 }: VentaRapidaModalProps) => {
   const navigate = useNavigate()
-  const { ajustes: ajustesPrecios } = useConfigAjustesPreciosVentas()
+  const { usuario: usuarioSesion } = useAuth()
+  const { ajustes: ajustesEmpresa } = useConfigAjustesPreciosVentas()
+  const ajustesPrecios = local ? SIN_AJUSTES : ajustesEmpresa
   const { config: configCondiciones } = useConfigCondicionesVenta()
   const mediosActivos = useMemo(() => mediosPagoActivos(configCondiciones), [configCondiciones])
   const [busquedaCliente, setBusquedaCliente] = useState('')
@@ -368,6 +391,7 @@ const VentaRapidaModal = ({
       prefillDesdeVenta.items.map((item) => ({
         id_articulo_stock: item.id_articulo_stock,
         id_articulo_empresa: item.id_articulo_empresa,
+        id_articulo_local: item.id_articulo_local,
         codigo_articulo: item.codigo_articulo,
         descripcion: item.descripcion,
         cantidad: item.cantidad,
@@ -410,7 +434,12 @@ const VentaRapidaModal = ({
     }
   }, [prefillDesdeVenta, seleccionarCliente])
 
+  const articulosLocal = local?.articulos
   useEffect(() => {
+    if (articulosLocal) {
+      setCatalogoArticulos(articulosLocal)
+      return
+    }
     let cancelled = false
     const run = async () => {
       setLoadingCatalogo(true)
@@ -431,7 +460,7 @@ const VentaRapidaModal = ({
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [articulosLocal])
 
   const categoriasArticulos = useMemo(() => {
     const set = new Set<string>()
@@ -472,7 +501,9 @@ const VentaRapidaModal = ({
     setItemsVenta((prev) =>
       prev.map((item) => {
         if (!item.id_articulo_empresa) return item
-        const art = catalogoArticulos.find((a) => a.id === item.id_articulo_empresa)
+        const art = item.id_articulo_local
+          ? articulosLocal?.find((a) => a.id_articulo_local === item.id_articulo_local)
+          : catalogoArticulos.find((a) => a.id === item.id_articulo_empresa)
         if (!art) return item
         const precioBase = resolvePrecioLista(art, lista, ajustesPrecios)
         if (precioBase == null) return item
@@ -481,7 +512,7 @@ const VentaRapidaModal = ({
         return { ...item, precio_unitario: precio, precio_lista: lista }
       })
     )
-  }, [tipoListaPrecio, prioridad, catalogoArticulos, ajustesPrecios])
+  }, [tipoListaPrecio, prioridad, catalogoArticulos, articulosLocal, ajustesPrecios])
 
   const moverClienteTeclado = (e: KeyboardEvent<HTMLInputElement>) => {
     if (clienteSeleccionado || clientesEncontrados.length === 0) return
@@ -545,8 +576,15 @@ const VentaRapidaModal = ({
     void consultarCuentaCorrienteCliente(clienteSeleccionado.id)
   }, [esCuentaCorriente, clienteSeleccionado?.id, consultarCuentaCorrienteCliente])
 
+  const idLocalDe = (articulo: ArticuloEmpresaRecord): string | undefined =>
+    articulosLocal?.find((a) => a.id === articulo.id)?.id_articulo_local
+  const estaEnLaVenta = (articulo: ArticuloEmpresaRecord): boolean => {
+    const idLocal = idLocalDe(articulo)
+    return itemsVenta.some((i) => (idLocal ? i.id_articulo_local === idLocal : i.id_articulo_empresa === articulo.id))
+  }
+
   const agregarArticulo = (articulo: ArticuloEmpresaRecord) => {
-    if (itemsVenta.some((item) => item.id_articulo_empresa === articulo.id)) {
+    if (estaEnLaVenta(articulo)) {
       alert('Este artículo ya está en la lista')
       return
     }
@@ -560,6 +598,7 @@ const VentaRapidaModal = ({
     const stock = articulo.stock_disponible
     const nuevoItem: ItemVenta = {
       id_articulo_empresa: articulo.id,
+      id_articulo_local: idLocalDe(articulo),
       id_articulo_stock: articulo.id_articulo_stock ?? undefined,
       codigo_articulo: articulo.codigo || undefined,
       descripcion: descripcionEditableArticulo(articulo),
@@ -916,6 +955,14 @@ const VentaRapidaModal = ({
       return
     }
 
+    const sinStock = articulosLocal?.find(
+      (a) => a.controla_stock && itemsVenta.some((i) => i.id_articulo_local === a.id_articulo_local && i.cantidad > (a.stock_disponible ?? 0))
+    )
+    if (sinStock) {
+      alert(`No alcanza el stock de ${sinStock.nombre}: hay ${sinStock.stock_disponible ?? 0}.`)
+      return
+    }
+
     const quiereCc = esCuentaCorriente || condicionVenta === 'Cuenta Corriente'
     if (esCuentaCorriente && condicionVenta !== 'Cuenta Corriente') {
       alert('Si marcas Cuenta Corriente, la condición de venta debe ser "Cuenta Corriente"')
@@ -961,6 +1008,10 @@ const VentaRapidaModal = ({
     }
 
     const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false
+    if (offlineNow && local) {
+      alert('Sin conexión no se puede vender en el local. Esperá la red.')
+      return
+    }
     if (offlineNow) {
       const { isPlotLabOfflinePartialEnabled, MSG_SOLO_ONLINE } = await import('../utils/plotLabOffline')
       if (!isPlotLabOfflinePartialEnabled()) {
@@ -1008,7 +1059,17 @@ const VentaRapidaModal = ({
       let clienteFinal: ClienteRecord | null = clienteSeleccionado
 
       // Crear cliente si es nuevo
-      if (crearNuevoCliente) {
+      if (crearNuevoCliente && local?.demo) {
+        clienteFinal = {
+          id: 0,
+          nombre: nuevoCliente.nombre.trim(),
+          dni_cuit: nuevoCliente.dni_cuit || null,
+          telefono: nuevoCliente.telefono || null,
+          email: nuevoCliente.email || null,
+          direccion: nuevoCliente.direccion || null,
+          condicion_iva: nuevoCliente.condicion_iva || null
+        } as ClienteRecord
+      } else if (crearNuevoCliente) {
         const clienteResponse = await apiService.buscarOCrearCliente({
           nombre: nuevoCliente.nombre,
           dni_cuit: nuevoCliente.dni_cuit || undefined,
@@ -1125,6 +1186,7 @@ const VentaRapidaModal = ({
         detalle_pago: Object.keys(detallePagoFinal).length ? detallePagoFinal : null
       }
       const itemsInput = itemsVenta.map((item) => ({
+        ...(local ? { id_articulo_local: item.id_articulo_local ?? null } : {}),
         id_articulo_stock: item.id_articulo_stock ?? null,
         codigo_articulo: item.codigo_articulo ?? null,
         descripcion: `${item.descripcion.trim() || 'Ítem'} (${etiquetaUnidadCorta(item.unidad_medida)})`,
@@ -1155,21 +1217,30 @@ const VentaRapidaModal = ({
         onClose()
       }
 
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (!local && typeof navigator !== 'undefined' && navigator.onLine === false) {
         await enqueueVentaOffline()
         return
       }
 
       // Venta e ítems juntos: si algo falla, no queda una venta a medias con el total cambiado
-      let ventaResponse
+      let ventaResponse: { success: boolean; error?: string; data?: { id: number; numero_venta: string } }
       try {
-        ventaResponse = await apiService.crearVentaConItems({
-          venta: ventaInput,
-          items: itemsInput
-        })
+        ventaResponse = local
+          ? {
+              success: true,
+              data: await local.vender({
+                venta: ventaInput,
+                items: itemsInput.map((i) => ({ ...i, id_articulo_local: i.id_articulo_local ?? null })),
+                cobrado: esParcialValido ? Math.round(montoParcialNum * 100) / 100 : undefined
+              })
+            }
+          : await apiService.crearVentaConItems({
+              venta: ventaInput,
+              items: itemsInput
+            })
       } catch (netErr) {
         const { isLikelyNetworkError } = await import('../utils/syncQueue')
-        if (isLikelyNetworkError(netErr) && !incluyeMp && !quiereCc && !crearNuevoCliente && !comprobanteArchivo) {
+        if (!local && isLikelyNetworkError(netErr) && !incluyeMp && !quiereCc && !crearNuevoCliente && !comprobanteArchivo) {
           await enqueueVentaOffline()
           return
         }
@@ -1192,7 +1263,8 @@ const VentaRapidaModal = ({
       }
 
       const ventaData = ventaResponse.data
-      for (const item of itemsVenta) {
+      // En el local el stock ya lo movió la base junto con la venta.
+      for (const item of local ? [] : itemsVenta) {
         if (item.id_articulo_stock) continue
         const idEmpresa = item.id_articulo_empresa
         if (!idEmpresa) continue
@@ -1249,6 +1321,7 @@ const VentaRapidaModal = ({
         detalle_pago: Object.keys(detallePagoFinal).length ? detallePagoFinal : null,
         id_vendedor: usuarioId,
         nombre_vendedor: usuarioNombre,
+        origen: local ? ORIGEN_LOCAL : undefined,
         created_at: ahora,
         updated_at: ahora,
         items: itemsVenta.map((item) => ({
@@ -1284,7 +1357,10 @@ const VentaRapidaModal = ({
       }
 
       let ventaFinal: Venta = ventaMinima
-      if (esParcialValido) {
+      if (esParcialValido && local) {
+        // El cobro ya quedó anotado con la venta.
+        ventaFinal = { ...ventaMinima, estado_pago: 'Parcial', monto_pagado: Math.round(montoParcialNum * 100) / 100 }
+      } else if (esParcialValido) {
         const reg = await apiService.registrarCobroVenta({
           id_venta: ventaData.id,
           monto: Math.round(montoParcialNum * 100) / 100,
@@ -1323,7 +1399,7 @@ const VentaRapidaModal = ({
         }
       }
 
-      setFacturaEmitidaEnSesion(false)
+      setFacturaEmitidaEnSesion(!!local?.demo)
       setVentaCreada(ventaFinal)
       setMostrarCartelRealizada(true)
 
@@ -1858,14 +1934,20 @@ const VentaRapidaModal = ({
             <div className="form-group-label-row">
               <label>Lista de precios</label>
               <span className="venta-rapida-lista-badge venta-rapida-lista-badge--inline">
-                {labelListaPrecio(tipoListaPrecio)}
+                {local ? 'Equipamiento' : labelListaPrecio(tipoListaPrecio)}
               </span>
             </div>
             <p className="form-hint-comprobante venta-lista-hint">
-              {tipoListaPrecio === 'lista_1'
-                ? 'Efectivo, transferencia, tarjeta y otros medios usan Lista 1.'
-                : 'Cuenta corriente usa Lista 2.'}{' '}
-              Precios con <strong>{labelAjustesPreciosActivos(ajustesPrecios)}</strong>.
+              {local ? (
+                'Precios finales del local.'
+              ) : (
+                <>
+                  {tipoListaPrecio === 'lista_1'
+                    ? 'Efectivo, transferencia, tarjeta y otros medios usan Lista 1.'
+                    : 'Cuenta corriente usa Lista 2.'}{' '}
+                  Precios con <strong>{labelAjustesPreciosActivos(ajustesPrecios)}</strong>.
+                </>
+              )}
               {recargoPrioridadLabel ? (
                 <>
                   {' '}
@@ -1911,7 +1993,7 @@ const VentaRapidaModal = ({
                 <div className="lista-precios-scroll">
                   {articulosFiltrados.slice(0, 80).map((articulo) => {
                     const precio = precioListaConPrioridad(articulo)
-                    const yaAgregado = itemsVenta.some((i) => i.id_articulo_empresa === articulo.id)
+                    const yaAgregado = estaEnLaVenta(articulo)
                     const nombreVisible = descripcionEditableArticulo(articulo) || articulo.nombre
                     const descCatalogo = articulo.descripcion?.trim() || ''
                     return (
@@ -2025,7 +2107,7 @@ const VentaRapidaModal = ({
                       <div className="item-control item-control--precio">
                         <label>
                           Precio / {etiquetaUnidadCorta(item.unidad_medida)}{' '}
-                          {item.precio_lista && (
+                          {item.precio_lista && !local && (
                             <span className="item-precio-lista-tag">
                               {item.precio_lista === 'lista_1' ? 'L1' : 'L2'}
                             </span>
@@ -2097,7 +2179,7 @@ const VentaRapidaModal = ({
               </div>
               <div className="total-line total-line--lista">
                 <span>Lista aplicada:</span>
-                <span>{labelListaPrecio(tipoListaPrecio)}</span>
+                <span>{local ? 'Equipamiento' : labelListaPrecio(tipoListaPrecio)}</span>
               </div>
               {recargoPrioridadLabel ? (
                 <div className="total-line total-line--lista">
@@ -2836,16 +2918,18 @@ const VentaRapidaModal = ({
               >
                 {facturandoAfip ? 'Emitiendo…' : 'Factura AFIP'}
               </button>
-              <button
-                type="button"
-                className="btn-primary venta-rapida-btn-facturar"
-                onClick={() => {
-                  onClose()
-                  navigate(`/erp/facturas/nueva?id_venta=${ventaCreada.id}`)
-                }}
-              >
-                Facturar
-              </button>
+              {!usuarioSesion || rutaPermitida(usuarioSesion, '/erp/facturas/nueva') ? (
+                <button
+                  type="button"
+                  className="btn-primary venta-rapida-btn-facturar"
+                  onClick={() => {
+                    onClose()
+                    navigate(`/erp/facturas/nueva?id_venta=${ventaCreada.id}`)
+                  }}
+                >
+                  Facturar
+                </button>
+              ) : null}
             </>
           ) : null}
           </div>

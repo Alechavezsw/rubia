@@ -2,7 +2,9 @@ import { useMemo, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, CircleCheck, Plus, RefreshCw } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
-import { useColeccion } from '../../features/concesionaria/almacen'
+import { useColeccion, useSesion } from '../../features/concesionaria/almacen'
+import { useLocal } from '../../features/local/datos'
+import { puedeLocal } from '../../features/local/logica'
 import BotonAgregarAuto from '../../features/concesionaria/ingreso/BotonAgregarAuto'
 import { formatoFecha, formatoMonto, hoy, nombreVehiculo, sumarDias } from '../../features/concesionaria/logica'
 import type { EstadoOperacion, TipoEvento } from '../../features/concesionaria/tipos'
@@ -44,6 +46,8 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
   const tasaciones = useColeccion('tasaciones')
   const tramites = useColeccion('tramites')
   const agenda = useColeccion('agenda')
+  // No entra en `todas`: si el local todavía no tiene sus tablas, el Inicio sigue igual.
+  const ventasLocal = useLocal('ventas', puedeLocal(useSesion()))
   const todas = [vehiculos, operaciones, ordenes, consultas, tasaciones, tramites, agenda]
   const cargando = todas.some((c) => c.cargando)
   const error = todas.find((c) => c.error)?.error
@@ -52,9 +56,9 @@ export default function AdminModulePanel({ kpis, onNavigateToMensajeria, onNavig
   const pendientes = useMemo(
     () => pendientesInicio({
       vehiculos: vehiculos.filas, operaciones: operaciones.filas, ordenes: ordenes.filas, consultas: consultas.filas,
-      tasaciones: tasaciones.filas, tramites: tramites.filas, agenda: agenda.filas
+      tasaciones: tasaciones.filas, tramites: tramites.filas, agenda: agenda.filas, ventasLocal: ventasLocal.filas
     }, kpis, hoyISO),
-    [vehiculos.filas, operaciones.filas, ordenes.filas, consultas.filas, tasaciones.filas, tramites.filas, agenda.filas, kpis, hoyISO]
+    [vehiculos.filas, operaciones.filas, ordenes.filas, consultas.filas, tasaciones.filas, tramites.filas, agenda.filas, ventasLocal.filas, kpis, hoyISO]
   )
   const avisos = useMemo(() => avisosPorRuta(pendientes), [pendientes])
   const citas = useMemo(() => proximasCitas(agenda.filas, hoyISO), [agenda.filas, hoyISO])

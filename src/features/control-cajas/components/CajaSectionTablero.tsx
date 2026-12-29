@@ -1,3 +1,4 @@
+import { esVentaLocal } from '../../../constants/ventasOrigen'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import apiService from '../../../services/api'
@@ -87,14 +88,15 @@ export default function CajaSectionTablero({ canViewIngresos }: Props) {
         apiService.getCuentasPorPagar({ estado: 'Pendiente' })
       ])
       if (ventasR.success && ventasR.data) {
-        setVentasHoy(ventasR.data)
-        const ingresosHoy = ventasR.data
+        const ventasEmpresa = ventasR.data.filter((v) => !esVentaLocal(v))
+        setVentasHoy(ventasEmpresa)
+        const ingresosHoy = ventasEmpresa
           .filter((v) => v.estado_pago === 'Pagado')
           .reduce((sum, v) => sum + v.valor_total, 0)
         setEstadisticas((prev) => ({
           ...prev,
-          ventasPagadas: ventasR.data!.filter((v) => v.estado_pago === 'Pagado').length,
-          ventasPendientes: ventasR.data!.filter((v) => v.estado_pago === 'Pendiente').length,
+          ventasPagadas: ventasEmpresa.filter((v) => v.estado_pago === 'Pagado').length,
+          ventasPendientes: ventasEmpresa.filter((v) => v.estado_pago === 'Pendiente').length,
           ...(canViewIngresos ? { ingresosHoy } : {})
         }))
       }

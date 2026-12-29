@@ -23,6 +23,7 @@ Aplicar cada archivo como una migración, en este orden y sin cambiar su conteni
 10. `supabase/008_correcciones_ventas.sql`
 11. `supabase/009_taller.sql`
 12. `supabase/010_areas.sql`
+13. `supabase/011_local.sql`
 
 Los archivos `…_vuelta_atras.sql` no se cargan: sirven para deshacer el del mismo número.
 
@@ -30,7 +31,7 @@ Cada archivo pesa menos de 1 MB. Si uno falla, detenerse y avisar: los siguiente
 
 ## Después
 
-- Comprobar que haya 258 tablas en `public` y 621 funciones. Los números pueden variar en 1 o 2 por objetos propios de Supabase.
+- Comprobar que haya 263 tablas en `public` y 624 funciones. Los números pueden variar en 1 o 2 por objetos propios de Supabase.
 - Correr `npm run test:publico`: sin ingresar no tiene que entrar nada.
 - El primer usuario lo crea la persona en el editor SQL de Supabase, con el SQL del README. La contraseña no se escribe en el chat.
 - Revisar los avisos de seguridad del proyecto.

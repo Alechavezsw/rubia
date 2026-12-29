@@ -1,0 +1,142 @@
+.buscador-general {
+  position: relative;
+  z-index: 40;
+  flex: 1;
+  min-width: 0;
+}
+
+.buscador-general__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+  background: #151a2c;
+  color: #f1f5f9;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+}
+
+.buscador-general__panel h3 {
+  margin: 8px 10px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+}
+
+.buscador-general__panel h3 span {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.buscador-general__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buscador-general__panel li > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.buscador-general__panel li > button {
+  cursor: pointer;
+}
+
+.buscador-general__panel li > button:hover,
+.buscador-general__panel li > button:focus-visible,
+.buscador-general__panel li > button.is-activo {
+  background: rgba(129, 140, 248, 0.2);
+  outline: none;
+}
+
+.buscador-general__texto {
+  display: grid;
+  min-width: 0;
+}
+
+.buscador-general__texto > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buscador-general__texto small {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.buscador-general__panel li b {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.buscador-general__mas {
+  margin: 2px 10px 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #a5b4fc;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buscador-general__estado {
+  margin: 6px 10px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.buscador-general__estado:empty {
+  display: none;
+}
+
+/* Teléfono: la lista ocupa todo el ancho, también debajo del botón «+ Ficha». */
+@media (max-width: 768px) {
+  .filters-bar--phone .buscador-general__panel {
+    right: auto;
+    width: calc(100vw - 40px);
+    box-sizing: border-box;
+  }
+
+  .buscador-general__texto > * {
+    white-space: normal;
+  }
+}
+
+[data-tema='dia'] .buscador-general__panel {
+  border-color: var(--surface-border);
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+[data-tema='dia'] .buscador-general__panel h3,
+[data-tema='dia'] .buscador-general__mas {
+  color: var(--brand);
+}
+
+[data-tema='dia'] .buscador-general__panel li > button:hover,
+[data-tema='dia'] .buscador-general__panel li > button:focus-visible,
+[data-tema='dia'] .buscador-general__panel li > button.is-activo {
+  background: var(--brand-soft);
+}

@@ -155,8 +155,8 @@ const MODULOS: AdminModuleDef[] = [
   ),
   {
     id: 'equipamiento',
-    title: 'Órdenes de equipamiento',
-    description: 'Accesorios: polarizado, alarmas, audio, sensores y enganches',
+    title: 'Local de equipamiento',
+    description: 'Ventas, stock, pedidos a proveedores, caja y colocaciones',
     icon: '🔌',
     path: '/equipamiento',
     grupo: 'equipamiento',

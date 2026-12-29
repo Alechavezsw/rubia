@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import apiService from '../services/api'
 import { crearCheque } from '../services/erpContableApi'
+import { esVentaLocal } from '../constants/ventasOrigen'
 import { syncVentaPlotLabACaja } from '../features/control-cajas/plotlabVentaCajaSync'
 import type { CuentaPorCobrarRecord, FacturaVentaRecord, FacturaItemRecord } from '../types/api'
 import {
@@ -411,7 +412,9 @@ export default function FacturaDetallePage() {
 
       const usuarioRaw = localStorage.getItem('usuario')
       const usuario = usuarioRaw ? JSON.parse(usuarioRaw) : null
-      void syncVentaPlotLabACaja({
+      const ventaOrigen = factura.id_venta ? (await apiService.getVenta(factura.id_venta)).data : undefined
+      // Lo del local de Equipamiento va a su propia caja: lo anota la base.
+      if (!ventaOrigen || !esVentaLocal(ventaOrigen)) void syncVentaPlotLabACaja({
         tipo: 'cobro',
         cobroId: r.data?.id,
         numeroComprobante: cobroForm.numero_comprobante?.trim() || factura.numero_factura || null,

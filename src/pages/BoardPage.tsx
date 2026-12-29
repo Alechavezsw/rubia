@@ -23,8 +23,6 @@ import WorkPoolOperarioNotasFab from '../features/work-pool/WorkPoolOperarioNota
 import { registrarActividadTableroAutomatica } from '../features/work-pool/workPoolOperarioNotas'
 import InsightsToolsMenu from '../components/InsightsToolsMenu'
 import { HeaderNavGlyph } from '../components/HeaderNavGlyph'
-import EtiquetasNubePanel from '../components/EtiquetasNubePanel'
-import EntregasSinRetiroPanel from '../components/EntregasSinRetiroPanel'
 const TaskLibraryModal = lazy(() => import('../components/TaskLibraryModal'))
 import QRPrintView from '../components/QRPrintView'
 import SolicitarProductosModal from '../components/SolicitarProductosModal'
@@ -353,6 +351,13 @@ const BoardPage = ({
     })
   }, [tasks, statusFocus, priorityFilter, misTrabajosFilter, searchQuery, isTaskAssignedToMe])
 
+  /** La columna «Claude» no se usa: solo aparece si quedó alguna ficha ahí, para no perderla de vista. */
+  const hayFichasClaude = tasks.some((t) => t.status === 'claude' && !isTaskHiddenFromKanban(t))
+  const columnasVisibles = useMemo(
+    () => (hayFichasClaude ? BOARD_COLUMNS : BOARD_COLUMNS.filter((c) => c.id !== 'claude')),
+    [hayFichasClaude]
+  )
+
   /** Si buscan un nº de OP que no está en memoria (tope del tablero), traerlo de la BD. */
   useEffect(() => {
     const q = searchQuery.trim()
@@ -441,7 +446,7 @@ const BoardPage = ({
     if (!colDivs.length) return
 
     const ft = filteredTasksRef.current
-    const targetIdx = BOARD_COLUMNS.findIndex((c) => ft.some((t) => t.status === c.id))
+    const targetIdx = columnasVisibles.findIndex((c) => ft.some((t) => t.status === c.id))
 
     if (targetIdx < 0 || targetIdx >= colDivs.length) {
       wrap.scrollLeft = 0
@@ -453,7 +458,7 @@ const BoardPage = ({
       block: 'nearest',
       behavior: 'auto'
     })
-  }, [isPhoneBoard, searchQuery, priorityFilter, misTrabajosFilter, statusFocusKey])
+  }, [isPhoneBoard, searchQuery, priorityFilter, misTrabajosFilter, statusFocusKey, columnasVisibles])
 
   const taskToView = useMemo(
     () => (taskViewId ? tasks.find((t) => t.id === taskViewId) ?? null : null),
@@ -759,12 +764,12 @@ const BoardPage = ({
       if (selectedTaskId && (key === 'arrowleft' || key === 'arrowright')) {
         const task = filteredTasks.find((t) => t.id === selectedTaskId)
         if (task) {
-          const idx = BOARD_COLUMNS.findIndex((c) => c.id === task.status)
+          const idx = columnasVisibles.findIndex((c) => c.id === task.status)
           if (idx >= 0) {
             const nextIdx = key === 'arrowleft' ? idx - 1 : idx + 1
-            if (nextIdx >= 0 && nextIdx < BOARD_COLUMNS.length) {
+            if (nextIdx >= 0 && nextIdx < columnasVisibles.length) {
               event.preventDefault()
-              handleMoveTask(selectedTaskId, BOARD_COLUMNS[nextIdx].id)
+              handleMoveTask(selectedTaskId, columnasVisibles[nextIdx].id)
             }
           }
         }
@@ -795,7 +800,7 @@ const BoardPage = ({
 
     document.addEventListener('keydown', handler)
     return () => document.removeEventListener('keydown', handler)
-  }, [selectedTaskId, filteredTasks, handleMoveTask])
+  }, [selectedTaskId, filteredTasks, handleMoveTask, columnasVisibles])
 
   // Listener para actualizar solo la etapa de una tarea sin recargar todo
   useEffect(() => {
@@ -1505,7 +1510,7 @@ const BoardPage = ({
         statusFocus={statusFocus}
         onStatusToggle={toggleStatusFocus}
         onStatusReset={() => setStatusFocus([])}
-        columns={BOARD_COLUMNS}
+        columns={columnasVisibles}
         priorityFilter={priorityFilter}
         priorityFilters={[
           { id: 'todas', label: 'Todas' },
@@ -1540,7 +1545,7 @@ const BoardPage = ({
             </div>
           )}
           <Board
-            columns={BOARD_COLUMNS}
+            columns={columnasVisibles}
             tasks={filteredTasks}
             onMoveTask={handleMoveTask}
             members={teamMembers}
@@ -1555,18 +1560,6 @@ const BoardPage = ({
             disableDrag={isPhoneBoard}
             excludeHiddenFromKanban
             scrollToColumn={columnScroll}
-            sidePanel={
-              !isPhoneBoard ? (
-                <>
-                  <EntregasSinRetiroPanel tasks={filteredTasks} onSelectTask={setSelectedTaskId} />
-                  <EtiquetasNubePanel
-                    tasks={tasks}
-                    etiquetaActiva={searchQuery}
-                    onElegir={setSearchQuery}
-                  />
-                </>
-              ) : undefined
-            }
           />
         </section>
 

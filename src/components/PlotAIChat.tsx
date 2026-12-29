@@ -1588,7 +1588,7 @@ const PlotAIChat = ({
                           value={quickOpForm.status}
                           onChange={(e) => handleQuickOpChange('status', e.target.value)}
                         >
-                          {BOARD_COLUMNS.map((column) => (
+                          {BOARD_COLUMNS.filter((column) => column.id !== 'claude').map((column) => (
                             <option key={column.id} value={column.id}>
                               {column.label}
                             </option>

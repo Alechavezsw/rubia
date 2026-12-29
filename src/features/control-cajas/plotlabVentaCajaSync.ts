@@ -1,3 +1,4 @@
+import { esVentaLocal } from '../../constants/ventasOrigen'
 import { getArgentinaDateString } from '../../utils/dateUtils'
 import { notifyCajaSync, notifyVentaRealizadaCaja } from './cajaSyncNotify'
 import { obtenerCajaOperativa } from './cajaOperativa'
@@ -54,6 +55,7 @@ export type PlotLabVentaCajaSyncResult =
 
 export type VentaCajaSyncRecord = {
   id: number
+  origen?: string | null
   numero_venta?: string | null
   cliente_nombre: string
   valor_total: number
@@ -164,6 +166,7 @@ export async function resumenPlotlabVentasDesdeApi(
   return resumenDesdeVentasPlotLab(
     res.data.map((v) => ({
       id: v.id,
+      origen: v.origen,
       numero_venta: v.numero_venta,
       cliente_nombre: v.cliente_nombre,
       valor_total: v.valor_total,
@@ -187,6 +190,7 @@ export async function resumenPlotlabVentasDesdeApi(
 export function ventaDebeSincronizarCaja(venta: VentaCajaSyncRecord): boolean {
   const estado = venta.estado_pago || 'Pendiente'
   const metodo = (venta.metodo_pago || '').trim()
+  if (esVentaLocal(venta)) return false
   if (estado === 'Cancelado') return false
   if ((Number(venta.valor_total) || 0) <= 0) return false
   if (estado === 'Pendiente') return metodo === 'Cuenta Corriente'
@@ -738,6 +742,7 @@ export async function sincronizarVentasPlotLabRango(
     const r = await syncDesdeVentaRecord(
       {
         id: v.id,
+        origen: v.origen,
         numero_venta: v.numero_venta,
         cliente_nombre: v.cliente_nombre,
         valor_total: v.valor_total,

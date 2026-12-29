@@ -1,5 +1,6 @@
 import apiService from '../services/api'
 import { syncDevolucionVentaPlotLabACaja } from '../features/control-cajas/plotlabVentaCajaSync'
+import { esVentaLocal } from '../constants/ventasOrigen'
 import { getArgentinaDateString } from './dateUtils'
 import { anularFacturaAfip } from './anularFacturaAfip'
 import {
@@ -57,7 +58,13 @@ export async function orquestarDevolucionVenta(
     partes.push(nc.mensaje)
   }
 
-  if (input.devolverDinero) {
+  // En el local de Equipamiento la caja se ajusta sola cuando cambia lo cobrado de la venta.
+  if (input.devolverDinero && esVentaLocal(input.venta)) {
+    partes.push(`Devolución de $ ${monto.toLocaleString('es-AR')} descontada de la caja del local.`)
+    if (/mercado\s*pago/i.test(String(input.venta.metodo_pago)) || input.venta.mp_payment_id) {
+      partes.push('El reintegro en Mercado Pago hay que hacerlo en el panel de MP.')
+    }
+  } else if (input.devolverDinero) {
     const caja = await syncDevolucionVentaPlotLabACaja({
       ventaId: input.venta.id,
       numeroVenta: input.venta.numero_venta,

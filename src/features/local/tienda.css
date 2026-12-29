@@ -1,0 +1,9 @@
+.rt-articulo { display: flex; flex-direction: column; padding-bottom: 16px; }
+.rt-articulo h3 { margin: 14px 16px 6px; }
+.rt-articulo > .rw-btn, .rt-articulo > .rt-cantidad { margin: 12px 16px 0; }
+.rt-cantidad { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; border: 1px solid var(--linea); border-radius: 10px; }
+.rt-cantidad button { width: 44px; height: 44px; border: 0; background: none; color: var(--azul); font: 700 20px/1 'Open Sans', sans-serif; cursor: pointer; }
+.rt-cantidad b { min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.rt-pedido { margin-top: 48px; scroll-margin-top: calc(var(--barra) + 16px); }
+.rt-pedido li .rt-cantidad { display: flex; width: max-content; margin-top: 8px; }
+.rt-ir { position: sticky; left: 0; bottom: 16px; z-index: 5; display: flex; width: max-content; margin-top: 24px; }

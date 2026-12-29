@@ -110,6 +110,7 @@ const GestoriaPage = lazy(() => import('../features/concesionaria/paginas/Gestor
 const AgendaPage = lazy(() => import('../features/concesionaria/paginas/AgendaPage'))
 const FinanciacionPage = lazy(() => import('../features/concesionaria/paginas/FinanciacionPage'))
 const TallerPage = lazy(() => import('../features/concesionaria/paginas/TallerPage'))
+const LocalPage = lazy(() => import('../features/local/LocalPage'))
 const FlotaPage = lazy(() => import('../pages/FlotaPage'))
 const FlotaAdminDashboard = lazy(() => import('../pages/FlotaAdminDashboard'))
 const ERPDashboardPage = lazy(() => import('../pages/ERPDashboardPage'))
@@ -1663,7 +1664,7 @@ function AppRoutes({
       <Route path="/agenda" element={<AgendaPage />} />
       <Route path="/financiacion" element={<FinanciacionPage />} />
       <Route path="/taller" element={<TallerPage key="taller" />} />
-      <Route path="/equipamiento" element={<TallerPage key="equipamiento" equipamiento />} />
+      <Route path="/equipamiento/*" element={<LocalPage />} />
       {/* Rutas de Gestión de Flota */}
       <Route
         path="/flota"

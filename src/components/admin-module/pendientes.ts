@@ -1,8 +1,9 @@
 import { alertasVehiculo, DIAS_STOCK_QUIETO, diasEnStock, hoy, nombreVehiculo } from '../../features/concesionaria/logica'
 import { ordenActiva, ordenAtrasada } from '../../features/concesionaria/taller'
 import type { Colecciones } from '../../features/concesionaria/tipos'
+import type { VentaLocal } from '../../features/local/logica'
 
-export type DatosInicio = { [C in keyof Colecciones]: Colecciones[C][] }
+export type DatosInicio = { [C in keyof Colecciones]: Colecciones[C][] } & { ventasLocal?: VentaLocal[] }
 export type KpisTablero = { fichasActivas: number; urgentes: number; atrasadas: number; pedidosPendientes: number }
 export type Pendiente = { id: string; cantidad: number; texto: string; detalle: string; ruta: string; urgente: boolean }
 
@@ -27,7 +28,7 @@ export function pendientesInicio(d: DatosInicio, k: KpisTablero | undefined, hoy
     const detalle = (o: DatosInicio['ordenes'][number]) => `${auto(o)}, de ${o.cliente_nombre || 'stock'}`
     const filas = d.ordenes.filter(filtro)
     agregar(id, filas.filter((o) => o.area !== 'equipamiento'), uno('taller'), varios('taller'), detalle, '/taller', urgente)
-    agregar(`${id}-equipamiento`, filas.filter((o) => o.area === 'equipamiento'), uno('equipamiento'), varios('equipamiento'), detalle, '/equipamiento', urgente)
+    agregar(`${id}-equipamiento`, filas.filter((o) => o.area === 'equipamiento'), uno('equipamiento'), varios('equipamiento'), detalle, '/equipamiento/colocaciones', urgente)
   }
   const auto = (o: { marca: string; modelo: string }) => `${o.marca} ${o.modelo}`.trim()
 
@@ -42,6 +43,8 @@ export function pendientesInicio(d: DatosInicio, k: KpisTablero | undefined, hoy
   if (k?.atrasadas) out.push({ id: 'fichas', cantidad: k.atrasadas, urgente: true, texto: k.atrasadas === 1 ? 'ficha atrasada' : 'fichas atrasadas', detalle: 'En el tablero de preparación', ruta: '/tablero' })
   agregar('consultas', d.consultas.filter((c) => c.estado === 'nueva'),
     'consulta sin responder', 'consultas sin responder', (c) => (c.vehiculo_desc ? `${c.nombre}, por ${c.vehiculo_desc}` : c.nombre), '/consultas')
+  agregar('pedidos-web', (d.ventasLocal ?? []).filter((v) => v.origen === 'web' && v.estado === 'presupuesto'),
+    'pedido de la tienda web', 'pedidos de la tienda web', (v) => v.cliente_nombre, '/equipamiento/ventas')
   agregar('seguimiento', d.consultas.filter((c) => (c.estado === 'contactada' || c.estado === 'interesado') && !!c.proximo_contacto && dia(c.proximo_contacto) <= hoyISO),
     'interesado para volver a llamar', 'interesados para volver a llamar', (c) => c.nombre, '/consultas')
   agregar('tasaciones', d.tasaciones.filter((t) => t.estado === 'nueva'),
@@ -77,7 +80,8 @@ export function avisosPorRuta(pendientes: Pendiente[]): Map<string, Aviso> {
   const out = new Map<string, Aviso>()
   for (const p of pendientes) {
     if (SIN_APURO.includes(p.id)) continue
-    const ruta = p.ruta.split('?')[0]
+    // El local tiene varias secciones y un solo módulo en el menú.
+    const ruta = p.ruta.split('?')[0].replace(/^(\/equipamiento)\/.*/, '$1')
     const a = out.get(ruta)
     out.set(ruta, { cantidad: (a?.cantidad ?? 0) + p.cantidad, urgente: p.urgente || !!a?.urgente })
   }

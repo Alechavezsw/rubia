@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AREAS_ORDEN, areasOrdenDe, esAreaOrden, ETIQUETA_AREA, type AreaOrden } from '../areas'
 import { borrar, guardar, pasar, useColeccion, useSesion } from '../almacen'
@@ -40,7 +40,7 @@ function mensajeCliente(o: OrdenTaller): string {
 }
 
 /** Tablero de órdenes. El Taller se divide en áreas; Equipamiento es un departamento con el mismo sistema. */
-export default function TallerPage({ equipamiento = false }: { equipamiento?: boolean }) {
+export default function TallerPage({ equipamiento = false, pestanas }: { equipamiento?: boolean; pestanas?: ReactNode }) {
   const { filas: todas, cargando, error } = useColeccion('ordenes')
   const { filas: vehiculos } = useColeccion('vehiculos')
   const sesion = useSesion()
@@ -112,6 +112,7 @@ export default function TallerPage({ equipamiento = false }: { equipamiento?: bo
         </>
       }
     >
+      {pestanas}
       {propias.length > 1 && (
         <div ref={barraAreas} className="rm-areas" role="group" aria-label="Área del taller">
           {(['', ...propias] as const).map((a) => (
